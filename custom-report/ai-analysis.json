@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-20T09:28:36.773Z",
+  "timestamp": "2026-02-20T09:48:54.528Z",
   "aiProvider": "sarvam",
   "model": "sarvam-m",
   "totalFailures": 1,
@@ -18,7 +18,7 @@
         "rootCause": "",
         "confidence": 0.95,
         "suggestedFix": {
-          "description": "Ensure the server is running on localhost:8000 before running the test or correct the URL in the test.",
+          "description": "Ensure the server is running on localhost:8000 before executing the test. If the server uses a different port, update the test URL accordingly.",
           "changes": [
             {
               "file": "tests/jira-generated/hc_11.spec.js",
@@ -26,7 +26,7 @@
               "lineStart": 11,
               "lineEnd": 11,
               "oldCode": "page.goto('/')",
-              "newCode": "page.goto('http://localhost:8000/')"
+              "newCode": "page.goto('http://localhost:8000')"
             }
           ]
         },
@@ -49,7 +49,7 @@
           {
             "path": "C:\\Users\\ShreyesPrabhuDesai\\PersProjects\\hempel-colour_poc\\test-results\\hc_11-HC-11-Regression-Tes-7a00a-g-Home-page-loads-correctly-jira-generated\\video.webm",
             "name": "video.webm",
-            "size": 4069,
+            "size": 4168,
             "exists": true
           }
         ],
