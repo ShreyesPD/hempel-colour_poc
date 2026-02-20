@@ -248,6 +248,45 @@
       "recommendedStatus": "Done"
     },
     {
+      "key": "HC-27",
+      "summary": "Regression Test: API - Database Connection and Queries",
+      "status": "To Do",
+      "priority": "Medium",
+      "url": "https://shreyespd12.atlassian.net/browse/HC-27",
+      "testsPassed": 8,
+      "testsFailed": 0,
+      "testsTotal": 8,
+      "passRate": 100,
+      "needsUpdate": true,
+      "recommendedStatus": "Done"
+    },
+    {
+      "key": "HC-28",
+      "summary": "Regression Test: API - Request Validation and Schema Enforcement",
+      "status": "To Do",
+      "priority": "Medium",
+      "url": "https://shreyespd12.atlassian.net/browse/HC-28",
+      "testsPassed": 8,
+      "testsFailed": 0,
+      "testsTotal": 8,
+      "passRate": 100,
+      "needsUpdate": true,
+      "recommendedStatus": "Done"
+    },
+    {
+      "key": "HC-29",
+      "summary": "Regression Test: API - CORS and Security Headers",
+      "status": "To Do",
+      "priority": "Medium",
+      "url": "https://shreyespd12.atlassian.net/browse/HC-29",
+      "testsPassed": 8,
+      "testsFailed": 0,
+      "testsTotal": 8,
+      "passRate": 100,
+      "needsUpdate": true,
+      "recommendedStatus": "Done"
+    },
+    {
       "key": "HC-3",
       "summary": "Regression Test: Colour Search and Filtering",
       "status": "To Do",
@@ -256,6 +295,32 @@
       "testsPassed": 9,
       "testsFailed": 0,
       "testsTotal": 9,
+      "passRate": 100,
+      "needsUpdate": true,
+      "recommendedStatus": "Done"
+    },
+    {
+      "key": "HC-30",
+      "summary": "Regression Test: API - Service Layer Business Logic",
+      "status": "To Do",
+      "priority": "Medium",
+      "url": "https://shreyespd12.atlassian.net/browse/HC-30",
+      "testsPassed": 8,
+      "testsFailed": 0,
+      "testsTotal": 8,
+      "passRate": 100,
+      "needsUpdate": true,
+      "recommendedStatus": "Done"
+    },
+    {
+      "key": "HC-31",
+      "summary": "Regression Test: Advanced Colour Comparison and Favorites",
+      "status": "To Do",
+      "priority": "Medium",
+      "url": "https://shreyespd12.atlassian.net/browse/HC-31",
+      "testsPassed": 10,
+      "testsFailed": 0,
+      "testsTotal": 10,
       "passRate": 100,
       "needsUpdate": true,
       "recommendedStatus": "Done"
