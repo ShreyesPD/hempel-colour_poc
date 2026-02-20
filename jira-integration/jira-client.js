@@ -40,7 +40,18 @@ class JiraClient {
         throw new Error(`Jira API error (${response.status}): ${errorText}`);
       }
 
-      return await response.json();
+      // Handle 204 No Content responses (common for transitions)
+      if (response.status === 204) {
+        return { success: true };
+      }
+
+      // Handle empty responses
+      const text = await response.text();
+      if (!text) {
+        return { success: true };
+      }
+
+      return JSON.parse(text);
     } catch (error) {
       console.error(`Failed to make request to ${endpoint}:`, error.message);
       throw error;

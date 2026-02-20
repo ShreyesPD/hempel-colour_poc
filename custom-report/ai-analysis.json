@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-20T08:53:31.166Z",
+  "timestamp": "2026-02-20T09:28:36.773Z",
   "aiProvider": "sarvam",
   "model": "sarvam-m",
   "totalFailures": 1,
@@ -14,19 +14,19 @@
         "stack": ""
       },
       "aiAnalysis": {
-        "analysis": "The test is failing because the application server is not running on localhost:8000 when the test attempts to navigate to 'http://localhost:8000/'. This results in a connection refusal error.",
+        "analysis": "The test is failing because the server is not running on localhost:8000 when the test tries to navigate to 'http://localhost:8000/'. This could be due to the server not being started or not configured to listen on the correct port.",
         "rootCause": "",
         "confidence": 0.95,
         "suggestedFix": {
-          "description": "Ensure the server is running on localhost:8000 before executing the test. If the server is started asynchronously, add a wait or retry mechanism in the test to handle the delay.",
+          "description": "Ensure the server is running on localhost:8000 before running the test or correct the URL in the test.",
           "changes": [
             {
               "file": "tests/jira-generated/hc_11.spec.js",
               "action": "replace",
               "lineStart": 11,
               "lineEnd": 11,
-              "oldCode": "await page.goto('/');",
-              "newCode": "await page.goto('http://localhost:8000');"
+              "oldCode": "page.goto('/')",
+              "newCode": "page.goto('http://localhost:8000/')"
             }
           ]
         },
@@ -49,7 +49,7 @@
           {
             "path": "C:\\Users\\ShreyesPrabhuDesai\\PersProjects\\hempel-colour_poc\\test-results\\hc_11-HC-11-Regression-Tes-7a00a-g-Home-page-loads-correctly-jira-generated\\video.webm",
             "name": "video.webm",
-            "size": 4102,
+            "size": 4069,
             "exists": true
           }
         ],
