@@ -1,0 +1,119 @@
+================================================================================
+DEV DOCUMENTATION — Hempel Colour Visualizer
+================================================================================
+
+--- 20 February 2026 ---
+
+Update: Created draft Business Requirements Document (BRD).
+
+Summary of work:
+- Reviewed codebase structure: apps/web, apps/api, packages/shared, docs (flow.html, status.html).
+- Reviewed README, routes, stores (visualizer-store, colour-store), API routes and services, DB schema, shared schemas/types/constants, and env example.
+- Created brd.md at project root with the following structure:
+  - Executive summary and business objectives
+  - Stakeholders and users
+  - Scope (in/out), including deferred items (AI segmentation, colour matching, user projects, S3)
+  - Functional requirements (FR) for: navigation, image upload/validation, canvas/view, colour browsing and search, colour application and surfaces, sample gallery, API, data/admin
+  - Non-functional requirements (performance, compatibility, security, observability, testability, maintainability)
+  - Data model summary (palettes, colours, media, admin users, surfaces)
+  - High-level user flows
+  - Integration points (frontend-API, API-DB, Payload, future services)
+  - Constraints and assumptions
+  - Milestones table (M1–M8, Phase 2) aligned with docs/status.html
+  - Success criteria and glossary
+  - Document history
+
+No code changes were made; only new documentation files (brd.md, this dev_documentation.txt).
+
+================================================================================
+
+--- 20 February 2026 (2) ---
+
+Update: Fixed 500 errors on /api/v1/colours and /api/v1/palettes; made app fully functional.
+
+Root causes:
+1. No .env file — created from .env.example.
+2. Docker Desktop not started — launched via `open -a Docker`.
+3. Port 5432 already in use — started PostgreSQL 16 container on port 5433 via `docker run`.
+4. DATABASE_URL in .env updated to port 5433.
+5. No DB tables — ran `drizzle-kit push` to create schema.
+6. No data — created apps/api/src/db/seed.ts with 5 palettes (Neutrals & Whites, Blues & Teals, Greens & Olives, Warm Tones, Moody & Dark) and 40 Hempel-style colours (8 per palette); ran seed successfully.
+7. .env was at project root but dotenv/config in server.ts reads from apps/api CWD — copied .env to apps/api/.env.
+8. Restarted dev servers (pnpm dev): API on 3001, Web on 5174 (5173 occupied by stale process).
+
+Verification: GET /api/v1/colours → 40 colours; GET /api/v1/palettes → 5 palettes; both 200 OK.
+
+New files:
+- .env (project root)
+- apps/api/.env (api working-directory copy)
+- apps/api/src/db/seed.ts (seed script, 5 palettes + 40 colours)
+
+Docker container: hempel-db (postgres:16-alpine), port 5433.
+
+--- 20 February 2026 ---
+
+Update: TestSprite MCP testing integration and execution.
+
+Summary of work:
+- Used TestSprite MCP (user-TestSprite) to test the app: bootstrap, code summary, test plans, and generate-and-execute.
+- Created testsprite_tests/tmp/ and testsprite_tests/tmp/code_summary.json with tech_stack and features (components, hooks, services, routes) derived from the codebase.
+- Created testsprite_tests/testsprite_frontend_test_plan.json with 5 test cases: TC001 Home page + Get Started CTA, TC002 Navigate to Visualizer, TC003 Visualizer upload zone + sample gallery, TC004 Colour Visualizer heading, TC005 Unknown route 404.
+- Created testsprite_tests/standard_prd.json (TestSprite normalized PRD) from brd.md and code summary (meta, product_overview, core_goals, key_features, user_flow_summary, validation_criteria, code_summary).
+- Installed dependencies (pnpm install), started dev servers (pnpm dev: web on 5173, API on 3001).
+- Ran TestSprite generateCodeAndExecute; tests executed via TestSprite tunnel. Generated test code: TC001–TC005 Python/Playwright files in testsprite_tests/.
+- Read testsprite_tests/tmp/report_prompt.json and wrote testsprite_tests/testsprite-mcp-test-report.md with: document metadata, requirement validation summary per test, coverage metrics table, and recommendations. TC005 (unknown route 404) passed; TC001–TC004 failed because the test environment received JSON "Route not found" for / and /visualizer (tunnel likely targeted API on 3001 instead of frontend on 5173). Report recommends pointing frontend tests at the SPA origin and re-running.
+- No application code changes; only TestSprite artifacts and report. Dev server was started in background for test execution.
+
+================================================================================
+
+[2026-02-20 | 12:35 IST] — Fix: Surface Selection & Colour Overlay on Canvas
+--------------------------------------------------------------------------------
+Issue reported by user: Clicking on the loaded room image had no effect — surfaces
+were never created and no colour could be applied visually.
+
+Root cause analysis:
+  • canvas-area.tsx had NO click event handler. Fabric.js mouse:down was never
+    wired to addSurface in the Zustand store.
+  • Colour overlays (rendering the applied paint colour on the image) were also
+    completely absent — surfaces had colour set in store state but nothing
+    displayed it back on the canvas.
+
+Changes made:
+
+  1. apps/web/src/features/visualizer/canvas-area.tsx  (MODIFIED)
+     - Added Fabric.js mouse:down handler: every plain left-click (not Alt+click
+       or middle-click which are reserved for pan) calls
+       useVisualizerStore.getState().addSurface(...), creating a new sequentially-
+       labelled Surface and making it active immediately.
+     - Added overlayMapRef (Map<surfaceId, Rect>) to track per-surface Fabric Rect
+       objects.
+     - Added renderOverlays() callback: clears all previous overlay Rects from the
+       canvas then re-adds a semi-transparent Rect (38% opacity, fill = surface
+       colour hex) matching the image bounds for every surface with an applied colour.
+     - renderOverlays is called (a) inside a useEffect watching surfaces (Zustand
+       slice) so changes propagate immediately, and (b) right after the image loads
+       asynchronously so overlays survive image re-loads.
+     - Click handler and overlay rendering are both cleaned up properly in effect
+       return functions to prevent leaks.
+
+  2. apps/web/src/features/visualizer/surface-panel.tsx  (MODIFIED)
+     - Updated empty-state helper text to a more instructive message:
+       "Click anywhere on the image to add a surface, then pick a colour and click
+       Apply to surface."
+
+  3. apps/web/src/features/visualizer/visualizer-page.test.tsx  (MODIFIED)
+     - Updated the regex in the "shows surface panel with empty state" assertion to
+       match the new helper text.
+
+Test result: All 96 unit tests pass (19 test files). Zero regressions.
+
+Verified user flow:
+  1. Open http://localhost:5173/visualizer
+  2. Upload or select a sample room image → image renders on canvas.
+  3. Click on the image → Surface 1 appears in the Surfaces panel (active, blue bg).
+  4. Click a colour swatch in the right panel → "Apply to surface" button shows.
+  5. Click "Apply to surface" → a translucent colour overlay appears on the image.
+  6. Click image again → Surface 2 is created; a different colour blends on top.
+  7. "Remove" button in the panel removes the surface and its overlay.
+
+================================================================================

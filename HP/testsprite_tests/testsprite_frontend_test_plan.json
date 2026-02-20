@@ -1,0 +1,61 @@
+[
+  {
+    "id": "TC001",
+    "title": "Home page loads and shows Get Started CTA",
+    "description": "Verify the home page loads and displays the value proposition with a link to the Visualizer",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      { "type": "action", "description": "Navigate to the home page (root /)" },
+      { "type": "assertion", "description": "Verify page shows heading about visualizing colour" },
+      { "type": "assertion", "description": "Verify Get Started or similar CTA link is present" }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Navigate to Visualizer from Home",
+    "description": "User can click Get Started and reach the Visualizer page",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      { "type": "action", "description": "Navigate to home page" },
+      { "type": "action", "description": "Click the Get Started link" },
+      { "type": "assertion", "description": "Verify URL is /visualizer" },
+      { "type": "assertion", "description": "Verify upload zone or Colour Visualizer heading is visible" }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Visualizer shows upload zone when no image",
+    "description": "When on Visualizer without an image, upload area and sample gallery are shown",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      { "type": "action", "description": "Navigate to /visualizer" },
+      { "type": "assertion", "description": "Verify upload zone or drop area is visible" },
+      { "type": "assertion", "description": "Verify sample gallery or sample rooms are present" }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Colour Visualizer heading visible",
+    "description": "Visualizer page shows Colour Visualizer title",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      { "type": "action", "description": "Navigate to /visualizer" },
+      { "type": "assertion", "description": "Verify Colour Visualizer or similar heading is displayed" }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Unknown route shows 404",
+    "description": "Navigating to an unknown path shows not found page",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      { "type": "action", "description": "Navigate to /unknown-route-404-test" },
+      { "type": "assertion", "description": "Verify 404 or not found content is displayed" }
+    ]
+  }
+]

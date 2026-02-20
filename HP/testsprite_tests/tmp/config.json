@@ -1,0 +1,16 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3001",
+  "executionArgs": {
+    "projectName": "hempel-colour-visualizer-source",
+    "projectPath": "/Users/krishsharma/Desktop/hempel-colour-visualizer-source",
+    "testIds": [],
+    "additionalInstruction": "",
+    "envs": {
+      "API_KEY": "sk-user-YqNmOGObgEfCzdhWXeBfhlSOZuQUCfWkFXaj3h-ebtptnDBqWgXApdGpkfLLxRUtCf2EqlCSkUc_fCPOhKhJkyYjX7LVCNv2XHz0yp_gsPIg1j2lb6FYgeTXZSh4jcNS6gM"
+    }
+  },
+  "proxy": "http://2e1d8de0-1230-4a14-a1b3-46483ee92ce0:cXZg3aqWWE2SbXauQyuGka4IvZ6hlIGa@tun.testsprite.com:8080"
+}

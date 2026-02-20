@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hempel Colour Visualizer &mdash; Implemented User Flows</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --surface-2: #eef0f4;
+      --border: #d8dce5;
+      --border-light: #e8ecf1;
+      --text: #1a1d26;
+      --text-muted: #5f6577;
+      --accent: #2563eb;
+      --accent-light: #dbeafe;
+      --accent-dim: #1e40af;
+      --green: #059669;
+      --green-light: #d1fae5;
+      --yellow: #d97706;
+      --yellow-light: #fef3c7;
+      --red: #dc2626;
+      --red-light: #fee2e2;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --orange: #ea580c;
+      --orange-light: #ffedd5;
+      --cyan: #0891b2;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #f7f8fa 50%, #f5f3ff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; color: var(--accent-dim); margin-bottom: 0.5rem; }
+    .hero .subtitle { color: var(--text-muted); font-size: 1rem; }
+    .hero .meta { margin-top: 1rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .hero .meta span { font-size: 0.8rem; color: var(--text-muted); background: var(--bg); border: 1px solid var(--border); padding: 0.3rem 0.8rem; border-radius: 999px; }
+
+    /* ---- LAYOUT ---- */
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    /* ---- TOC ---- */
+    .toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem 2rem; margin-bottom: 2.5rem; }
+    .toc h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 1rem; }
+    .toc ol { list-style: none; counter-reset: toc; }
+    .toc ol li { counter-increment: toc; margin-bottom: 0.4rem; }
+    .toc ol li::before { content: counter(toc, decimal-leading-zero) "."; color: var(--accent); font-weight: 600; margin-right: 0.5rem; font-size: 0.85rem; }
+    .toc a { color: var(--text); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+    .toc a:hover { color: var(--accent); }
+
+    /* ---- SECTIONS ---- */
+    section { margin-bottom: 3rem; }
+    section > h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border); display: flex; align-items: center; gap: 0.6rem; }
+    section > h2 .num { background: var(--accent); color: #fff; font-size: 0.75rem; width: 1.6rem; height: 1.6rem; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+    h3 { font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0 0.6rem; color: var(--accent-dim); }
+    h4 { font-size: 0.95rem; font-weight: 600; margin: 1.2rem 0 0.4rem; color: var(--purple); }
+
+    p, li { font-size: 0.95rem; }
+    p { margin-bottom: 0.8rem; }
+    ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+    li { margin-bottom: 0.35rem; }
+
+    /* ---- CARDS ---- */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .card.highlight { border-left: 3px solid var(--accent); }
+    .card.warn { border-left: 3px solid var(--yellow); }
+    .card.success { border-left: 3px solid var(--green); }
+    .card.danger { border-left: 3px solid var(--red); }
+    .card .card-title { font-weight: 600; margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .card .card-title .badge { font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 999px; margin-left: 0.5rem; vertical-align: middle; font-weight: 600; }
+    .badge-blue { background: var(--accent-light); color: var(--accent-dim); }
+    .badge-green { background: var(--green-light); color: var(--green); }
+    .badge-yellow { background: var(--yellow-light); color: var(--yellow); }
+    .badge-purple { background: var(--purple-light); color: var(--purple); }
+    .badge-red { background: var(--red-light); color: var(--red); }
+    .badge-orange { background: var(--orange-light); color: var(--orange); }
+
+    /* ---- CODE ---- */
+    code { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace; font-size: 0.85rem; }
+    p code, li code, td code { background: var(--surface-2); padding: 0.15rem 0.4rem; border-radius: 4px; color: var(--cyan); }
+
+    /* ---- TABLES ---- */
+    table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border-light); }
+    th { color: var(--text-muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; background: var(--surface); }
+    tr:hover td { background: var(--surface); }
+
+    /* ---- FLOWCHART ---- */
+    .flowchart { margin: 1.5rem 0; }
+    .flow-layer { border: 2px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 0; background: var(--bg); position: relative; }
+    .flow-layer.client { border-color: var(--accent); background: #f0f6ff; }
+    .flow-layer.server { border-color: var(--green); background: #f0fdf9; }
+    .flow-layer.data { border-color: var(--purple); background: #faf5ff; }
+    .flow-layer-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.2rem 0.6rem; border-radius: 4px; position: absolute; top: -0.7rem; left: 1rem; }
+    .flow-layer.client .flow-layer-title { background: var(--accent); color: #fff; }
+    .flow-layer.server .flow-layer-title { background: var(--green); color: #fff; }
+    .flow-layer.data .flow-layer-title { background: var(--purple); color: #fff; }
+    .flow-boxes { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
+    .flow-box { flex: 1; min-width: 120px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem; text-align: center; }
+    .flow-box .fb-title { font-weight: 700; font-size: 0.85rem; margin-bottom: 0.25rem; color: var(--text); }
+    .flow-box .fb-tech { font-size: 0.75rem; color: var(--text-muted); }
+    .flow-box.dimmed { opacity: 0.4; border-style: dashed; }
+    .flow-arrow { display: flex; justify-content: center; padding: 0.35rem 0; }
+    .flow-arrow svg { display: block; }
+    .flow-arrow-label { font-size: 0.72rem; color: var(--text-muted); text-align: center; margin-top: -0.15rem; margin-bottom: 0.15rem; }
+
+    /* ---- STEP TABLES ---- */
+    .step-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+      table-layout: fixed;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .step-table thead th {
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.55rem 0.7rem;
+      border-bottom: 2px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .step-table thead th:first-child { width: 2.5rem; text-align: center; }
+    .step-table thead th:nth-child(2) { width: 22%; }
+    .step-table thead th:nth-child(3) { width: 40%; }
+    .step-table thead th:nth-child(4) { width: auto; }
+    .step-table tbody td {
+      padding: 0.6rem 0.7rem;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-light);
+      line-height: 1.55;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    .step-table tbody tr:last-child td { border-bottom: none; }
+    .step-table .sn {
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--surface);
+      vertical-align: middle;
+    }
+    .step-table .uc { background: #fefce8; }
+    .step-table .mc { background: #f0f6ff; }
+    .step-table .dc { background: #f0fdf9; }
+    .step-table .mod-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      background: var(--accent-light);
+      color: var(--accent-dim);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      font-family: 'JetBrains Mono', monospace;
+      margin-right: 0.25rem;
+      margin-bottom: 0.15rem;
+      white-space: nowrap;
+    }
+    .step-table .mod-tag.server { background: var(--green-light); color: var(--green); }
+    .step-table .mod-tag.data { background: var(--purple-light); color: var(--purple); }
+    .step-table .mod-tag.state { background: var(--orange-light); color: var(--orange); }
+    .step-table code { font-size: 0.78rem; word-break: break-all; }
+    .step-table td code { background: var(--surface-2); padding: 0.1rem 0.3rem; border-radius: 3px; color: var(--cyan); }
+
+    .vtag { font-size: 0.7rem; font-weight: 600; background: var(--green-light); color: var(--green); padding: 0.1rem 0.4rem; border-radius: 4px; margin-left: 0.3rem; vertical-align: middle; font-family: 'JetBrains Mono', monospace; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    @media (max-width: 640px) {
+      .two-col { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.6rem; }
+      .flow-boxes { flex-direction: column; }
+      .step-table { font-size: 0.78rem; }
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- HERO -->
+<!-- ============================================================ -->
+<div class="hero">
+  <h1>Hempel Colour Visualizer</h1>
+  <p class="subtitle">Implemented User Flows &mdash; Current State of the Application</p>
+  <div class="meta">
+    <span>Flows: 7 Implemented</span>
+    <span>Tests: 86 Passing</span>
+    <span>Milestone: 3 Complete</span>
+    <span>Date: Feb 2026</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ============================================================ -->
+<!-- TOC -->
+<!-- ============================================================ -->
+<nav class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#s1">Module Map (As Implemented)</a></li>
+    <li><a href="#s2">Flow 1: Navigation &amp; Routing</a></li>
+    <li><a href="#s3">Flow 2: Image Upload &amp; Validation</a></li>
+    <li><a href="#s4">Flow 3: Canvas View &amp; Zoom</a></li>
+    <li><a href="#s5">Flow 4: Colour Browsing &amp; Search</a></li>
+    <li><a href="#s6">Flow 5: Colour Selection &amp; Application</a></li>
+    <li><a href="#s7">Flow 6: Undo / Redo &amp; Before/After</a></li>
+    <li><a href="#s8">Flow 7: Reset Visualizer</a></li>
+    <li><a href="#s9">API Endpoints</a></li>
+    <li><a href="#s10">State Management Map</a></li>
+    <li><a href="#s11">Complete Happy-Path Flow</a></li>
+    <li><a href="#s12">Not Yet Implemented</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<!-- 1. MODULE MAP -->
+<!-- ============================================================ -->
+<section id="s1">
+  <h2><span class="num">01</span> Module Map (As Implemented)</h2>
+
+  <p>This diagram shows the modules that are <strong>currently wired and functional</strong>. Dimmed boxes indicate modules that exist in the architecture plan but are not yet connected to the UI.</p>
+
+  <div class="flowchart">
+
+    <div class="flow-layer client">
+      <span class="flow-layer-title">Browser (React 19 SPA)</span>
+      <div class="flow-boxes">
+        <div class="flow-box">
+          <div class="fb-title">Upload Zone</div>
+          <div class="fb-tech">Drag &amp; drop<br>File input<br>Type + size validation</div>
+        </div>
+        <div class="flow-box">
+          <div class="fb-title">Canvas Area</div>
+          <div class="fb-tech">Image display<br>CSS zoom transform<br>Before/after overlay</div>
+        </div>
+        <div class="flow-box">
+          <div class="fb-title">Colour Panel</div>
+          <div class="fb-tech">Search, filter<br>Swatch grid, detail<br>TanStack Query</div>
+        </div>
+        <div class="flow-box">
+          <div class="fb-title">Toolbar</div>
+          <div class="fb-tech">Zoom +/&minus;<br>Undo/redo<br>Before/after, reset</div>
+        </div>
+        <div class="flow-box">
+          <div class="fb-title">Zustand Stores</div>
+          <div class="fb-tech">visualizer-store<br>colour-store<br>app-store</div>
+        </div>
+        <div class="flow-box dimmed">
+          <div class="fb-title">AI Engine</div>
+          <div class="fb-tech">Not yet wired<br>ONNX / SAM2<br>Planned</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow">
+      <svg width="24" height="32" viewBox="0 0 24 32"><path d="M12 0 L12 24 M6 18 L12 26 L18 18" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="flow-arrow-label">REST API &bull; JSON &bull; Vite dev proxy <code>/api</code> &rarr; <code>localhost:3001</code></div>
+
+    <div class="flow-layer server">
+      <span class="flow-layer-title">Backend (Fastify 5 &bull; Node 22)</span>
+      <div class="flow-boxes">
+        <div class="flow-box">
+          <div class="fb-title">Fastify API</div>
+          <div class="fb-tech">Health, colours, palettes<br>CORS, error handler<br>Zod validation</div>
+        </div>
+        <div class="flow-box">
+          <div class="fb-title">Services Layer</div>
+          <div class="fb-tech">ColourService<br>PaletteService<br>DI via Fastify decorate</div>
+        </div>
+        <div class="flow-box dimmed">
+          <div class="fb-title">Payload CMS</div>
+          <div class="fb-tech">Env-gated plugin<br>Not active in dev<br>Planned</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow">
+      <svg width="24" height="32" viewBox="0 0 24 32"><path d="M12 0 L12 24 M6 18 L12 26 L18 18" stroke="#94a3b8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="flow-arrow-label">Drizzle ORM &bull; SQL Queries</div>
+
+    <div class="flow-layer data">
+      <span class="flow-layer-title">Data &amp; Storage</span>
+      <div class="flow-boxes">
+        <div class="flow-box">
+          <div class="fb-title">PostgreSQL 16</div>
+          <div class="fb-tech">palettes, colours<br>media, admin_users<br>Drizzle schema</div>
+        </div>
+        <div class="flow-box">
+          <div class="fb-title">localStorage</div>
+          <div class="fb-tech">Recent colours<br>Zustand persist<br>hempel-colour-store</div>
+        </div>
+        <div class="flow-box dimmed">
+          <div class="fb-title">S3 / CDN</div>
+          <div class="fb-tech">Not yet wired<br>Object storage<br>Planned</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. FLOW 1: NAVIGATION -->
+<!-- ============================================================ -->
+<section id="s2">
+  <h2><span class="num">02</span> Flow 1: Navigation &amp; Routing</h2>
+
+  <div class="card highlight">
+    <div class="card-title">Trigger <span class="badge badge-blue">Implemented</span></div>
+    <p>User opens the application. React Router handles three routes with lazy-loaded pages wrapped in a shared layout.</p>
+  </div>
+
+  <table class="step-table">
+    <thead><tr><th>#</th><th>User Action</th><th>Module &amp; Processing</th><th>Output / State Change</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sn">01</td>
+        <td class="uc">Opens <code>/</code> in browser</td>
+        <td class="mc"><span class="mod-tag">React Router</span> Matches <code>/</code> route. <code>React.lazy()</code> loads <code>home-page.tsx</code></td>
+        <td class="dc">Home page renders inside <code>RootLayout</code>. Hero section with "Get Started" CTA visible</td>
+      </tr>
+      <tr>
+        <td class="sn">02</td>
+        <td class="uc">Clicks "Get Started" button <em>or</em> "Visualizer" nav link</td>
+        <td class="mc"><span class="mod-tag">React Router</span> Client-side navigation to <code>/visualizer</code>. Lazy-loads <code>visualizer-page.tsx</code></td>
+        <td class="dc">Visualizer page renders. Upload zone shown (no image yet). Active nav link highlighted blue</td>
+      </tr>
+      <tr>
+        <td class="sn">03</td>
+        <td class="uc">Clicks "Home" nav link or header logo</td>
+        <td class="mc"><span class="mod-tag">React Router</span> Client-side navigation to <code>/</code></td>
+        <td class="dc">Home page restored. Visualizer state preserved in Zustand (not reset by navigation)</td>
+      </tr>
+      <tr>
+        <td class="sn">04</td>
+        <td class="uc">Navigates to unknown URL (e.g. <code>/foo</code>)</td>
+        <td class="mc"><span class="mod-tag">React Router</span> Catch-all <code>*</code> route loads <code>not-found-page.tsx</code></td>
+        <td class="dc">404 page with "Page not found" message and link back to home</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>Source Files</h4>
+  <ul>
+    <li><code>apps/web/src/routes.tsx</code> &mdash; lazy route definitions</li>
+    <li><code>apps/web/src/app.tsx</code> &mdash; QueryClientProvider + BrowserRouter</li>
+    <li><code>apps/web/src/components/layouts/root-layout.tsx</code> &mdash; header nav + footer</li>
+    <li><code>apps/web/src/features/home/home-page.tsx</code> &mdash; landing page</li>
+    <li><code>apps/web/src/features/errors/not-found-page.tsx</code> &mdash; 404 page</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. FLOW 2: IMAGE UPLOAD -->
+<!-- ============================================================ -->
+<section id="s3">
+  <h2><span class="num">03</span> Flow 2: Image Upload &amp; Validation</h2>
+
+  <div class="card highlight">
+    <div class="card-title">Trigger <span class="badge badge-blue">Implemented</span></div>
+    <p>User arrives at the visualizer page and sees the upload zone. Two entry points: drag-and-drop or click-to-browse file picker.</p>
+  </div>
+
+  <h3>Path A: Drag &amp; Drop</h3>
+  <table class="step-table">
+    <thead><tr><th>#</th><th>User Action</th><th>Module &amp; Processing</th><th>Output / State Change</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sn">01</td>
+        <td class="uc">Drags an image file over the upload zone</td>
+        <td class="mc"><span class="mod-tag">UploadZone</span> <code>onDragOver</code> handler fires, sets <code>dragActive = true</code></td>
+        <td class="dc">Drop zone border turns blue, background tints to <code>bg-blue-50</code>. Visual invite to drop</td>
+      </tr>
+      <tr>
+        <td class="sn">02</td>
+        <td class="uc">Drops the file</td>
+        <td class="mc"><span class="mod-tag">UploadZone</span> <code>onDrop</code> handler captures <code>e.dataTransfer.files[0]</code>. Passes to <code>handleFile()</code></td>
+        <td class="dc">File extracted. Drag state cleared. Validation begins</td>
+      </tr>
+      <tr>
+        <td class="sn">03</td>
+        <td class="uc">&mdash; (automatic)</td>
+        <td class="mc"><span class="mod-tag">UploadZone</span> <code>validate()</code> checks file type against <code>IMAGE_LIMITS.ACCEPTED_FORMATS</code> (JPEG, PNG) and size against <code>IMAGE_LIMITS.MAX_FILE_SIZE_MB</code> (20 MB)</td>
+        <td class="dc">Pass &rarr; proceed to step 04. Fail &rarr; error message displayed via <code>role="alert"</code>, flow stops</td>
+      </tr>
+      <tr>
+        <td class="sn">04</td>
+        <td class="uc">Sees the image appear on canvas</td>
+        <td class="mc"><span class="mod-tag">VisualizerPage</span> Calls <code>visualizerStore.setImage(file)</code>. Creates Object URL via <code>URL.createObjectURL()</code></td>
+        <td class="dc"><span class="mod-tag state">visualizer-store</span> <code>imageFile</code> set, <code>imageUrl</code> created, <code>surfaces</code> reset to <code>[]</code>, undo/redo stacks cleared</td>
+      </tr>
+      <tr>
+        <td class="sn">05</td>
+        <td class="uc">Page layout transforms</td>
+        <td class="mc"><span class="mod-tag">VisualizerPage</span> Conditional render: <code>imageUrl</code> truthy &rarr; shows Canvas + Toolbar + SurfacePanel + ColourPanel sidebar</td>
+        <td class="dc">Full visualizer workspace visible. Upload zone replaced by canvas area</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Path B: Click to Browse</h3>
+  <table class="step-table">
+    <thead><tr><th>#</th><th>User Action</th><th>Module &amp; Processing</th><th>Output / State Change</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sn">01</td>
+        <td class="uc">Clicks the upload zone (or presses Enter/Space when focused)</td>
+        <td class="mc"><span class="mod-tag">UploadZone</span> <code>onClick</code> / <code>onKeyDown</code> triggers hidden <code>&lt;input type="file"&gt;</code> via ref click</td>
+        <td class="dc">Native file picker opens. <code>accept="image/jpeg,image/png"</code> pre-filters the dialog</td>
+      </tr>
+      <tr>
+        <td class="sn">02</td>
+        <td class="uc">Selects a file from the dialog</td>
+        <td class="mc"><span class="mod-tag">UploadZone</span> <code>onChange</code> captures <code>e.target.files[0]</code>. Same <code>handleFile()</code> + validation as drag path</td>
+        <td class="dc">Identical to drag path steps 03&ndash;05</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Validation Error Cases</h3>
+  <div class="two-col">
+    <div class="card danger">
+      <div class="card-title">Invalid File Type</div>
+      <p>GIF, WebP, SVG, etc. &rarr; <code>"Only JPEG and PNG images are supported."</code></p>
+    </div>
+    <div class="card danger">
+      <div class="card-title">File Too Large</div>
+      <p>Over 20 MB &rarr; <code>"File must be under 20 MB."</code></p>
+    </div>
+  </div>
+
+  <h4>Source Files</h4>
+  <ul>
+    <li><code>apps/web/src/features/visualizer/upload-zone.tsx</code> &mdash; drag/drop/click handlers + validation</li>
+    <li><code>apps/web/src/features/visualizer/visualizer-page.tsx</code> &mdash; conditional layout (upload vs. workspace)</li>
+    <li><code>apps/web/src/stores/visualizer-store.ts</code> &mdash; <code>setImage()</code> action</li>
+    <li><code>packages/shared/src/constants/index.ts</code> &mdash; <code>IMAGE_LIMITS</code> (formats, size)</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. FLOW 3: CANVAS & ZOOM -->
+<!-- ============================================================ -->
+<section id="s4">
+  <h2><span class="num">04</span> Flow 3: Canvas View &amp; Zoom</h2>
+
+  <div class="card highlight">
+    <div class="card-title">Trigger <span class="badge badge-blue">Implemented</span></div>
+    <p>Image is loaded. User sees it in the canvas area and can zoom in/out via toolbar buttons. The before/after overlay is also controlled here.</p>
+  </div>
+
+  <table class="step-table">
+    <thead><tr><th>#</th><th>User Action</th><th>Module &amp; Processing</th><th>Output / State Change</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sn">01</td>
+        <td class="uc">Sees uploaded image in canvas area</td>
+        <td class="mc"><span class="mod-tag">CanvasArea</span> Renders <code>&lt;img&gt;</code> with <code>imageUrl</code> from store. CSS transform: <code>scale(zoom)</code></td>
+        <td class="dc">Image displayed at 100% zoom initially. Centred in the canvas viewport</td>
+      </tr>
+      <tr>
+        <td class="sn">02</td>
+        <td class="uc">Clicks <code>+</code> zoom button</td>
+        <td class="mc"><span class="mod-tag">Toolbar</span> Calls <code>visualizerStore.zoomIn()</code>. Increments <code>zoom</code> by <code>0.25</code></td>
+        <td class="dc"><span class="mod-tag state">visualizer-store</span> <code>zoom</code> updated (max <code>4.0</code>). Toolbar displays new percentage (e.g. "125%")</td>
+      </tr>
+      <tr>
+        <td class="sn">03</td>
+        <td class="uc">Clicks <code>&minus;</code> zoom button</td>
+        <td class="mc"><span class="mod-tag">Toolbar</span> Calls <code>visualizerStore.zoomOut()</code>. Decrements <code>zoom</code> by <code>0.25</code></td>
+        <td class="dc"><span class="mod-tag state">visualizer-store</span> <code>zoom</code> updated (min <code>0.25</code>). Buttons disable at boundaries</td>
+      </tr>
+      <tr>
+        <td class="sn">04</td>
+        <td class="uc">Clicks "Before/After" toggle</td>
+        <td class="mc"><span class="mod-tag">Toolbar</span> Calls <code>visualizerStore.toggleBeforeAfter()</code>. <span class="mod-tag">CanvasArea</span> conditionally renders overlay label</td>
+        <td class="dc"><span class="mod-tag state">visualizer-store</span> <code>showBeforeAfter</code> toggled. "Before / After" text overlaid on canvas. Button shows <code>aria-pressed</code> state</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>Zoom Boundaries</h4>
+  <table>
+    <thead><tr><th>Property</th><th>Value</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Minimum zoom</td><td><code>0.25</code> (25%)</td><td><code>&minus;</code> button disabled</td></tr>
+      <tr><td>Default zoom</td><td><code>1.0</code> (100%)</td><td>Set on image load</td></tr>
+      <tr><td>Maximum zoom</td><td><code>4.0</code> (400%)</td><td><code>+</code> button disabled</td></tr>
+      <tr><td>Increment</td><td><code>0.25</code></td><td>Per click</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Source Files</h4>
+  <ul>
+    <li><code>apps/web/src/features/visualizer/canvas-area.tsx</code> &mdash; image display + zoom CSS transform</li>
+    <li><code>apps/web/src/features/visualizer/toolbar.tsx</code> &mdash; zoom buttons, before/after toggle</li>
+    <li><code>apps/web/src/stores/visualizer-store.ts</code> &mdash; <code>zoomIn()</code>, <code>zoomOut()</code>, <code>toggleBeforeAfter()</code></li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. FLOW 4: COLOUR BROWSING -->
+<!-- ============================================================ -->
+<section id="s5">
+  <h2><span class="num">05</span> Flow 4: Colour Browsing &amp; Search</h2>
+
+  <div class="card highlight">
+    <div class="card-title">Trigger <span class="badge badge-blue">Implemented</span></div>
+    <p>The colour panel appears as a sidebar when an image is loaded. Palettes are fetched from the API on mount. Users browse collections, search by name, and filter by family or finish.</p>
+  </div>
+
+  <h3>Data Loading (Background)</h3>
+  <table class="step-table">
+    <thead><tr><th>#</th><th>Trigger</th><th>Module &amp; Processing</th><th>Output / State Change</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sn">01</td>
+        <td class="uc">Visualizer page mounts</td>
+        <td class="mc"><span class="mod-tag">ColourPanel</span> TanStack Query fires <code>usePalettes()</code>. Request: <code>GET /api/v1/palettes</code></td>
+        <td class="dc">Loading state in panel while request in flight. Data cached with <code>staleTime: 5 min</code></td>
+      </tr>
+      <tr>
+        <td class="sn">02</td>
+        <td class="uc">&mdash; (automatic)</td>
+        <td class="mc"><span class="mod-tag server">Fastify API</span> <code>PaletteService.list()</code> queries <code>palettes</code> table via Drizzle ORM</td>
+        <td class="dc">Response: <code>{ data: Collection[], meta: { timestamp } }</code></td>
+      </tr>
+      <tr>
+        <td class="sn">03</td>
+        <td class="uc">Collections section populates</td>
+        <td class="mc"><span class="mod-tag">PaletteList</span> Renders accordion items for each collection. Collapsed by default</td>
+        <td class="dc">Collection names visible with expand/collapse arrows. Recently used section shown above (if any)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Collection Browsing</h3>
+  <table class="step-table">
+    <thead><tr><th>#</th><th>User Action</th><th>Module &amp; Processing</th><th>Output / State Change</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sn">04</td>
+        <td class="uc">Clicks a collection name to expand it</td>
+        <td class="mc"><span class="mod-tag">PaletteList</span> Toggles local <code>expanded</code> state. <code>usePalette(id)</code> fires to fetch collection detail</td>
+        <td class="dc">API request: <code>GET /api/v1/palettes/{id}</code>. Colour grid renders inside accordion</td>
+      </tr>
+      <tr>
+        <td class="sn">05</td>
+        <td class="uc">Clicks collection name again to collapse</td>
+        <td class="mc"><span class="mod-tag">PaletteList</span> Toggles <code>expanded</code> state to false. Data remains cached</td>
+        <td class="dc">Colour grid hidden. Arrow indicator returns to collapsed state</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Search &amp; Filter</h3>
+  <table class="step-table">
+    <thead><tr><th>#</th><th>User Action</th><th>Module &amp; Processing</th><th>Output / State Change</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sn">06</td>
+        <td class="uc">Types in the search box (e.g. "Ocean")</td>
+        <td class="mc"><span class="mod-tag">ColourSearch</span> Updates <code>colourStore.searchQuery</code>. <span class="mod-tag">ColourPanel</span> detects active filters &rarr; switches from collections view to search results view</td>
+        <td class="dc"><span class="mod-tag state">colour-store</span> <code>searchQuery: "Ocean"</code>. <code>useColours()</code> fires with query params</td>
+      </tr>
+      <tr>
+        <td class="sn">07</td>
+        <td class="uc">Selects "Blues" from family dropdown</td>
+        <td class="mc"><span class="mod-tag">ColourSearch</span> Updates <code>colourStore.familyFilter</code>. Composable with search query</td>
+        <td class="dc"><span class="mod-tag state">colour-store</span> <code>familyFilter: "Blues"</code>. API: <code>GET /api/v1/colours?family=Blues</code></td>
+      </tr>
+      <tr>
+        <td class="sn">08</td>
+        <td class="uc">Selects "matte" from finish dropdown</td>
+        <td class="mc"><span class="mod-tag">ColourSearch</span> Updates <code>colourStore.finishFilter</code>. All three filters compose</td>
+        <td class="dc"><span class="mod-tag state">colour-store</span> <code>finishFilter: "matte"</code>. API: <code>GET /api/v1/colours?family=Blues&amp;finish=matte</code></td>
+      </tr>
+      <tr>
+        <td class="sn">09</td>
+        <td class="uc">Sees result count + colour grid</td>
+        <td class="mc"><span class="mod-tag">ColourSearch</span> Displays count (e.g. "12 colours"). <span class="mod-tag">ColourGrid</span> renders matching swatches. Empty state if no results</td>
+        <td class="dc">Grid shows filterable colour swatches. <code>"No colours found"</code> shown if empty</td>
+      </tr>
+      <tr>
+        <td class="sn">10</td>
+        <td class="uc">Clicks "Clear filters" button</td>
+        <td class="mc"><span class="mod-tag">ColourSearch</span> Calls <code>colourStore.clearFilters()</code>. Resets all three filter fields</td>
+        <td class="dc"><span class="mod-tag state">colour-store</span> All filters cleared. View returns to collections browse mode</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>API Query Parameters</h4>
+  <table>
+    <thead><tr><th>Parameter</th><th>Type</th><th>Source</th><th>Validated By</th></tr></thead>
+    <tbody>
+      <tr><td><code>family</code></td><td><code>string?</code></td><td>Family dropdown</td><td><code>coloursQuerySchema</code> (Zod)</td></tr>
+      <tr><td><code>finish</code></td><td><code>string?</code></td><td>Finish dropdown</td><td><code>coloursQuerySchema</code> (Zod)</td></tr>
+      <tr><td><code>page</code></td><td><code>number</code></td><td>Default: 1</td><td><code>coloursQuerySchema</code> (Zod)</td></tr>
+      <tr><td><code>limit</code></td><td><code>number</code></td><td>Default: 50</td><td><code>coloursQuerySchema</code> (Zod)</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Source Files</h4>
+  <ul>
+    <li><code>apps/web/src/features/colours/colour-panel.tsx</code> &mdash; panel container, mode switching</li>
+    <li><code>apps/web/src/features/colours/colour-search.tsx</code> &mdash; search input + filter dropdowns</li>
+    <li><code>apps/web/src/features/colours/colour-grid.tsx</code> &mdash; responsive swatch grid + empty state</li>
+    <li><code>apps/web/src/features/colours/palette-list.tsx</code> &mdash; expandable collection accordion</li>
+    <li><code>apps/web/src/hooks/use-colours.ts</code> &mdash; <code>useColours()</code>, <code>useColour()</code> query hooks</li>
+    <li><code>apps/web/src/hooks/use-palettes.ts</code> &mdash; <code>usePalettes()</code>, <code>usePalette()</code> query hooks</li>
+    <li><code>apps/web/src/stores/colour-store.ts</code> &mdash; search/filter state + actions</li>
+    <li><code>apps/api/src/routes/colours.ts</code> &mdash; <code>GET /colours</code>, <code>GET /colours/:id</code></li>
+    <li><code>apps/api/src/routes/palettes.ts</code> &mdash; <code>GET /palettes</code>, <code>GET /palettes/:id</code></li>
+    <li><code>apps/api/src/services/colour-service.ts</code> &mdash; query logic with Drizzle</li>
+    <li><code>apps/api/src/services/palette-service.ts</code> &mdash; query logic with Drizzle</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. FLOW 5: COLOUR SELECTION & APPLICATION -->
+<!-- ============================================================ -->
+<section id="s6">
+  <h2><span class="num">06</span> Flow 5: Colour Selection &amp; Application</h2>
+
+  <div class="card highlight">
+    <div class="card-title">Trigger <span class="badge badge-blue">Implemented</span></div>
+    <p>User selects a colour from the grid or collections. The detail panel shows full information. If a surface is active, the colour can be applied to it. Recently used colours persist across sessions.</p>
+  </div>
+
+  <h3>Selection &amp; Detail</h3>
+  <table class="step-table">
+    <thead><tr><th>#</th><th>User Action</th><th>Module &amp; Processing</th><th>Output / State Change</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sn">01</td>
+        <td class="uc">Hovers over a colour swatch</td>
+        <td class="mc"><span class="mod-tag">ColourSwatch</span> <code>onMouseEnter</code> fires. <span class="mod-tag">ColourPanel</span> picks up <code>hoveredColour</code> and shows detail</td>
+        <td class="dc"><span class="mod-tag state">colour-store</span> <code>hoveredColour</code> set. Swatch scales up (<code>hover:scale-110</code>). Detail panel previews colour info</td>
+      </tr>
+      <tr>
+        <td class="sn">02</td>
+        <td class="uc">Clicks a colour swatch</td>
+        <td class="mc"><span class="mod-tag">ColourSwatch</span> <code>onClick</code> fires. <code>colourStore.selectColour(colour)</code> called</td>
+        <td class="dc"><span class="mod-tag state">colour-store</span> <code>selectedColour</code> set. Swatch shows blue border + ring. Added to <code>recentColours</code></td>
+      </tr>
+      <tr>
+        <td class="sn">03</td>
+        <td class="uc">Sees colour detail panel</td>
+        <td class="mc"><span class="mod-tag">ColourDetail</span> Renders: large 96px swatch, name, SKU, hex, RGB values, finish (capitalised), LRV, tag pills</td>
+        <td class="dc">Full colour information visible. "Apply to surface" button shown if on visualizer page</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Application to Surface</h3>
+  <table class="step-table">
+    <thead><tr><th>#</th><th>User Action</th><th>Module &amp; Processing</th><th>Output / State Change</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sn">04</td>
+        <td class="uc">Clicks a surface in the Surface Panel to make it active</td>
+        <td class="mc"><span class="mod-tag">SurfacePanel</span> Sets <code>visualizerStore.activeSurfaceId</code></td>
+        <td class="dc"><span class="mod-tag state">visualizer-store</span> <code>activeSurfaceId</code> updated. Active surface highlighted blue</td>
+      </tr>
+      <tr>
+        <td class="sn">05</td>
+        <td class="uc">Clicks "Apply to surface" in colour detail <em>or</em> selects colour while surface is active</td>
+        <td class="mc"><span class="mod-tag">VisualizerPage</span> Calls <code>visualizerStore.applySurfaceColour(activeSurfaceId, colour)</code></td>
+        <td class="dc"><span class="mod-tag state">visualizer-store</span> Snapshot pushed to <code>undoStack</code>. Surface colour updated. <code>redoStack</code> cleared</td>
+      </tr>
+      <tr>
+        <td class="sn">06</td>
+        <td class="uc">Sees surface updated in Surface Panel</td>
+        <td class="mc"><span class="mod-tag">SurfacePanel</span> Re-renders: surface item shows colour swatch + colour name</td>
+        <td class="dc">Visual confirmation that colour was applied. Surface stays active for further changes</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Recently Used Colours (Persistence)</h3>
+  <table class="step-table">
+    <thead><tr><th>#</th><th>Trigger</th><th>Module &amp; Processing</th><th>Output / State Change</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sn">07</td>
+        <td class="uc">&mdash; (automatic on colour selection)</td>
+        <td class="mc"><span class="mod-tag state">colour-store</span> <code>selectColour()</code> prepends colour to <code>recentColours</code>. Duplicates removed. Max 15 kept</td>
+        <td class="dc"><span class="mod-tag data">localStorage</span> Persisted under key <code>hempel-colour-store</code> via Zustand <code>persist</code> middleware</td>
+      </tr>
+      <tr>
+        <td class="sn">08</td>
+        <td class="uc">Refreshes page or returns later</td>
+        <td class="mc"><span class="mod-tag state">colour-store</span> Zustand rehydrates <code>recentColours</code> from localStorage on mount</td>
+        <td class="dc">"Recently used" section visible in colour panel with previously selected colours</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>Source Files</h4>
+  <ul>
+    <li><code>apps/web/src/features/colours/colour-swatch.tsx</code> &mdash; hover + click handlers</li>
+    <li><code>apps/web/src/features/colours/colour-detail.tsx</code> &mdash; detail display + apply button</li>
+    <li><code>apps/web/src/features/visualizer/surface-panel.tsx</code> &mdash; surface list + active selection</li>
+    <li><code>apps/web/src/features/visualizer/visualizer-page.tsx</code> &mdash; wires apply callback</li>
+    <li><code>apps/web/src/stores/colour-store.ts</code> &mdash; <code>selectColour()</code>, <code>recentColours</code>, persist</li>
+    <li><code>apps/web/src/stores/visualizer-store.ts</code> &mdash; <code>applySurfaceColour()</code>, undo snapshot</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. FLOW 6: UNDO / REDO -->
+<!-- ============================================================ -->
+<section id="s7">
+  <h2><span class="num">07</span> Flow 6: Undo / Redo &amp; Before/After</h2>
+
+  <div class="card highlight">
+    <div class="card-title">Trigger <span class="badge badge-blue">Implemented</span></div>
+    <p>Every colour application creates an undo snapshot. The user can step backwards and forwards through the history. The undo stack holds up to 20 snapshots (configured via <code>UNDO_HISTORY_STACK_SIZE</code>).</p>
+  </div>
+
+  <h3>Undo</h3>
+  <table class="step-table">
+    <thead><tr><th>#</th><th>User Action</th><th>Module &amp; Processing</th><th>Output / State Change</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sn">01</td>
+        <td class="uc">Clicks "Undo" button in toolbar</td>
+        <td class="mc"><span class="mod-tag">Toolbar</span> Calls <code>visualizerStore.undo()</code></td>
+        <td class="dc"><span class="mod-tag state">visualizer-store</span> Current <code>surfaces</code> pushed to <code>redoStack</code>. Previous snapshot popped from <code>undoStack</code> and set as <code>surfaces</code></td>
+      </tr>
+      <tr>
+        <td class="sn">02</td>
+        <td class="uc">Sees surface revert to previous colour</td>
+        <td class="mc"><span class="mod-tag">SurfacePanel</span> Re-renders with restored surface state</td>
+        <td class="dc">Visual confirmation. Undo button disabled if stack is now empty</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Redo</h3>
+  <table class="step-table">
+    <thead><tr><th>#</th><th>User Action</th><th>Module &amp; Processing</th><th>Output / State Change</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sn">03</td>
+        <td class="uc">Clicks "Redo" button in toolbar</td>
+        <td class="mc"><span class="mod-tag">Toolbar</span> Calls <code>visualizerStore.redo()</code></td>
+        <td class="dc"><span class="mod-tag state">visualizer-store</span> Current <code>surfaces</code> pushed to <code>undoStack</code>. Next snapshot popped from <code>redoStack</code> and set as <code>surfaces</code></td>
+      </tr>
+      <tr>
+        <td class="sn">04</td>
+        <td class="uc">Sees surface restored to re-applied colour</td>
+        <td class="mc"><span class="mod-tag">SurfacePanel</span> Re-renders with restored state</td>
+        <td class="dc">Redo button disabled if redo stack is now empty</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Undo/Redo Rules</h3>
+  <div class="two-col">
+    <div class="card success">
+      <div class="card-title">Creates Undo Snapshot</div>
+      <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+        <li>Applying a colour to a surface</li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <div class="card-title">Does NOT Create Snapshot</div>
+      <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+        <li>Removing a surface</li>
+        <li>Zoom changes</li>
+        <li>Before/after toggle</li>
+        <li>Selecting a surface (activation)</li>
+      </ul>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>Property</th><th>Value</th><th>Defined In</th></tr></thead>
+    <tbody>
+      <tr><td>Max undo stack size</td><td><code>20</code></td><td><code>UNDO_HISTORY_STACK_SIZE</code> in shared constants</td></tr>
+      <tr><td>New colour application</td><td>Clears redo stack</td><td><code>applySurfaceColour()</code></td></tr>
+      <tr><td>Stack overflow</td><td>Oldest snapshot discarded</td><td>FIFO when exceeding 20</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Source Files</h4>
+  <ul>
+    <li><code>apps/web/src/features/visualizer/toolbar.tsx</code> &mdash; undo/redo buttons with disabled states</li>
+    <li><code>apps/web/src/stores/visualizer-store.ts</code> &mdash; <code>undo()</code>, <code>redo()</code>, <code>applySurfaceColour()</code> with snapshot logic</li>
+    <li><code>packages/shared/src/constants/index.ts</code> &mdash; <code>UNDO_HISTORY_STACK_SIZE = 20</code></li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- 8. FLOW 7: RESET -->
+<!-- ============================================================ -->
+<section id="s8">
+  <h2><span class="num">08</span> Flow 7: Reset Visualizer</h2>
+
+  <div class="card highlight">
+    <div class="card-title">Trigger <span class="badge badge-red">Destructive</span></div>
+    <p>User clicks the red "Reset" button in the toolbar. The entire visualizer session is destroyed and the upload zone reappears.</p>
+  </div>
+
+  <table class="step-table">
+    <thead><tr><th>#</th><th>User Action</th><th>Module &amp; Processing</th><th>Output / State Change</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sn">01</td>
+        <td class="uc">Clicks red "Reset" button</td>
+        <td class="mc"><span class="mod-tag">Toolbar</span> Calls <code>visualizerStore.reset()</code></td>
+        <td class="dc"><span class="mod-tag state">visualizer-store</span> Complete state reset (see below)</td>
+      </tr>
+      <tr>
+        <td class="sn">02</td>
+        <td class="uc">Sees upload zone reappear</td>
+        <td class="mc"><span class="mod-tag">VisualizerPage</span> <code>imageUrl</code> is now <code>null</code> &rarr; conditional render switches back to <code>&lt;UploadZone /&gt;</code></td>
+        <td class="dc">Full workspace replaced by upload zone. User can upload a new image</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>State Cleared on Reset</h3>
+  <table>
+    <thead><tr><th>Property</th><th>Reset Value</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><code>imageFile</code></td><td><code>null</code></td><td>File reference released</td></tr>
+      <tr><td><code>imageUrl</code></td><td><code>null</code></td><td>Object URL revoked via <code>URL.revokeObjectURL()</code></td></tr>
+      <tr><td><code>surfaces</code></td><td><code>[]</code></td><td>All surfaces removed</td></tr>
+      <tr><td><code>activeSurfaceId</code></td><td><code>null</code></td><td>No active surface</td></tr>
+      <tr><td><code>zoom</code></td><td><code>1</code></td><td>Reset to 100%</td></tr>
+      <tr><td><code>showBeforeAfter</code></td><td><code>false</code></td><td>Overlay hidden</td></tr>
+      <tr><td><code>isSegmenting</code></td><td><code>false</code></td><td>Loading flag cleared</td></tr>
+      <tr><td><code>undoStack</code></td><td><code>[]</code></td><td>History cleared</td></tr>
+      <tr><td><code>redoStack</code></td><td><code>[]</code></td><td>History cleared</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card warn">
+    <div class="card-title">Not Affected by Reset</div>
+    <p><code>recentColours</code> in the <code>colour-store</code> is <strong>not</strong> cleared on reset &mdash; it persists in localStorage across sessions. Colour filters and search query are also preserved.</p>
+  </div>
+
+  <h4>Source Files</h4>
+  <ul>
+    <li><code>apps/web/src/features/visualizer/toolbar.tsx</code> &mdash; red reset button</li>
+    <li><code>apps/web/src/stores/visualizer-store.ts</code> &mdash; <code>reset()</code> action</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- 9. API ENDPOINTS -->
+<!-- ============================================================ -->
+<section id="s9">
+  <h2><span class="num">09</span> API Endpoints</h2>
+
+  <p>These are the endpoints currently implemented and wired to the frontend via TanStack Query hooks.</p>
+
+  <table>
+    <thead><tr><th>Method</th><th>Path</th><th>Handler</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>GET</code></td>
+        <td><code>/api/v1/health</code></td>
+        <td><code>routes/health.ts</code></td>
+        <td>Returns <code>{ status, version, timestamp }</code></td>
+      </tr>
+      <tr>
+        <td><code>GET</code></td>
+        <td><code>/api/v1/colours</code></td>
+        <td><code>routes/colours.ts</code></td>
+        <td>List colours. Query: <code>family</code>, <code>finish</code>, <code>page</code>, <code>limit</code></td>
+      </tr>
+      <tr>
+        <td><code>GET</code></td>
+        <td><code>/api/v1/colours/:id</code></td>
+        <td><code>routes/colours.ts</code></td>
+        <td>Get colour by SKU or numeric ID</td>
+      </tr>
+      <tr>
+        <td><code>GET</code></td>
+        <td><code>/api/v1/palettes</code></td>
+        <td><code>routes/palettes.ts</code></td>
+        <td>List all colour collections</td>
+      </tr>
+      <tr>
+        <td><code>GET</code></td>
+        <td><code>/api/v1/palettes/:id</code></td>
+        <td><code>routes/palettes.ts</code></td>
+        <td>Get collection with its colours</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Error Responses</h3>
+  <p>All error responses follow a consistent envelope format:</p>
+  <div class="two-col">
+    <div class="card danger">
+      <div class="card-title">404 Not Found</div>
+      <p><code>{ data: null, meta: { timestamp }, errors: [{ code: "NOT_FOUND", message: "Route not found" }] }</code></p>
+    </div>
+    <div class="card danger">
+      <div class="card-title">500 Internal Error</div>
+      <p><code>{ data: null, meta: { timestamp }, errors: [{ code: "INTERNAL_ERROR", message: "Internal server error" }] }</code></p>
+    </div>
+  </div>
+
+  <h3>Frontend Query Configuration</h3>
+  <table>
+    <thead><tr><th>Setting</th><th>Value</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><code>staleTime</code></td><td>5 minutes</td><td>Data considered fresh; no refetch</td></tr>
+      <tr><td><code>retry</code></td><td>1</td><td>One retry on failure</td></tr>
+      <tr><td>Dev proxy</td><td><code>/api</code> &rarr; <code>localhost:3001</code></td><td>Vite config proxy rule</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Source Files</h4>
+  <ul>
+    <li><code>apps/api/src/app.ts</code> &mdash; Fastify factory, error handler, 404 handler</li>
+    <li><code>apps/api/src/routes/health.ts</code> &mdash; health check route</li>
+    <li><code>apps/api/src/routes/colours.ts</code> &mdash; colour routes with Zod validation</li>
+    <li><code>apps/api/src/routes/palettes.ts</code> &mdash; palette routes</li>
+    <li><code>apps/api/src/services/colour-service.ts</code> &mdash; Drizzle query layer</li>
+    <li><code>apps/api/src/services/palette-service.ts</code> &mdash; Drizzle query layer</li>
+    <li><code>apps/web/src/lib/api-client.ts</code> &mdash; typed fetch wrapper with <code>ApiError</code></li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- 10. STATE MANAGEMENT -->
+<!-- ============================================================ -->
+<section id="s10">
+  <h2><span class="num">10</span> State Management Map</h2>
+
+  <p>Three Zustand stores manage all client-side state. TanStack Query handles server state (API data caching).</p>
+
+  <h3>visualizer-store</h3>
+  <table>
+    <thead><tr><th>Field</th><th>Type</th><th>Purpose</th><th>Persistence</th></tr></thead>
+    <tbody>
+      <tr><td><code>imageFile</code></td><td><code>File | null</code></td><td>Uploaded file reference</td><td>Memory only</td></tr>
+      <tr><td><code>imageUrl</code></td><td><code>string | null</code></td><td>Object URL for display</td><td>Memory only</td></tr>
+      <tr><td><code>surfaces</code></td><td><code>Surface[]</code></td><td>Detected/added surfaces</td><td>Memory only</td></tr>
+      <tr><td><code>activeSurfaceId</code></td><td><code>string | null</code></td><td>Currently selected surface</td><td>Memory only</td></tr>
+      <tr><td><code>zoom</code></td><td><code>number</code></td><td>Canvas zoom level (0.25&ndash;4)</td><td>Memory only</td></tr>
+      <tr><td><code>showBeforeAfter</code></td><td><code>boolean</code></td><td>Before/after overlay toggle</td><td>Memory only</td></tr>
+      <tr><td><code>isSegmenting</code></td><td><code>boolean</code></td><td>AI processing flag (placeholder)</td><td>Memory only</td></tr>
+      <tr><td><code>undoStack</code></td><td><code>Surface[][]</code></td><td>Previous surface snapshots</td><td>Memory only</td></tr>
+      <tr><td><code>redoStack</code></td><td><code>Surface[][]</code></td><td>Forward snapshots</td><td>Memory only</td></tr>
+    </tbody>
+  </table>
+
+  <h3>colour-store</h3>
+  <table>
+    <thead><tr><th>Field</th><th>Type</th><th>Purpose</th><th>Persistence</th></tr></thead>
+    <tbody>
+      <tr><td><code>selectedColour</code></td><td><code>Colour | null</code></td><td>Currently selected colour</td><td>Memory only</td></tr>
+      <tr><td><code>hoveredColour</code></td><td><code>Colour | null</code></td><td>Colour under mouse cursor</td><td>Memory only</td></tr>
+      <tr><td><code>recentColours</code></td><td><code>Colour[]</code></td><td>Last 15 selected colours</td><td><strong>localStorage</strong></td></tr>
+      <tr><td><code>searchQuery</code></td><td><code>string</code></td><td>Text search input</td><td>Memory only</td></tr>
+      <tr><td><code>familyFilter</code></td><td><code>string | null</code></td><td>Active family filter</td><td>Memory only</td></tr>
+      <tr><td><code>finishFilter</code></td><td><code>string | null</code></td><td>Active finish filter</td><td>Memory only</td></tr>
+    </tbody>
+  </table>
+
+  <h3>app-store</h3>
+  <table>
+    <thead><tr><th>Field</th><th>Type</th><th>Purpose</th><th>Persistence</th></tr></thead>
+    <tbody>
+      <tr><td><code>sidebarOpen</code></td><td><code>boolean</code></td><td>Sidebar visibility toggle</td><td>Memory only</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Source Files</h4>
+  <ul>
+    <li><code>apps/web/src/stores/visualizer-store.ts</code></li>
+    <li><code>apps/web/src/stores/colour-store.ts</code></li>
+    <li><code>apps/web/src/stores/app-store.ts</code></li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- 11. HAPPY PATH -->
+<!-- ============================================================ -->
+<section id="s11">
+  <h2><span class="num">11</span> Complete Happy-Path Flow</h2>
+
+  <p>End-to-end journey of a user arriving at the app, uploading a photo, browsing colours, and applying a colour to a surface.</p>
+
+  <table class="step-table">
+    <thead><tr><th>#</th><th>User Action</th><th>Module</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="sn">01</td>
+        <td class="uc">Opens <code>/</code></td>
+        <td class="mc"><span class="mod-tag">React Router</span></td>
+        <td class="dc">Home page with hero &amp; CTA</td>
+      </tr>
+      <tr>
+        <td class="sn">02</td>
+        <td class="uc">Clicks "Get Started"</td>
+        <td class="mc"><span class="mod-tag">React Router</span></td>
+        <td class="dc">Navigates to <code>/visualizer</code>. Upload zone visible</td>
+      </tr>
+      <tr>
+        <td class="sn">03</td>
+        <td class="uc">Drops a JPEG photo</td>
+        <td class="mc"><span class="mod-tag">UploadZone</span></td>
+        <td class="dc">Validated. Image appears on canvas. Workspace layout activates</td>
+      </tr>
+      <tr>
+        <td class="sn">04</td>
+        <td class="uc">Zooms in with <code>+</code> button</td>
+        <td class="mc"><span class="mod-tag">Toolbar</span> <span class="mod-tag">CanvasArea</span></td>
+        <td class="dc">Image scales to 125%. Percentage shown in toolbar</td>
+      </tr>
+      <tr>
+        <td class="sn">05</td>
+        <td class="uc">Expands "Nordic Blues" collection</td>
+        <td class="mc"><span class="mod-tag">PaletteList</span></td>
+        <td class="dc">API fetch: <code>GET /palettes/3</code>. Colours grid shown inside accordion</td>
+      </tr>
+      <tr>
+        <td class="sn">06</td>
+        <td class="uc">Hovers over "Arctic Breeze" swatch</td>
+        <td class="mc"><span class="mod-tag">ColourSwatch</span> <span class="mod-tag">ColourDetail</span></td>
+        <td class="dc">Swatch scales up. Detail panel previews: hex, RGB, finish, LRV</td>
+      </tr>
+      <tr>
+        <td class="sn">07</td>
+        <td class="uc">Clicks "Arctic Breeze"</td>
+        <td class="mc"><span class="mod-tag state">colour-store</span></td>
+        <td class="dc">Colour selected. Blue border on swatch. Added to recent colours</td>
+      </tr>
+      <tr>
+        <td class="sn">08</td>
+        <td class="uc">Clicks a surface in Surface Panel</td>
+        <td class="mc"><span class="mod-tag">SurfacePanel</span></td>
+        <td class="dc">Surface activated (blue highlight). Ready to receive colour</td>
+      </tr>
+      <tr>
+        <td class="sn">09</td>
+        <td class="uc">Clicks "Apply to surface"</td>
+        <td class="mc"><span class="mod-tag state">visualizer-store</span></td>
+        <td class="dc">Colour applied. Undo snapshot created. Surface shows swatch + name</td>
+      </tr>
+      <tr>
+        <td class="sn">10</td>
+        <td class="uc">Toggles "Before/After"</td>
+        <td class="mc"><span class="mod-tag">Toolbar</span> <span class="mod-tag">CanvasArea</span></td>
+        <td class="dc">"Before / After" label overlaid on canvas. Button pressed state</td>
+      </tr>
+      <tr>
+        <td class="sn">11</td>
+        <td class="uc">Clicks "Undo"</td>
+        <td class="mc"><span class="mod-tag state">visualizer-store</span></td>
+        <td class="dc">Surface reverts to previous state. Current state moved to redo stack</td>
+      </tr>
+      <tr>
+        <td class="sn">12</td>
+        <td class="uc">Clicks "Reset"</td>
+        <td class="mc"><span class="mod-tag state">visualizer-store</span></td>
+        <td class="dc">All state cleared. Upload zone reappears. Ready for new image</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- 12. NOT YET IMPLEMENTED -->
+<!-- ============================================================ -->
+<section id="s12">
+  <h2><span class="num">12</span> Not Yet Implemented</h2>
+
+  <p>The following features are defined in the architecture plan and may have constants, interfaces, or route stubs, but are <strong>not wired to any user-facing UI</strong> in the current build.</p>
+
+  <table>
+    <thead><tr><th>Feature</th><th>Status</th><th>What Exists</th><th>What&rsquo;s Missing</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>AI Surface Segmentation</strong></td>
+        <td><span class="badge badge-yellow">Stub</span></td>
+        <td><code>isSegmenting</code> flag in store, <code>/api/v1/segment</code> in constants</td>
+        <td>ONNX Runtime, SAM2 model, click-to-segment UI, mask rendering</td>
+      </tr>
+      <tr>
+        <td><strong>Colour Matching</strong></td>
+        <td><span class="badge badge-yellow">Stub</span></td>
+        <td><code>/api/v1/colours/match</code> in constants</td>
+        <td>Match endpoint implementation, camera/eyedropper UI</td>
+      </tr>
+      <tr>
+        <td><strong>Payload CMS Admin</strong></td>
+        <td><span class="badge badge-yellow">Stub</span></td>
+        <td>Plugin code, collection configs, env gate</td>
+        <td>Enabled in dev, admin routes, CMS UI accessible</td>
+      </tr>
+      <tr>
+        <td><strong>User Projects</strong></td>
+        <td><span class="badge badge-yellow">Stub</span></td>
+        <td><code>/api/v1/projects</code> in constants, feature flag</td>
+        <td>Save/load/share project API, project list UI</td>
+      </tr>
+      <tr>
+        <td><strong>Export &amp; Download</strong></td>
+        <td><span class="badge badge-red">Planned</span></td>
+        <td>Nothing implemented</td>
+        <td>Canvas-to-image export, PDF report, download button</td>
+      </tr>
+      <tr>
+        <td><strong>Canvas Rendering (Fabric.js)</strong></td>
+        <td><span class="badge badge-yellow">Stub</span></td>
+        <td>CSS image display + zoom. No Fabric.js</td>
+        <td>Fabric.js integration, mask layers, blend modes, pan</td>
+      </tr>
+      <tr>
+        <td><strong>Authentication</strong></td>
+        <td><span class="badge badge-red">Planned</span></td>
+        <td>JWT secret in env, admin_users table</td>
+        <td>Auth middleware, login UI, JWT token flow</td>
+      </tr>
+      <tr>
+        <td><strong>E2E Tests (Playwright)</strong></td>
+        <td><span class="badge badge-yellow">Stub</span></td>
+        <td>Config file, one skeleton spec (<code>e2e/home.spec.ts</code>)</td>
+        <td>Actual E2E test implementations</td>
+      </tr>
+      <tr>
+        <td><strong>Storybook Stories</strong></td>
+        <td><span class="badge badge-yellow">Stub</span></td>
+        <td>Config + one story (<code>root-layout.stories.tsx</code>)</td>
+        <td>Stories for colour components, visualizer components</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card highlight">
+    <div class="card-title">Current Test Coverage</div>
+    <p><strong>86 unit tests</strong> across 19 test files, all passing. Breakdown: <code>@hempel/shared</code> (15), <code>@hempel/api</code> (21), <code>@hempel/web</code> (50). Tests cover schemas, API routes, stores, hooks, and components.</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Hempel Colour Visualizer &mdash; Implemented User Flows &mdash; Feb 2026 &mdash; Zapcom
+</footer>
+
+</body>
+</html>

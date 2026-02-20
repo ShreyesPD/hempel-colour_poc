@@ -1,0 +1,205 @@
+{
+  "tech_stack": [
+    "TypeScript",
+    "React 19",
+    "Vite",
+    "Tailwind CSS 4",
+    "React Router 7",
+    "Zustand",
+    "TanStack Query",
+    "Fastify 5",
+    "Payload CMS 3",
+    "PostgreSQL 16",
+    "Drizzle ORM",
+    "Fabric.js",
+    "Vitest",
+    "React Testing Library",
+    "Playwright",
+    "MSW",
+    "Storybook",
+    "Turborepo",
+    "pnpm"
+  ],
+  "features": [
+    {
+      "name": "Home Page",
+      "description": "Landing page with value proposition and Get Started CTA linking to Visualizer",
+      "files": ["apps/web/src/features/home/home-page.tsx"]
+    },
+    {
+      "name": "Visualizer Page",
+      "description": "Main workspace: shows upload zone and sample gallery when no image; canvas, toolbar, surface panel, and colour panel when image loaded",
+      "files": ["apps/web/src/features/visualizer/visualizer-page.tsx"]
+    },
+    {
+      "name": "Upload Zone",
+      "description": "Drag-and-drop and file input for image upload; type and size validation; processing state and error display",
+      "files": ["apps/web/src/features/visualizer/upload-zone.tsx"]
+    },
+    {
+      "name": "Canvas Area",
+      "description": "Fabric.js canvas displaying uploaded image; zoom and pan; before/after overlay; image load and fit",
+      "files": ["apps/web/src/features/visualizer/canvas-area.tsx"]
+    },
+    {
+      "name": "Toolbar",
+      "description": "Zoom in/out, fit to screen, before/after toggle, undo/redo, reset visualizer",
+      "files": ["apps/web/src/features/visualizer/toolbar.tsx"]
+    },
+    {
+      "name": "Surface Panel",
+      "description": "Lists surfaces (e.g. walls); select active surface; remove surface; shows applied colour swatch",
+      "files": ["apps/web/src/features/visualizer/surface-panel.tsx"]
+    },
+    {
+      "name": "Sample Gallery",
+      "description": "Pre-defined sample room images (living room, bedroom, kitchen, etc.) for quick try without upload",
+      "files": ["apps/web/src/features/visualizer/sample-gallery.tsx", "apps/web/src/features/visualizer/sample-rooms.ts"]
+    },
+    {
+      "name": "Colour Panel",
+      "description": "Search, filter by family/finish, palette list, colour grid, colour detail, recent colours; onApply callback",
+      "files": ["apps/web/src/features/colours/colour-panel.tsx"]
+    },
+    {
+      "name": "Colour Search",
+      "description": "Search input for filtering colours by name or SKU",
+      "files": ["apps/web/src/features/colours/colour-search.tsx"]
+    },
+    {
+      "name": "Colour Grid",
+      "description": "Grid of colour swatches; click to select; hover support",
+      "files": ["apps/web/src/features/colours/colour-grid.tsx"]
+    },
+    {
+      "name": "Colour Detail",
+      "description": "Detail view for selected/hovered colour; hex, name, SKU, finish; Apply button",
+      "files": ["apps/web/src/features/colours/colour-detail.tsx"]
+    },
+    {
+      "name": "Colour Swatch",
+      "description": "Single colour swatch component used in grid and lists",
+      "files": ["apps/web/src/features/colours/colour-swatch.tsx"]
+    },
+    {
+      "name": "Palette List",
+      "description": "List of palettes/collections from API",
+      "files": ["apps/web/src/features/colours/palette-list.tsx"]
+    },
+    {
+      "name": "Root Layout",
+      "description": "App shell layout wrapping all routes",
+      "files": ["apps/web/src/components/layouts/root-layout.tsx"]
+    },
+    {
+      "name": "NotFound Page",
+      "description": "404 catch-all route page",
+      "files": ["apps/web/src/features/errors/not-found-page.tsx"]
+    },
+    {
+      "name": "Visualizer Store",
+      "description": "Zustand store: image state, surfaces, active surface, zoom/pan, before/after, undo/redo, setImage, applySurfaceColour, reset",
+      "files": ["apps/web/src/stores/visualizer-store.ts"]
+    },
+    {
+      "name": "Colour Store",
+      "description": "Zustand store: selectedColour, recentColours, search/filter state; persisted recent colours",
+      "files": ["apps/web/src/stores/colour-store.ts"]
+    },
+    {
+      "name": "App Store",
+      "description": "Global app state store",
+      "files": ["apps/web/src/stores/app-store.ts"]
+    },
+    {
+      "name": "useFabricCanvas",
+      "description": "Hook to create and manage Fabric.js canvas instance in a container ref",
+      "files": ["apps/web/src/hooks/use-fabric-canvas.ts"]
+    },
+    {
+      "name": "useCanvasInteractions",
+      "description": "Hook for canvas interaction handling (e.g. pan, zoom)",
+      "files": ["apps/web/src/hooks/use-canvas-interactions.ts"]
+    },
+    {
+      "name": "useKeyboardShortcuts",
+      "description": "Hook for keyboard shortcuts (undo, redo, zoom, etc.)",
+      "files": ["apps/web/src/hooks/use-keyboard-shortcuts.ts"]
+    },
+    {
+      "name": "useColours",
+      "description": "TanStack Query hook to fetch colours list from API with filters",
+      "files": ["apps/web/src/hooks/use-colours.ts"]
+    },
+    {
+      "name": "usePalettes",
+      "description": "TanStack Query hook to fetch palettes from API",
+      "files": ["apps/web/src/hooks/use-palettes.ts"]
+    },
+    {
+      "name": "Image Processing",
+      "description": "Client-side image processing: EXIF orientation, dimension validation, resize to max resolution, OffscreenCanvas to blob/URL",
+      "files": ["apps/web/src/lib/image-processing.ts"]
+    },
+    {
+      "name": "API Client",
+      "description": "Frontend API client for health, palettes, colours endpoints",
+      "files": ["apps/web/src/lib/api-client.ts"]
+    },
+    {
+      "name": "App Routes",
+      "description": "React Router route definitions: Home, Visualizer, 404",
+      "files": ["apps/web/src/routes.tsx", "apps/web/src/app.tsx", "apps/web/src/main.tsx"]
+    },
+    {
+      "name": "Health Route",
+      "description": "GET /api/v1/health returns status, version, timestamp",
+      "files": ["apps/api/src/routes/health.ts"]
+    },
+    {
+      "name": "Palette Routes",
+      "description": "GET /api/v1/palettes (list), GET /api/v1/palettes/:id (by id with colours)",
+      "files": ["apps/api/src/routes/palettes.ts"]
+    },
+    {
+      "name": "Colour Routes",
+      "description": "GET /api/v1/colours (list with query filters and pagination), GET /api/v1/colours/:id (by SKU)",
+      "files": ["apps/api/src/routes/colours.ts"]
+    },
+    {
+      "name": "Colour Service",
+      "description": "List colours with filters (family, collection, finish, active, pagination); getById; getBySku",
+      "files": ["apps/api/src/services/colour-service.ts"]
+    },
+    {
+      "name": "Palette Service",
+      "description": "List active palettes; getById with colours",
+      "files": ["apps/api/src/services/palette-service.ts"]
+    },
+    {
+      "name": "Database Schema",
+      "description": "Drizzle schema: palettes, colours, media, admin_users",
+      "files": ["apps/api/src/db/schema.ts", "apps/api/src/db/client.ts", "apps/api/src/db/index.ts"]
+    },
+    {
+      "name": "Fastify App",
+      "description": "App build: CORS, error handler, 404, services plugin, payload plugin, routes",
+      "files": ["apps/api/src/app.ts", "apps/api/src/server.ts"]
+    },
+    {
+      "name": "Shared Schemas",
+      "description": "Zod schemas for colour, collection, RGB, LAB, hex, pagination, API response, query params",
+      "files": ["packages/shared/src/schemas/index.ts"]
+    },
+    {
+      "name": "Shared Types",
+      "description": "TypeScript types: Colour, Collection, Rgb, Lab, PaintFinish, ApiResponse, HealthStatus",
+      "files": ["packages/shared/src/types/index.ts"]
+    },
+    {
+      "name": "Shared Constants",
+      "description": "API paths, colour families, paint finishes, image limits, pagination, undo stack size",
+      "files": ["packages/shared/src/constants/index.ts"]
+    }
+  ]
+}

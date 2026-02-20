@@ -1,0 +1,204 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Markdown Preview</title>
+      <style>
+        body {
+          font-family: sans-serif;
+          padding: 40px;
+          line-height: 1.6;
+          background: #fdfdfd;
+          color: #333;
+        }
+        pre {
+          background: #f4f4f4;
+          padding: 10px;
+          border-radius: 5px;
+          overflow-x: auto;
+        }
+        code {
+          font-family: monospace;
+          background: #eee;
+          padding: 2px 4px;
+        }
+        table {
+          border-collapse: collapse;
+          width: 100%;
+          margin-top: 20px;
+        }
+        th, td {
+          border: 1px solid #ccc;
+          padding: 8px 12px;
+          text-align: left;
+        }
+        th {
+          background-color: #f2f2f2;
+          font-weight: bold;
+        }
+      </style>
+    </head>
+    <body>
+      <h1>TestSprite AI Testing Report (MCP)</h1>
+<hr>
+<h2>1️⃣ Document Metadata</h2>
+<ul>
+<li><strong>Project Name:</strong> hempel-colour-visualizer-source</li>
+<li><strong>Version:</strong> 0.1.0</li>
+<li><strong>Date:</strong> 2026-02-20</li>
+<li><strong>Prepared by:</strong> TestSprite AI Team</li>
+</ul>
+<hr>
+<h2>2️⃣ Requirement Validation Summary</h2>
+<h3>Requirement: Home / Landing Page</h3>
+<ul>
+<li><strong>Description:</strong> Home page loads and displays the value proposition with a link to the Visualizer (Landing/HomePage + Router / Server static-file fallback).</li>
+</ul>
+<h4>Test 1</h4>
+<ul>
+<li><strong>Test ID:</strong> TC001</li>
+<li><strong>Test Name:</strong> Home page loads and shows Get Started CTA</li>
+<li><strong>Test Code:</strong> <a href="./TC001_Home_page_loads_and_shows_Get_Started_CTA.py">TC001_Home_page_loads_and_shows_Get_Started_CTA.py</a></li>
+<li><strong>Test Error:</strong> TEST FAILURE — Home page returned JSON error 'Route not found' instead of the expected HTML landing page. No heading or copy about visualizing colour; no Get Started or Visualizer CTA; 0 interactive elements.</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/f634bd46-3fee-4a4f-ae0f-5dd7db3ada08/9d889edb-5b93-4f7a-ac0d-2a7baef382d3">View in TestSprite</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> High</li>
+<li><strong>Analysis / Findings:</strong> The server returned a JSON 'Route not found' instead of the SPA HTML. Functionally the SPA is not being served for the root path — either the frontend was not the target of the test (e.g. tunnel pointed at API only) or server routing is misconfigured. Verify frontend build is served for / and non-API routes fallback to index.html.</li>
+</ul>
+<hr>
+<h4>Test 2</h4>
+<ul>
+<li><strong>Test ID:</strong> TC002</li>
+<li><strong>Test Name:</strong> Navigate to Visualizer from Home</li>
+<li><strong>Test Code:</strong> <a href="./TC002_Navigate_to_Visualizer_from_Home.py">TC002_Navigate_to_Visualizer_from_Home.py</a></li>
+<li><strong>Test Error:</strong> TEST FAILURE — Get Started button/link not found; home returned JSON &quot;Route not found&quot;; Visualizer page could not be reached; SPA did not render.</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/f634bd46-3fee-4a4f-ae0f-5dd7db3ada08/781c0e76-9c6e-4241-9a7d-57ac7a2e0bdc">View in TestSprite</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> High</li>
+<li><strong>Analysis / Findings:</strong> Navigation could not be validated because the Home page did not render (same JSON 404). Resolve SPA serving first; then ensure Home has a clickable Get Started CTA to /visualizer and add e2e assertion for URL and Visualizer heading.</li>
+</ul>
+<hr>
+<h3>Requirement: Visualizer Page (Upload Zone &amp; Sample Gallery)</h3>
+<ul>
+<li><strong>Description:</strong> When on Visualizer without an image, upload area and sample gallery are shown (Visualizer page, UploadZone, SampleGallery, Router / static-file serving).</li>
+</ul>
+<h4>Test 1</h4>
+<ul>
+<li><strong>Test ID:</strong> TC003</li>
+<li><strong>Test Name:</strong> Visualizer shows upload zone when no image</li>
+<li><strong>Test Code:</strong> <a href="./TC003_Visualizer_shows_upload_zone_when_no_image.py">TC003_Visualizer_shows_upload_zone_when_no_image.py</a></li>
+<li><strong>Test Error:</strong> TEST FAILURE — Visualizer route returned JSON 'Route not found'; upload area/drop zone and sample gallery not present.</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/f634bd46-3fee-4a4f-ae0f-5dd7db3ada08/9c82c467-9ca6-489a-b5cc-e7a0b03e625d">View in TestSprite</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> High</li>
+<li><strong>Analysis / Findings:</strong> /visualizer returned JSON 404 instead of Visualizer UI. Ensure /visualizer is served by the SPA (index.html) and that UploadZone and SampleGallery components render when no image is loaded.</li>
+</ul>
+<hr>
+<h3>Requirement: Colour Visualizer Heading</h3>
+<ul>
+<li><strong>Description:</strong> Visualizer page shows Colour Visualizer title (ColourVisualizer header + Router / static-file serving).</li>
+</ul>
+<h4>Test 1</h4>
+<ul>
+<li><strong>Test ID:</strong> TC004</li>
+<li><strong>Test Name:</strong> Colour Visualizer heading visible</li>
+<li><strong>Test Code:</strong> <a href="./TC004_Colour_Visualizer_heading_visible.py">TC004_Colour_Visualizer_heading_visible.py</a></li>
+<li><strong>Test Error:</strong> TEST FAILURE — Route not found JSON at /visualizer; Colour Visualizer heading not found; no UI rendered.</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/f634bd46-3fee-4a4f-ae0f-5dd7db3ada08/3a4dd183-8661-4019-b7d4-ec3fd69f90ce">View in TestSprite</a></li>
+<li><strong>Status:</strong> ❌ Failed</li>
+<li><strong>Severity:</strong> High</li>
+<li><strong>Analysis / Findings:</strong> Heading could not be verified because /visualizer did not render the SPA. Fix SPA serving for /visualizer first; then add assertion for presence of &quot;Colour Visualizer&quot; heading.</li>
+</ul>
+<hr>
+<h3>Requirement: Unknown Route / 404</h3>
+<ul>
+<li><strong>Description:</strong> Navigating to an unknown path shows not found page (unknown-route handling / 404 behavior).</li>
+</ul>
+<h4>Test 1</h4>
+<ul>
+<li><strong>Test ID:</strong> TC005</li>
+<li><strong>Test Name:</strong> Unknown route shows 404</li>
+<li><strong>Test Code:</strong> <a href="./TC005_Unknown_route_shows_404.py">TC005_Unknown_route_shows_404.py</a></li>
+<li><strong>Test Error:</strong> N/A</li>
+<li><strong>Test Visualization and Result:</strong> <a href="https://www.testsprite.com/dashboard/mcp/tests/f634bd46-3fee-4a4f-ae0f-5dd7db3ada08/5497b204-e027-4e23-bd69-e3d8dd318002">View in TestSprite</a></li>
+<li><strong>Status:</strong> ✅ Passed</li>
+<li><strong>Severity:</strong> Low</li>
+<li><strong>Analysis / Findings:</strong> Application returned a Not Found response for an unknown path as expected. Confirm whether 404 should be a user-friendly SPA page or JSON; if SPA, ensure server serves index.html for client routes so the app can render its 404 page.</li>
+</ul>
+<hr>
+<h2>3️⃣ Coverage &amp; Matching Metrics</h2>
+<ul>
+<li><strong>Requirement coverage:</strong> 5/5 test cases executed (100% of planned frontend tests).</li>
+<li><strong>Pass rate:</strong> 1/5 tests passed (20%).</li>
+<li><strong>Key gaps / risks:</strong>
+<ul>
+<li>TC001–TC004 failed because the test runner received <strong>JSON &quot;Route not found&quot;</strong> for <code>/</code> and <code>/visualizer</code>. This indicates the TestSprite tunnel/proxy was likely targeting the <strong>API</strong> (Fastify on port 3001), which correctly returns JSON 404 for non-API routes, rather than the <strong>frontend</strong> (Vite on port 5173) that serves the SPA. So failures are largely <strong>environment/config</strong> (wrong service under test), not application bugs.</li>
+<li><strong>Recommendation:</strong> Re-run tests with the tunnel or test target pointed at the frontend origin (e.g. http://localhost:5173) so that <code>/</code> and <code>/visualizer</code> serve the SPA. Then re-execute TC001–TC004 and update this report.</li>
+<li>TC005 passed: unknown route correctly returns 404; confirm product expectation (SPA 404 page vs JSON).</li>
+</ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Total Tests</th>
+<th>✅ Passed</th>
+<th>⚠️ Partial</th>
+<th>❌ Failed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home / Landing Page</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Visualizer (Upload &amp; Gallery)</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Colour Visualizer Heading</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Unknown Route / 404</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>5</strong></td>
+<td><strong>1</strong></td>
+<td><strong>0</strong></td>
+<td><strong>4</strong></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4️⃣ Recommendations for Engineering</h2>
+<ol>
+<li><strong>TestSprite configuration:</strong> Ensure the frontend dev server (e.g. port 5173) is the target for frontend tests, not the API (3001), so <code>/</code> and <code>/visualizer</code> return HTML and the SPA router can render.</li>
+<li><strong>SPA routing (if tests run against API by design):</strong> If the test environment must hit a single origin, use a reverse proxy or deployment that serves the SPA for non-API paths (fallback to index.html) and API under e.g. <code>/api</code>.</li>
+<li><strong>Re-run after config fix:</strong> After correcting the test target, re-run TestSprite and validate TC001–TC004; then hand any remaining failures to the coding agent for code fixes.</li>
+<li><strong>404 behavior:</strong> Decide and document whether unknown routes should show a friendly SPA 404 page or JSON; implement and add an e2e assertion accordingly.</li>
+</ol>
+<hr>
+<p><em>Report generated from TestSprite MCP test execution. Present this report to the coding agent for any code fixes after validating test environment (frontend vs API target).</em></p>
+
+    </body>
+    </html>
+  

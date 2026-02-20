@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hempel Colour Visualizer &mdash; Feature Status</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --surface-2: #eef0f4;
+      --border: #d8dce5;
+      --border-light: #e8ecf1;
+      --text: #1a1d26;
+      --text-muted: #5f6577;
+      --accent: #2563eb;
+      --accent-light: #dbeafe;
+      --accent-dim: #1e40af;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --yellow: #d97706;
+      --yellow-bg: #fffbeb;
+      --yellow-border: #fde68a;
+      --red: #dc2626;
+      --red-light: #fee2e2;
+      --gray: #6b7280;
+      --gray-bg: #f9fafb;
+      --gray-border: #e5e7eb;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --orange: #ea580c;
+      --orange-light: #ffedd5;
+      --cyan: #0891b2;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #f7f8fa 50%, #f5f3ff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; color: var(--accent-dim); margin-bottom: 0.5rem; }
+    .hero .subtitle { color: var(--text-muted); font-size: 1rem; }
+    .hero .meta { margin-top: 1rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .hero .meta span { font-size: 0.8rem; color: var(--text-muted); background: var(--bg); border: 1px solid var(--border); padding: 0.3rem 0.8rem; border-radius: 999px; }
+
+    /* ---- LAYOUT ---- */
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    /* ---- TOC ---- */
+    .toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem 2rem; margin-bottom: 2.5rem; }
+    .toc h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 1rem; }
+    .toc ol { list-style: none; counter-reset: toc; }
+    .toc ol li { counter-increment: toc; margin-bottom: 0.4rem; }
+    .toc ol li::before { content: counter(toc, decimal-leading-zero) "."; color: var(--accent); font-weight: 600; margin-right: 0.5rem; font-size: 0.85rem; }
+    .toc a { color: var(--text); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+    .toc a:hover { color: var(--accent); }
+
+    /* ---- SECTIONS ---- */
+    section { margin-bottom: 3rem; }
+    section > h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border); display: flex; align-items: center; gap: 0.6rem; }
+    section > h2 .num { background: var(--accent); color: #fff; font-size: 0.75rem; width: 1.6rem; height: 1.6rem; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+    h3 { font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0 0.6rem; color: var(--accent-dim); }
+
+    p, li { font-size: 0.95rem; }
+    p { margin-bottom: 0.8rem; }
+    ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+    li { margin-bottom: 0.35rem; }
+
+    /* ---- CARDS ---- */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .card.highlight { border-left: 3px solid var(--accent); }
+    .card.warn { border-left: 3px solid var(--yellow); }
+    .card.success { border-left: 3px solid var(--green); }
+    .card.danger { border-left: 3px solid var(--red); }
+    .card .card-title { font-weight: 600; margin-bottom: 0.4rem; font-size: 0.95rem; }
+
+    /* ---- CODE ---- */
+    code { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace; font-size: 0.85rem; }
+    p code, li code, td code { background: var(--surface-2); padding: 0.15rem 0.4rem; border-radius: 4px; color: var(--cyan); }
+
+    /* ---- LEGEND ---- */
+    .legend {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      padding: 1rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; }
+    .legend-dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+    .legend-dot.green { background: var(--green); }
+    .legend-dot.yellow { background: var(--yellow); }
+    .legend-dot.gray { background: #d1d5db; }
+
+    /* ---- MILESTONE HEADER ---- */
+    .milestone-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .milestone-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    .milestone-badge.done { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .milestone-badge.partial { background: var(--yellow-bg); color: var(--yellow); border: 1px solid var(--yellow-border); }
+    .milestone-badge.planned { background: var(--gray-bg); color: var(--gray); border: 1px solid var(--gray-border); }
+
+    /* ---- PROGRESS BAR ---- */
+    .progress-bar-container { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
+    .progress-bar { flex: 1; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.3s; }
+    .progress-fill.green { background: var(--green); }
+    .progress-fill.yellow { background: var(--yellow); }
+    .progress-pct { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); min-width: 3rem; text-align: right; }
+
+    /* ---- FEATURE TABLE ---- */
+    .feature-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .feature-table thead th {
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.6rem 0.8rem;
+      border-bottom: 2px solid var(--border);
+      text-align: left;
+    }
+    .feature-table thead th:first-child { width: 30px; text-align: center; }
+    .feature-table thead th:nth-child(2) { width: 28%; }
+    .feature-table thead th:nth-child(3) { width: auto; }
+    .feature-table tbody td {
+      padding: 0.65rem 0.8rem;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-light);
+      line-height: 1.55;
+    }
+    .feature-table tbody tr:last-child td { border-bottom: none; }
+    .feature-table tbody tr:hover td { background: #fafbfc; }
+
+    /* ---- STATUS DOT ---- */
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .status-dot.green { background: var(--green); }
+    .status-dot.yellow { background: var(--yellow); }
+    .status-dot.gray { background: #d1d5db; }
+    td:first-child { text-align: center; }
+
+    /* ---- DETAIL BLOCK ---- */
+    .detail {
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .detail strong { color: var(--text); font-weight: 600; }
+    .detail .file-list { margin-top: 0.25rem; }
+    .detail .file-list code { font-size: 0.78rem; }
+
+    /* ---- SUMMARY TABLE ---- */
+    .summary-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .summary-table th, .summary-table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border-light); text-align: left; }
+    .summary-table th { background: var(--surface); color: var(--text-muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .summary-table td:nth-child(3),
+    .summary-table td:nth-child(4),
+    .summary-table td:nth-child(5) { text-align: center; }
+    .summary-table th:nth-child(3),
+    .summary-table th:nth-child(4),
+    .summary-table th:nth-child(5) { text-align: center; }
+
+    .count-green { color: var(--green); font-weight: 700; }
+    .count-yellow { color: var(--yellow); font-weight: 700; }
+    .count-gray { color: var(--gray); font-weight: 700; }
+
+    /* ---- TWO-COL ---- */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+    /* ---- STATS ---- */
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; text-align: center; }
+    .stat-card .stat-value { font-size: 2rem; font-weight: 800; line-height: 1.2; }
+    .stat-card .stat-value.green { color: var(--green); }
+    .stat-card .stat-value.yellow { color: var(--yellow); }
+    .stat-card .stat-value.blue { color: var(--accent); }
+    .stat-card .stat-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; }
+
+    @media (max-width: 640px) {
+      .two-col, .three-col { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.6rem; }
+      .legend { flex-direction: column; gap: 0.5rem; }
+      .feature-table { font-size: 0.82rem; }
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- HERO -->
+<!-- ============================================================ -->
+<div class="hero">
+  <h1>Hempel Colour Visualizer</h1>
+  <p class="subtitle">Feature Status &mdash; Complete Build Inventory</p>
+  <div class="meta">
+    <span>Milestone 4 Complete</span>
+    <span>132 Tests Passing</span>
+    <span>19 Test Files</span>
+    <span>Branch: milestone-4-canvas-engine</span>
+    <span>Date: 19 Feb 2026</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ============================================================ -->
+<!-- LEGEND -->
+<!-- ============================================================ -->
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot green"></span> <strong>Complete</strong> &mdash; Fully implemented, tested, working</div>
+  <div class="legend-item"><span class="legend-dot yellow"></span> <strong>Partial / Stub</strong> &mdash; Config, types, or scaffolding exists; not fully wired</div>
+  <div class="legend-item"><span class="legend-dot gray"></span> <strong>Not Started</strong> &mdash; Defined in plan, nothing implemented yet</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- TOC -->
+<!-- ============================================================ -->
+<nav class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#summary">Summary Dashboard</a></li>
+    <li><a href="#m1">M1 &mdash; Project Foundation &amp; Scaffolding</a></li>
+    <li><a href="#m2">M2 &mdash; Canvas Engine &amp; Image Upload</a></li>
+    <li><a href="#m3">M3 &mdash; AI Segmentation (Click-to-Segment)</a></li>
+    <li><a href="#m4">M4 &mdash; Colour Palette &amp; CMS</a></li>
+    <li><a href="#m5">M5 &mdash; Colour Application &amp; Visualization</a></li>
+    <li><a href="#m6">M6 &mdash; Polish, Responsive &amp; Export</a></li>
+    <li><a href="#m7">M7 &mdash; Testing, QA &amp; Launch Prep</a></li>
+    <li><a href="#m8">M8 &mdash; Production Launch</a></li>
+    <li><a href="#p2">Phase 2 &mdash; Colour Matching, Projects &amp; Sharing</a></li>
+    <li><a href="#tests">Test Coverage Inventory</a></li>
+    <li><a href="#tester">What a Tester Sees Today</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<!-- SUMMARY DASHBOARD -->
+<!-- ============================================================ -->
+<section id="summary">
+  <h2><span class="num">00</span> Summary Dashboard</h2>
+
+  <div class="three-col" style="margin-bottom: 1.5rem;">
+    <div class="stat-card">
+      <div class="stat-value green">56</div>
+      <div class="stat-label">Features Complete</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value yellow">14</div>
+      <div class="stat-label">Partial / Stub</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color: #9ca3af;">46</div>
+      <div class="stat-label">Not Started</div>
+    </div>
+  </div>
+
+  <div class="three-col" style="margin-bottom: 1.5rem;">
+    <div class="stat-card">
+      <div class="stat-value blue">132</div>
+      <div class="stat-label">Tests Passing</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value blue">3</div>
+      <div class="stat-label">Workspaces</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value blue">0</div>
+      <div class="stat-label">Failing Tests</div>
+    </div>
+  </div>
+
+  <table class="summary-table">
+    <thead>
+      <tr>
+        <th>Milestone</th>
+        <th>Goal</th>
+        <th style="color: var(--green);">Done</th>
+        <th style="color: var(--yellow);">Partial</th>
+        <th style="color: var(--gray);">Not Started</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>M1</strong> Foundation</td>
+        <td>Monorepo, CI, tooling, routing, stores</td>
+        <td class="count-green">14</td>
+        <td class="count-yellow">3</td>
+        <td class="count-gray">0</td>
+      </tr>
+      <tr>
+        <td><strong>M2</strong> Canvas &amp; Upload</td>
+        <td>Photo upload, Fabric.js canvas, zoom/pan</td>
+        <td class="count-green">14</td>
+        <td class="count-yellow">1</td>
+        <td class="count-gray">0</td>
+      </tr>
+      <tr>
+        <td><strong>M3</strong> AI Segmentation</td>
+        <td>ONNX + SAM2, click-to-segment, masks</td>
+        <td class="count-green">0</td>
+        <td class="count-yellow">2</td>
+        <td class="count-gray">14</td>
+      </tr>
+      <tr>
+        <td><strong>M4</strong> Palette &amp; CMS</td>
+        <td>Admin CMS, colour API, palette panel</td>
+        <td class="count-green">14</td>
+        <td class="count-yellow">4</td>
+        <td class="count-gray">5</td>
+      </tr>
+      <tr>
+        <td><strong>M5</strong> Colour Application</td>
+        <td>Apply colour to surface, blending, preview</td>
+        <td class="count-green">5</td>
+        <td class="count-yellow">2</td>
+        <td class="count-gray">5</td>
+      </tr>
+      <tr>
+        <td><strong>M6</strong> Polish &amp; Export</td>
+        <td>Responsive, before/after, download, a11y</td>
+        <td class="count-green">2</td>
+        <td class="count-yellow">2</td>
+        <td class="count-gray">10</td>
+      </tr>
+      <tr>
+        <td><strong>M7</strong> Testing &amp; QA</td>
+        <td>E2E, cross-browser, perf, security, staging</td>
+        <td class="count-green">2</td>
+        <td class="count-yellow">0</td>
+        <td class="count-gray">9</td>
+      </tr>
+      <tr>
+        <td><strong>M8</strong> Launch</td>
+        <td>Deploy, monitor, go-live</td>
+        <td class="count-green">0</td>
+        <td class="count-yellow">0</td>
+        <td class="count-gray">3</td>
+      </tr>
+      <tr>
+        <td><strong>P2</strong> Phase 2</td>
+        <td>Colour matching, user projects, sharing</td>
+        <td class="count-green">0</td>
+        <td class="count-yellow">0</td>
+        <td class="count-gray">6</td>
+      </tr>
+      <tr style="background: var(--surface); font-weight: 600;">
+        <td><strong>Total</strong></td>
+        <td></td>
+        <td class="count-green">51</td>
+        <td class="count-yellow">14</td>
+        <td class="count-gray">52</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- M1 - FOUNDATION -->
+<!-- ============================================================ -->
+<section id="m1">
+  <h2><span class="num">01</span> M1 &mdash; Project Foundation &amp; Scaffolding</h2>
+  <div class="milestone-header">
+    <span class="milestone-badge done">Complete</span>
+    <span style="font-size: 0.85rem; color: var(--text-muted);">Committed: <code>ff87be3</code></span>
+  </div>
+  <div class="progress-bar-container">
+    <div class="progress-bar"><div class="progress-fill green" style="width: 82%;"></div></div>
+    <span class="progress-pct">82%</span>
+  </div>
+
+  <table class="feature-table">
+    <thead><tr><th></th><th>Feature</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Turborepo Monorepo</strong></td>
+        <td>
+          pnpm workspaces with three packages: <code>apps/web</code>, <code>apps/api</code>, <code>packages/shared</code>.
+          <div class="detail"><strong>Files:</strong> <code>turbo.json</code>, <code>pnpm-workspace.yaml</code>, root <code>package.json</code>. Task graph: build, dev, test, lint, typecheck, format, clean. Caching enabled. All tasks run via <code>pnpm &lt;script&gt;</code> from root.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>React 19 SPA + Vite 7</strong></td>
+        <td>
+          Vite 7.3.1 dev server with SWC plugin, Tailwind CSS plugin, <code>@</code> path alias, <code>/api</code> proxy to <code>localhost:3001</code>.
+          <div class="detail"><strong>Files:</strong> <code>apps/web/vite.config.ts</code>, <code>apps/web/index.html</code>, <code>apps/web/src/main.tsx</code>. HMR working. Production build outputs to <code>apps/web/dist/</code>.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Fastify 5 API Server</strong></td>
+        <td>
+          Fastify 5.7.4 with CORS, global error handler (standardised envelope), 404 handler, health endpoint.
+          <div class="detail"><strong>Files:</strong> <code>apps/api/src/app.ts</code> (factory), <code>apps/api/src/server.ts</code> (entry), <code>apps/api/src/config/env.ts</code>. Runs on port 3001 with tsx watch in dev.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Shared Package</strong></td>
+        <td>
+          <code>@hempel/shared</code> with TypeScript types, Zod 4 schemas, and constants. Used by both web and API.
+          <div class="detail"><strong>Types:</strong> <code>Colour</code>, <code>Collection</code>, <code>Rgb</code>, <code>Lab</code>, <code>PaintFinish</code>, <code>ApiResponse&lt;T&gt;</code>, <code>Pagination</code>, <code>HealthStatus</code>. <strong>Constants:</strong> <code>IMAGE_LIMITS</code>, <code>COLOUR_FAMILIES</code>, <code>PAINT_FINISHES</code>, <code>API_PATHS</code>, <code>PAGINATION</code>, <code>UNDO_HISTORY_STACK_SIZE</code>. <strong>Schemas:</strong> <code>colourSchema</code>, <code>collectionSchema</code>, <code>coloursQuerySchema</code>, <code>rgbSchema</code>, <code>labSchema</code>, <code>hexSchema</code>. <strong>15 tests passing.</strong></div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Tailwind CSS 4</strong></td>
+        <td>
+          Tailwind 4.1.18 with <code>@tailwindcss/vite</code> plugin. Utility-first responsive design throughout all components.
+          <div class="detail">No custom <code>tailwind.config</code> needed &mdash; Tailwind 4 auto-discovers classes from source. Mobile-first breakpoints (<code>sm</code>, <code>md</code>, <code>lg</code>) used in layouts.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>ESLint 10 + Biome</strong></td>
+        <td>
+          ESLint flat config with React Hooks plugin. Biome for formatting (single quotes, semicolons). Both wired to CI.
+          <div class="detail"><strong>Files:</strong> <code>biome.json</code>, <code>packages/eslint-config/</code>. Scripts: <code>pnpm lint</code>, <code>pnpm format</code>, <code>pnpm format:check</code>.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Vitest 4 Config</strong></td>
+        <td>
+          Vitest 4.0.18 configured for all three workspaces. jsdom environment for web, node for API/shared.
+          <div class="detail"><strong>Web:</strong> MSW setup, Fabric.js module alias mock, Testing Library + custom <code>renderWithProviders</code>. <strong>API:</strong> Supertest integration. <strong>Shared:</strong> Plain Vitest.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>GitHub Actions CI</strong></td>
+        <td>
+          Full pipeline: lint &rarr; typecheck &rarr; unit tests &rarr; build. Runs on every PR.
+          <div class="detail"><strong>File:</strong> <code>.github/workflows/ci.yml</code>. E2E step defined but depends on build completing. Matrix: Node 22.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Docker Compose</strong></td>
+        <td>
+          Three services: <code>db</code> (PostgreSQL 16 Alpine), <code>api</code> (Node 22 multi-stage), <code>web</code> (nginx 1.27 Alpine). Health checks on db.
+          <div class="detail"><strong>File:</strong> <code>docker-compose.yml</code>. Dockerfiles in <code>apps/api/Dockerfile</code>, <code>apps/web/Dockerfile</code>. Nginx config with SPA fallback + API proxy.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>React Router 7</strong></td>
+        <td>
+          Three routes: <code>/</code> (Home), <code>/visualizer</code> (Visualizer), <code>*</code> (404). Lazy-loaded with <code>React.lazy()</code> + <code>Suspense</code>.
+          <div class="detail"><strong>Files:</strong> <code>src/routes.tsx</code>, <code>src/app.tsx</code> (BrowserRouter + QueryClientProvider). Navigation links in <code>RootLayout</code> with active link highlighting.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Zustand Stores</strong></td>
+        <td>
+          Three stores: <code>visualizer-store</code> (canvas/image state, 18 fields, 11 actions), <code>colour-store</code> (selection/filters, 6 fields, 7 actions, localStorage persist), <code>app-store</code> (sidebar toggle).
+          <div class="detail"><strong>Tests:</strong> 15 + 6 + 3 = <strong>24 store tests</strong>. All actions tested including edge cases (undo at empty stack, zoom clamp, recent colours deduplication).</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>TanStack Query</strong></td>
+        <td>
+          QueryClient configured with 5-min <code>staleTime</code>, 1 retry. Provider wraps entire app.
+          <div class="detail"><strong>Hooks:</strong> <code>useColours(params)</code>, <code>useColour(id)</code>, <code>usePalettes()</code>, <code>usePalette(id)</code>. Query keys: <code>['colours', params]</code>, <code>['palettes']</code>, etc. <strong>5 hook tests.</strong></div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Environment Config</strong></td>
+        <td>
+          <code>.env.example</code> with 12 variables. API reads via <code>dotenv</code>. Web reads via <code>import.meta.env</code>.
+          <div class="detail">Variables: <code>DATABASE_URL</code>, <code>API_PORT</code>, <code>JWT_SECRET</code>, <code>PAYLOAD_SECRET</code>, <code>VITE_API_BASE_URL</code>, <code>SEGMENTATION_SERVICE_URL</code>, feature flags (<code>ENABLE_COLOUR_MATCHING</code>, <code>ENABLE_USER_PROJECTS</code>).</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Root Layout + Navigation</strong></td>
+        <td>
+          Header with logo text, nav links (Home, Visualizer), footer with disclaimer. Responsive.
+          <div class="detail"><strong>File:</strong> <code>src/components/layouts/root-layout.tsx</code>. <strong>Tests:</strong> 3 passing. <strong>Storybook:</strong> 1 story.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot yellow"></span></td>
+        <td><strong>Payload CMS Integration</strong></td>
+        <td>
+          Plugin code exists with 4 collection configs (Colours, Palettes, Media, AdminUsers). Env-gated &mdash; only activates when <code>PAYLOAD_CMS_ENABLED=true</code>.
+          <div class="detail"><strong>What exists:</strong> <code>apps/api/src/plugins/payload.ts</code>, <code>src/payload.config.ts</code>, <code>src/db/collections/*.ts</code>. <strong>What&rsquo;s missing:</strong> Not active in dev by default, admin panel not accessible, no seeded data.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot yellow"></span></td>
+        <td><strong>Playwright E2E Config</strong></td>
+        <td>
+          Config file exists. One skeleton spec file (<code>e2e/home.spec.ts</code>). No real test implementations.
+          <div class="detail"><strong>Files:</strong> <code>apps/web/playwright.config.ts</code>, <code>apps/web/e2e/home.spec.ts</code>. Chromium headless configured.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot yellow"></span></td>
+        <td><strong>Storybook</strong></td>
+        <td>
+          Config exists with Vite builder + React framework. One story file written.
+          <div class="detail"><strong>Files:</strong> <code>.storybook/main.ts</code>, <code>.storybook/preview.ts</code>. <strong>Stories:</strong> <code>root-layout.stories.tsx</code> only. No stories for colour components, visualizer, or upload zone.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- M2 - CANVAS ENGINE & IMAGE UPLOAD -->
+<!-- ============================================================ -->
+<section id="m2">
+  <h2><span class="num">02</span> M2 &mdash; Canvas Engine &amp; Image Upload</h2>
+  <div class="milestone-header">
+    <span class="milestone-badge done">Complete</span>
+    <span style="font-size: 0.85rem; color: var(--text-muted);">Branch: <code>milestone-4-canvas-engine</code> (uncommitted)</span>
+  </div>
+  <div class="progress-bar-container">
+    <div class="progress-bar"><div class="progress-fill green" style="width: 93%;"></div></div>
+    <span class="progress-pct">93%</span>
+  </div>
+
+  <table class="feature-table">
+    <thead><tr><th></th><th>Feature</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Drag-and-Drop Upload</strong></td>
+        <td>
+          Full drag-and-drop zone with visual feedback (blue border on hover). Also supports click-to-browse via hidden <code>&lt;input type="file"&gt;</code>.
+          <div class="detail"><strong>File:</strong> <code>src/features/visualizer/upload-zone.tsx</code>. Handles <code>onDragOver</code>, <code>onDragLeave</code>, <code>onDrop</code> events. Click/keyboard activation via <code>onClick</code> + <code>onKeyDown</code> (Enter/Space). <strong>Tests:</strong> 4 passing (drag, drop, click, error display).</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>File Validation</strong></td>
+        <td>
+          Client-side validation for file type (JPEG/PNG only) and file size (max 20 MB). Enforced via <code>IMAGE_LIMITS</code> constants from shared package.
+          <div class="detail"><strong>Error messages:</strong> &ldquo;Only JPEG and PNG images are supported.&rdquo; and &ldquo;File must be under 20 MB.&rdquo; Displayed in <code>role="alert"</code> container. Input <code>accept</code> attribute pre-filters file picker.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>EXIF Auto-Rotation</strong></td>
+        <td>
+          Uses <code>createImageBitmap(file, { imageOrientation: 'from-image' })</code> to automatically handle EXIF orientation without any external library.
+          <div class="detail"><strong>File:</strong> <code>src/lib/image-processing.ts</code>. Zero dependencies. Supported in Chrome 93+, Firefox 92+, Safari 15+. <strong>Test:</strong> Verified in <code>image-processing.test.ts</code>.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Image Pre-Processing Pipeline</strong></td>
+        <td>
+          Full processing pipeline: EXIF rotation &rarr; dimension validation &rarr; resize &rarr; JPEG blob output.
+          <div class="detail">
+            <strong>Steps:</strong>
+            <ol style="margin-left: 1rem; margin-top: 0.25rem;">
+              <li><code>createImageBitmap</code> with EXIF rotation</li>
+              <li>Validates min dimensions: 640&times;480 (throws <code>ImageTooSmallError</code>)</li>
+              <li>Resizes if either dimension &gt; 2048px (maintains aspect ratio)</li>
+              <li>Renders to <code>OffscreenCanvas</code>, converts to JPEG blob at 0.92 quality</li>
+              <li>Returns <code>{ url, width, height, originalWidth, originalHeight, wasResized }</code></li>
+            </ol>
+            <strong>File:</strong> <code>src/lib/image-processing.ts</code>. <strong>Tests:</strong> 9 passing (normal image, resize, too-small error, dimensions).
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Fabric.js Canvas</strong></td>
+        <td>
+          Fabric.js 6.4.3 <code>&lt;canvas&gt;</code> replaces the old <code>&lt;img&gt;</code> tag. Managed via <code>useFabricCanvas</code> hook.
+          <div class="detail">
+            <strong>Hook (<code>use-fabric-canvas.ts</code>):</strong> Creates <code>new Canvas()</code> on mount, <code>dispose()</code> on unmount. <code>ResizeObserver</code> keeps canvas sized to container. Returns <code>{ canvasRef, fabricRef }</code>.
+            <br><strong>Canvas Area (<code>canvas-area.tsx</code>):</strong> Loads image via <code>FabricImage.fromURL()</code>, scales to fit viewport, syncs zoom from store.
+            <br><strong>Mock (<code>test/mocks/fabric.ts</code>):</strong> Full mock of <code>Canvas</code> and <code>FabricImage</code> classes for jsdom testing &mdash; registered via <code>vitest.config.ts</code> module alias.
+            <br><strong>Tests:</strong> 7 (hook) + 6 (canvas-area) = <strong>13 passing</strong>.
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Scroll-Wheel Zoom to Cursor</strong></td>
+        <td>
+          Mouse wheel zoom centred on cursor position via <code>canvas.zoomToPoint()</code>. Smooth zoom factor of 1.1&times; per tick.
+          <div class="detail"><strong>File:</strong> <code>src/hooks/use-canvas-interactions.ts</code>. Range: 0.25&times; to 4&times;. Syncs with <code>visualizerStore.setZoom()</code>. Prevents page scroll with <code>e.preventDefault()</code>. <strong>Tests:</strong> 3 passing (init, null ref, cleanup).</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Alt+Drag Pan</strong></td>
+        <td>
+          Alt+left-click or middle-mouse-button drag to pan the canvas. Viewport clamping ensures at least 25% of image remains visible.
+          <div class="detail"><strong>File:</strong> <code>src/hooks/use-canvas-interactions.ts</code>. Updates <code>viewportTransform[4]</code> (tx) and <code>viewportTransform[5]</code> (ty). <code>mousedown</code> &rarr; <code>mousemove</code> &rarr; <code>mouseup</code> lifecycle.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Keyboard Shortcuts</strong></td>
+        <td>
+          Global keyboard listeners for canvas control. Ctrl/Cmd modifier required for all shortcuts.
+          <div class="detail">
+            <strong>File:</strong> <code>src/hooks/use-keyboard-shortcuts.ts</code>. <strong>Shortcuts:</strong>
+            <br>&bull; <code>Ctrl + =</code> / <code>Ctrl + +</code>: Zoom in by 0.25
+            <br>&bull; <code>Ctrl + -</code>: Zoom out by 0.25
+            <br>&bull; <code>Ctrl + 0</code>: Fit to screen
+            <br>&bull; <code>Ctrl + Z</code>: Undo
+            <br>&bull; <code>Ctrl + Shift + Z</code> / <code>Ctrl + Y</code>: Redo
+            <br>All shortcuts call <code>e.preventDefault()</code> to avoid browser defaults. <strong>Tests:</strong> 9 passing.
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Fit-to-Screen</strong></td>
+        <td>
+          Resets zoom to 1.0 and pan to (0, 0), centering the image in the viewport. Toolbar button + Ctrl+0 shortcut.
+          <div class="detail"><strong>Store action:</strong> <code>fitToScreen()</code> in <code>visualizer-store.ts</code>. <strong>Toolbar:</strong> Dedicated &ldquo;Fit&rdquo; button in <code>toolbar.tsx</code>.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Toolbar Zoom Controls</strong></td>
+        <td>
+          Zoom <code>&minus;</code>, percentage display, zoom <code>+</code>. Buttons disable at boundaries (25% min, 400% max). Zoom step: 0.25 per click.
+          <div class="detail"><strong>File:</strong> <code>src/features/visualizer/toolbar.tsx</code>. Also contains: Fit, Undo, Redo, Before/After, Reset buttons. All connected to store actions.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Sample Room Gallery</strong></td>
+        <td>
+          5 clickable sample room thumbnails below the upload zone. Clicking fetches the full image and passes it through the same processing pipeline as user uploads.
+          <div class="detail">
+            <strong>Component:</strong> <code>sample-gallery.tsx</code>. <strong>Data:</strong> <code>sample-rooms.ts</code> &mdash; array of <code>{ id, label, thumbnailUrl, fullUrl }</code>.
+            <br><strong>Rooms:</strong> Living Room, Bedroom, Kitchen, Bathroom, Dining Room.
+            <br><strong>Flow:</strong> Click &rarr; <code>fetch(room.fullUrl)</code> &rarr; <code>response.blob()</code> &rarr; <code>new File([blob], name, { type: 'image/png' })</code> &rarr; <code>onSelect(file)</code> &rarr; <code>setImage()</code> &rarr; full processing pipeline.
+            <br><strong>Loading state:</strong> Spinner overlay on clicked thumbnail, all buttons disabled.
+            <br><strong>Files:</strong> <code>public/samples/</code> (5 placeholder PNGs). <strong>Tests:</strong> 7 passing (renders, labels, click, file creation).
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Processing Loading State</strong></td>
+        <td>
+          Spinner shown during image processing. Upload zone displays <code>isProcessing</code> state. Error displayed via <code>processingError</code>.
+          <div class="detail"><strong>Store fields:</strong> <code>isProcessing: boolean</code>, <code>processingError: string | null</code>. Upload zone conditionally shows spinner or error. Sample gallery hidden during processing.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Upload Landing Page</strong></td>
+        <td>
+          Two-state page: upload zone + sample gallery (no image) vs. full workspace with canvas + toolbar + panels (image loaded).
+          <div class="detail"><strong>File:</strong> <code>visualizer-page.tsx</code>. Conditional render based on <code>imageUrl</code> truthiness. <strong>Tests:</strong> 3 passing (upload view, workspace view, sample gallery visibility).</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Visualizer Store Integration</strong></td>
+        <td>
+          <code>setImage(file)</code> is now async: calls <code>processImage()</code>, manages loading state, revokes old URLs, resets zoom/pan/surfaces.
+          <div class="detail"><strong>Store fields added in M2:</strong> <code>originalImageUrl</code>, <code>isProcessing</code>, <code>processingError</code>, <code>panX</code>, <code>panY</code>. <strong>Tests:</strong> 15 store tests (existing + new processing tests).</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot yellow"></span></td>
+        <td><strong>Storybook Stories</strong></td>
+        <td>
+          No dedicated Storybook stories for upload zone, canvas area, or sample gallery.
+          <div class="detail"><strong>What&rsquo;s missing:</strong> Stories for UploadZone, CanvasArea, SampleGallery, Toolbar. The Storybook infrastructure is configured and working.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- M3 - AI SEGMENTATION -->
+<!-- ============================================================ -->
+<section id="m3">
+  <h2><span class="num">03</span> M3 &mdash; AI Segmentation (Click-to-Segment)</h2>
+  <div class="milestone-header">
+    <span class="milestone-badge planned">Not Started</span>
+    <span style="font-size: 0.85rem; color: var(--text-muted);">Highest risk milestone &mdash; requires ONNX Runtime + SAM2 model</span>
+  </div>
+  <div class="progress-bar-container">
+    <div class="progress-bar"><div class="progress-fill yellow" style="width: 6%;"></div></div>
+    <span class="progress-pct">6%</span>
+  </div>
+
+  <table class="feature-table">
+    <thead><tr><th></th><th>Feature</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="status-dot yellow"></span></td>
+        <td><strong>Segmentation API Constant</strong></td>
+        <td>
+          <code>API_PATHS.SEGMENT = '/api/v1/segment'</code> defined in shared constants. No handler implemented.
+          <div class="detail"><strong>File:</strong> <code>packages/shared/src/constants/index.ts</code>. Also: <code>isSegmenting</code> boolean in visualizer store.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot yellow"></span></td>
+        <td><strong>Surface Panel (Data Structure)</strong></td>
+        <td>
+          <code>Surface[]</code> array in store with <code>addSurface()</code>, <code>removeSurface()</code>, <code>setActiveSurface()</code> actions. Panel UI renders surface list.
+          <div class="detail"><strong>What works:</strong> Adding, removing, selecting surfaces programmatically. Surface panel displays list with colour indicators. <strong>What&rsquo;s missing:</strong> No way for users to create surfaces (requires segmentation or manual drawing).</div>
+        </td>
+      </tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>ONNX Runtime Web</strong></td><td>ONNX Runtime Web 1.24.1 with WebGPU backend. Not installed or configured.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>SAM2 Model</strong></td><td>SAM2 tiny variant converted to ONNX format, hosted on CDN. Not acquired or converted.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>WebGPU Detection</strong></td><td>Runtime feature detection for WebGPU support. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>WASM Fallback</strong></td><td>Automatic fallback to WASM when WebGPU unavailable. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Image Encoder Pipeline</strong></td><td>Upload &rarr; encode &rarr; cache SAM2 embedding. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Click-to-Segment</strong></td><td>User clicks point &rarr; SAM2 decoder returns mask. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Multi-Click Support</strong></td><td>Positive clicks (add region) + negative clicks (exclude). Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Mask Overlay Rendering</strong></td><td>Semi-transparent highlight on Fabric.js canvas. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Model Caching (IndexedDB)</strong></td><td>Cache downloaded model in IndexedDB / Cache API. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Lazy Model Loading</strong></td><td>Download starts on first photo upload, not page load. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Server-Side Fallback</strong></td><td>Python FastAPI + SAM2 server at <code>SEGMENTATION_SERVICE_URL</code>. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Fastify Proxy Route</strong></td><td><code>POST /api/v1/segment</code> proxy to Python service. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Manual Mask Editing</strong></td><td>Brush tool with adjustable size for manual mask refinement. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Progress Indicators</strong></td><td>Model download %, image encoding spinner. Not implemented.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- M4 - COLOUR PALETTE & CMS -->
+<!-- ============================================================ -->
+<section id="m4">
+  <h2><span class="num">04</span> M4 &mdash; Colour Palette &amp; CMS</h2>
+  <div class="milestone-header">
+    <span class="milestone-badge partial">Partial</span>
+    <span style="font-size: 0.85rem; color: var(--text-muted);">API + Frontend panel complete. CMS admin not active.</span>
+  </div>
+  <div class="progress-bar-container">
+    <div class="progress-bar"><div class="progress-fill green" style="width: 61%;"></div></div>
+    <span class="progress-pct">61%</span>
+  </div>
+
+  <h3>API Layer</h3>
+  <table class="feature-table">
+    <thead><tr><th></th><th>Feature</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>GET /api/v1/palettes</strong></td>
+        <td>
+          Lists all active palettes sorted by <code>sortOrder</code>. Returns standardised envelope <code>{ data, meta }</code>.
+          <div class="detail"><strong>Files:</strong> <code>apps/api/src/routes/palettes.ts</code>, <code>apps/api/src/services/palette-service.ts</code>. <strong>Tests:</strong> Part of 4 palette route tests.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>GET /api/v1/palettes/:id</strong></td>
+        <td>
+          Returns single palette with nested <code>colours</code> array. 404 if not found.
+          <div class="detail"><strong>Service:</strong> <code>PaletteService.getById(id)</code> joins palettes &rarr; colours via Drizzle ORM.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>GET /api/v1/colours</strong></td>
+        <td>
+          Lists colours with filtering and pagination. Filters: <code>family</code> (searches tags), <code>collection</code>, <code>finish</code>, <code>active</code>. Pagination: <code>page</code>, <code>limit</code> (default 50, max 500).
+          <div class="detail"><strong>Files:</strong> <code>apps/api/src/routes/colours.ts</code>, <code>apps/api/src/services/colour-service.ts</code>. Validated via <code>coloursQuerySchema</code> (Zod). <strong>Tests:</strong> Part of 4 colour route tests.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>GET /api/v1/colours/:id</strong></td>
+        <td>
+          Returns single colour by numeric ID or SKU string.
+          <div class="detail"><strong>Service:</strong> Checks if param is numeric &rarr; <code>getById()</code>, else <code>getBySku()</code>.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Response Envelope</strong></td>
+        <td>
+          All responses wrapped in <code>{ data: T, meta: { pagination?, timestamp }, errors?: [] }</code>. Consistent error format.
+          <div class="detail"><strong>Errors:</strong> <code>{ code: "NOT_FOUND", message }</code> for 404, <code>{ code: "INTERNAL_ERROR" }</code> for 500. Global error handler in <code>app.ts</code>.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>CORS</strong></td>
+        <td>
+          <code>@fastify/cors</code> configured with <code>CORS_ORIGIN</code> env variable.
+          <div class="detail"><strong>File:</strong> <code>apps/api/src/app.ts</code>.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>API Integration Tests</strong></td>
+        <td>
+          Supertest-based integration tests for all 5 endpoints. Schema validation tests for database tables.
+          <div class="detail"><strong>Files:</strong> 5 test files. <strong>Tests:</strong> 21 passing (health: 4, palettes: 4, colours: 4, schema: 7, payload: 2).</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Database Schema (Drizzle)</strong></td>
+        <td>
+          4 tables: <code>palettes</code>, <code>colours</code>, <code>media</code>, <code>adminUsers</code>. Full column definitions with constraints, defaults, and relations.
+          <div class="detail"><strong>File:</strong> <code>apps/api/src/db/schema.ts</code>. <strong>Relations:</strong> <code>palettes</code> 1&rarr;N <code>colours</code> via <code>paletteId</code> FK. <code>colours.sku</code> UNIQUE.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot gray"></span></td>
+        <td><strong>ETag + Cache-Control Headers</strong></td>
+        <td>HTTP caching headers for API responses. Not implemented.</td>
+      </tr>
+      <tr>
+        <td><span class="status-dot gray"></span></td>
+        <td><strong>JWT Auth Middleware</strong></td>
+        <td>JWT middleware for protected routes. <code>JWT_SECRET</code> in env, but no middleware wired. Not implemented.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>CMS Admin</h3>
+  <table class="feature-table">
+    <thead><tr><th></th><th>Feature</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="status-dot yellow"></span></td>
+        <td><strong>Payload CMS Collections</strong></td>
+        <td>
+          4 collection configs defined: Colours (all fields including coordinating colours), Palettes, Media, AdminUsers.
+          <div class="detail"><strong>What exists:</strong> <code>apps/api/src/db/collections/*.ts</code>, <code>payload.config.ts</code>. <strong>What&rsquo;s missing:</strong> CMS not enabled by default, admin panel not accessible, no data seeded.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot yellow"></span></td>
+        <td><strong>Admin Colour CRUD</strong></td>
+        <td>
+          Payload CMS provides full CRUD UI automatically from collection config. Env-gated behind <code>PAYLOAD_CMS_ENABLED</code>.
+          <div class="detail"><strong>Status:</strong> Collection config has swatch preview, field groups (RGB, LAB), selects (finish). Would work once Payload is enabled.</div>
+        </td>
+      </tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Bulk Import/Export</strong></td><td>CSV/Excel import with column mapping and validation report. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Admin Roles</strong></td><td>Super Admin, Palette Manager, Viewer roles. <code>adminUsers</code> table has <code>role</code> column but no role-based access control. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Seeded Sample Data</strong></td><td>50-100 sample Hempel colours, 3-4 collections. No seed script. Not implemented.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Frontend Palette Panel</h3>
+  <table class="feature-table">
+    <thead><tr><th></th><th>Feature</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Colour Panel Container</strong></td>
+        <td>
+          Sidebar panel with search/filter controls, recently used section, collection accordion, and colour detail view.
+          <div class="detail"><strong>File:</strong> <code>src/features/colours/colour-panel.tsx</code>. Mode switching: collections browse (default) vs. search results (when filters active). Apply-to-surface button appears when on visualizer page with active surface.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Colour Search &amp; Filters</strong></td>
+        <td>
+          Text search by name/SKU. Family dropdown (10 families). Finish dropdown (4 finishes). Clear filters button. Result count display.
+          <div class="detail"><strong>File:</strong> <code>src/features/colours/colour-search.tsx</code>. Filters compose: search + family + finish can all be active simultaneously. Drives TanStack Query params.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Colour Swatch Grid</strong></td>
+        <td>
+          Responsive grid of colour swatches (6-10 columns). Selection state (blue border + ring), hover state (scale 1.1&times;). Accessible <code>listbox</code> role.
+          <div class="detail"><strong>Files:</strong> <code>colour-grid.tsx</code>, <code>colour-swatch.tsx</code>. Three sizes: <code>sm</code> (8&times;8), <code>md</code> (12&times;12), <code>lg</code> (16&times;16). Empty state: &ldquo;No colours found.&rdquo; <strong>Tests:</strong> 3 (grid) + 4 (swatch) = 7.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Colour Detail Panel</strong></td>
+        <td>
+          Large 24&times;24 colour preview. Displays: name, SKU, hex value, RGB triplet, LAB values, LRV, finish (capitalised), tag pills.
+          <div class="detail"><strong>File:</strong> <code>src/features/colours/colour-detail.tsx</code>. <strong>Tests:</strong> 5 passing (renders all fields, handles optional values).</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Collection Accordion</strong></td>
+        <td>
+          Expandable sections per palette/collection. Click to expand &rarr; lazy-loads colours via <code>usePalette(id)</code>. Colour grid inside.
+          <div class="detail"><strong>File:</strong> <code>src/features/colours/palette-list.tsx</code>. Data stays cached after first expand (TanStack Query <code>staleTime: 5 min</code>).</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Recently Used Colours</strong></td>
+        <td>
+          Last 15 selected colours persisted in localStorage via Zustand <code>persist</code> middleware. Survives page refresh and browser restart.
+          <div class="detail"><strong>Store key:</strong> <code>hempel-colour-store</code>. Deduplication: selecting an already-recent colour moves it to front. Rendered above collections in panel.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot yellow"></span></td>
+        <td><strong>Storybook Stories (Colours)</strong></td>
+        <td>
+          No Storybook stories for colour panel, swatch, grid, detail, or search components.
+          <div class="detail">Storybook infrastructure is configured. Just needs story files written.</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- M5 - COLOUR APPLICATION -->
+<!-- ============================================================ -->
+<section id="m5">
+  <h2><span class="num">05</span> M5 &mdash; Colour Application &amp; Visualization</h2>
+  <div class="milestone-header">
+    <span class="milestone-badge partial">Partial</span>
+    <span style="font-size: 0.85rem; color: var(--text-muted);">State management + controls built. Rendering engine not started.</span>
+  </div>
+  <div class="progress-bar-container">
+    <div class="progress-bar"><div class="progress-fill green" style="width: 42%;"></div></div>
+    <span class="progress-pct">42%</span>
+  </div>
+
+  <table class="feature-table">
+    <thead><tr><th></th><th>Feature</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Undo / Redo Stack</strong></td>
+        <td>
+          Full undo/redo with snapshot-based history. Max 20 snapshots (FIFO). Each <code>applySurfaceColour()</code> pushes snapshot to undo stack and clears redo stack.
+          <div class="detail"><strong>Store actions:</strong> <code>undo()</code>, <code>redo()</code>, <code>applySurfaceColour(surfaceId, colour)</code>. Snapshot is a deep copy of <code>surfaces[]</code>. <strong>Tests:</strong> Covered in 15 visualizer store tests (undo at empty stack, redo after undo, stack overflow).</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Keyboard Undo/Redo</strong></td>
+        <td>
+          <code>Ctrl+Z</code> triggers <code>undo()</code>, <code>Ctrl+Shift+Z</code> / <code>Ctrl+Y</code> triggers <code>redo()</code>.
+          <div class="detail"><strong>File:</strong> <code>use-keyboard-shortcuts.ts</code>. <strong>Tests:</strong> Included in 9 keyboard shortcut tests.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Toolbar Undo/Redo Buttons</strong></td>
+        <td>
+          Undo and redo buttons in toolbar. Disabled when respective stack is empty. Connected to store actions.
+          <div class="detail"><strong>File:</strong> <code>toolbar.tsx</code>. Uses <code>undoStack.length === 0</code> and <code>redoStack.length === 0</code> for disabled states.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Reset to Original</strong></td>
+        <td>
+          Red &ldquo;Reset&rdquo; button in toolbar. Clears all state: image, surfaces, zoom, pan, undo/redo stacks. Returns to upload view.
+          <div class="detail"><strong>Store action:</strong> <code>reset()</code>. Revokes object URLs. Does NOT clear <code>recentColours</code> in colour-store (persists across sessions).</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Restricted Palette</strong></td>
+        <td>
+          No free colour picker. Colours can only be selected from the palette panel (API-sourced data). Enforced by design.
+          <div class="detail">There is no hex input, eyedropper, or custom colour UI. All colour application goes through <code>colourStore.selectColour()</code> with a <code>Colour</code> object from the API.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot yellow"></span></td>
+        <td><strong>Surface Colour Assignment (Store)</strong></td>
+        <td>
+          <code>applySurfaceColour(surfaceId, colour)</code> action exists and works in store. Surface panel shows colour indicator. But no visual rendering on canvas.
+          <div class="detail"><strong>What works:</strong> Store action, undo/redo snapshots, surface panel display. <strong>What&rsquo;s missing:</strong> No actual pixel-level colour rendering on the canvas image.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot yellow"></span></td>
+        <td><strong>Before/After Toggle</strong></td>
+        <td>
+          Toggle button in toolbar. Store flag <code>showBeforeAfter</code>. Canvas area shows &ldquo;Before / After&rdquo; text overlay.
+          <div class="detail"><strong>What works:</strong> Button toggles <code>aria-pressed</code> state, text appears on canvas. <strong>What&rsquo;s missing:</strong> No split-screen slider comparison. Currently just a text indicator &mdash; actual comparison requires colour rendering to be implemented first.</div>
+        </td>
+      </tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>HSL Colour Replacement Engine</strong></td><td>Replace hue/saturation channels while preserving lightness for realistic rendering. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Canvas Composite Blending</strong></td><td>Multiply/overlay blend modes on Fabric.js canvas. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Mask Edge Feathering</strong></td><td>Gaussian blur on mask edges for smooth transitions. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Real-Time Hover Preview</strong></td><td>Hovering over a colour swatch temporarily recolours the active surface. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Performance Target (&lt;100ms)</strong></td><td>Colour application target of &lt;100ms. No profiling or optimisation done.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- M6 - POLISH & EXPORT -->
+<!-- ============================================================ -->
+<section id="m6">
+  <h2><span class="num">06</span> M6 &mdash; Polish, Responsive &amp; Export</h2>
+  <div class="milestone-header">
+    <span class="milestone-badge partial">Partial</span>
+    <span style="font-size: 0.85rem; color: var(--text-muted);">Basic responsive layout done. Export, a11y, onboarding not started.</span>
+  </div>
+  <div class="progress-bar-container">
+    <div class="progress-bar"><div class="progress-fill green" style="width: 14%;"></div></div>
+    <span class="progress-pct">14%</span>
+  </div>
+
+  <table class="feature-table">
+    <thead><tr><th></th><th>Feature</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Basic Responsive Layout</strong></td>
+        <td>
+          Tailwind mobile-first breakpoints. Visualizer workspace: column layout on mobile, side-by-side on <code>lg:</code>. Upload zone + gallery stack vertically.
+          <div class="detail"><strong>Breakpoints used:</strong> <code>sm:grid-cols-5</code> (sample gallery), <code>lg:flex-row</code> (workspace), <code>lg:w-80</code> (colour panel sidebar). Not fully optimised for tablet or small phones.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Accessible Labels (Partial)</strong></td>
+        <td>
+          <code>aria-label</code> on sample gallery buttons (<code>Load {room.label} sample</code>), upload zone (<code>role="button"</code>), loading spinner (<code>role="status"</code>), error messages (<code>role="alert"</code>).
+          <div class="detail"><strong>What&rsquo;s done:</strong> Interactive elements have ARIA labels. <strong>What&rsquo;s missing:</strong> Full screen reader announcements for state changes, focus management in panels, skip navigation links.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot yellow"></span></td>
+        <td><strong>Before/After Comparison</strong></td>
+        <td>
+          Toggle button + text overlay only. No split-screen slider widget.
+          <div class="detail"><strong>Plan requires:</strong> Draggable split-screen divider showing original vs. colourised image side by side. Currently just a text indicator.</div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot yellow"></span></td>
+        <td><strong>Loading States</strong></td>
+        <td>
+          Upload zone shows processing spinner. Sample gallery shows per-thumbnail spinner. But no loading skeleton for palette data.
+          <div class="detail"><strong>What works:</strong> <code>isProcessing</code> spinner, sample gallery disabled state. <strong>What&rsquo;s missing:</strong> Skeleton loaders for palette/colour API data in sidebar.</div>
+        </td>
+      </tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Touch-Optimised Controls</strong></td><td>Larger tap targets, swipe gestures for mobile. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Download as PNG</strong></td><td>Canvas-to-image export for high-res PNG download. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Colour Legend Overlay</strong></td><td>Optional colour names/codes overlaid on downloaded image. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Onboarding Coach Marks</strong></td><td>4-step guided tour for first-time users. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Colour Accuracy Disclaimer</strong></td><td>Legal disclaimer text near canvas about on-screen vs. real colour variation. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Screen Reader Announcements</strong></td><td>Live region announcements for state changes (colour applied, surface selected, etc.). Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Focus Management</strong></td><td>Focus trapping in modals, logical tab order in panels. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Error Recovery (Network)</strong></td><td>Auto-retry on network loss, graceful error messaging. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Unsupported Browser Detection</strong></td><td>Feature detection and messaging for old browsers. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Performance Audit</strong></td><td>Lighthouse &gt; 90, bundle &lt; 500 KB gzipped. Current main bundle: 81 KB gzipped. Not audited.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- M7 - TESTING & QA -->
+<!-- ============================================================ -->
+<section id="m7">
+  <h2><span class="num">07</span> M7 &mdash; Testing, QA &amp; Launch Prep</h2>
+  <div class="milestone-header">
+    <span class="milestone-badge partial">Early</span>
+    <span style="font-size: 0.85rem; color: var(--text-muted);">Unit tests solid. E2E, cross-browser, perf, security not started.</span>
+  </div>
+  <div class="progress-bar-container">
+    <div class="progress-bar"><div class="progress-fill green" style="width: 18%;"></div></div>
+    <span class="progress-pct">18%</span>
+  </div>
+
+  <table class="feature-table">
+    <thead><tr><th></th><th>Feature</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>Unit Test Suite</strong></td>
+        <td>
+          132 unit tests across 25 test files, all passing. Three workspaces: shared (15), api (21), web (96).
+          <div class="detail"><strong>Coverage areas:</strong> Zod schemas, API routes (Supertest), Zustand stores, React hooks, React components (Testing Library), image processing, API client, Fabric.js canvas mock. <strong>No coverage thresholds enforced yet.</strong></div>
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot green"></span></td>
+        <td><strong>CI Pipeline</strong></td>
+        <td>
+          GitHub Actions: lint &rarr; typecheck &rarr; unit tests &rarr; build. Runs on every PR and push.
+          <div class="detail"><strong>File:</strong> <code>.github/workflows/ci.yml</code>. All checks currently passing.</div>
+        </td>
+      </tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>E2E Tests (Playwright)</strong></td><td>Config exists, one skeleton spec. No real test implementations (upload &rarr; segment &rarr; colour &rarr; download flow). Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Coverage Thresholds</strong></td><td>Plan requires 80% branches, functions, lines, statements. Not configured.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Cross-Browser Testing</strong></td><td>Chrome, Safari, Firefox, Edge, mobile Safari, Android Chrome. Not tested.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Performance Testing</strong></td><td>Segmentation speed, canvas FPS, page load on 4G, 500+ colour stress test. Not tested.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Security Audit</strong></td><td>File upload validation, XSS checks, CORS verification, JWT expiry. Not audited.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Accessibility Audit</strong></td><td>Keyboard navigation pass-through, screen reader testing. Not audited.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Production Provisioning</strong></td><td>Hosting, CDN, S3, DNS, SSL, Sentry. Not provisioned.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Analytics Events</strong></td><td>Tracking events for user interactions. Not implemented.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Staging Environment</strong></td><td>Staging with real Hempel data for UAT. Not set up.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- M8 - PRODUCTION LAUNCH -->
+<!-- ============================================================ -->
+<section id="m8">
+  <h2><span class="num">08</span> M8 &mdash; Production Launch</h2>
+  <div class="milestone-header">
+    <span class="milestone-badge planned">Not Started</span>
+  </div>
+  <div class="progress-bar-container">
+    <div class="progress-bar"><div class="progress-fill" style="width: 0%; background: #d1d5db;"></div></div>
+    <span class="progress-pct">0%</span>
+  </div>
+
+  <table class="feature-table">
+    <thead><tr><th></th><th>Feature</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>UAT Sign-Off</strong></td><td>Final stakeholder approval on staging. Not started.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Production Deploy</strong></td><td>Frontend to CDN, API + CMS to production servers, DNS cutover. Not started.</td></tr>
+      <tr><td><span class="status-dot gray"></span></td><td><strong>Post-Launch Monitoring</strong></td><td>Sentry error tracking, analytics dashboards, 24-hour watch. Not started.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- PHASE 2 -->
+<!-- ============================================================ -->
+<section id="p2">
+  <h2><span class="num">09</span> Phase 2 &mdash; Colour Matching, Projects &amp; Sharing</h2>
+  <div class="milestone-header">
+    <span class="milestone-badge planned">Not Started</span>
+    <span style="font-size: 0.85rem; color: var(--text-muted);">Post-MVP expansion</span>
+  </div>
+  <div class="progress-bar-container">
+    <div class="progress-bar"><div class="progress-fill" style="width: 0%; background: #d1d5db;"></div></div>
+    <span class="progress-pct">0%</span>
+  </div>
+
+  <table class="feature-table">
+    <thead><tr><th></th><th>Feature</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="status-dot gray"></span></td>
+        <td><strong>Colour Matching (P2-A)</strong></td>
+        <td>Hex entry, eyedropper from photo, camera capture &rarr; CIEDE2000 nearest-match &rarr; top 3-5 Hempel matches with Delta E. <code>API_PATHS.COLOURS_MATCH</code> constant exists but no handler.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot gray"></span></td>
+        <td><strong>User Projects (P2-B)</strong></td>
+        <td>Save project (image + masks + colours), shareable link with OG metadata, project list/load/delete. <code>API_PATHS.PROJECTS</code> constant and <code>ENABLE_USER_PROJECTS</code> feature flag exist.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot gray"></span></td>
+        <td><strong>User Accounts</strong></td>
+        <td>Email registration, login, project history. <code>adminUsers</code> table exists (for CMS), but no end-user accounts.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot gray"></span></td>
+        <td><strong>Auto-Segmentation</strong></td>
+        <td>Segment entire image automatically without user clicks. Requires M3 (click-to-segment) first.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot gray"></span></td>
+        <td><strong>Camera Capture</strong></td>
+        <td>Take photo directly from device camera for upload. Not implemented.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="status-dot gray"></span></td>
+        <td><strong>Multi-Language / RTL</strong></td>
+        <td>Internationalisation with right-to-left support. Not implemented.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- TEST COVERAGE INVENTORY -->
+<!-- ============================================================ -->
+<section id="tests">
+  <h2><span class="num">10</span> Test Coverage Inventory</h2>
+
+  <div class="two-col" style="margin-bottom: 1.5rem;">
+    <div class="stat-card">
+      <div class="stat-value blue">132</div>
+      <div class="stat-label">Total Tests</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value blue">25</div>
+      <div class="stat-label">Test Files</div>
+    </div>
+  </div>
+
+  <h3>@hempel/web &mdash; 96 tests (19 files)</h3>
+  <table class="feature-table">
+    <thead><tr><th style="width: 50%;">Test File</th><th style="width: 15%; text-align: center;">Tests</th><th>Covers</th></tr></thead>
+    <tbody>
+      <tr><td><code>stores/visualizer-store.test.ts</code></td><td style="text-align:center;">15</td><td>setImage, zoom, pan, surfaces, undo/redo, reset, processing states</td></tr>
+      <tr><td><code>hooks/__tests__/use-keyboard-shortcuts.test.ts</code></td><td style="text-align:center;">9</td><td>Ctrl+/-, Ctrl+0, Ctrl+Z/Y, modifier detection, non-ctrl ignored</td></tr>
+      <tr><td><code>lib/__tests__/image-processing.test.ts</code></td><td style="text-align:center;">9</td><td>Normal image, resize, too-small error, dimensions, EXIF</td></tr>
+      <tr><td><code>features/visualizer/__tests__/sample-gallery.test.tsx</code></td><td style="text-align:center;">7</td><td>Renders thumbnails, labels, click triggers fetch, file name/type</td></tr>
+      <tr><td><code>hooks/__tests__/use-fabric-canvas.test.ts</code></td><td style="text-align:center;">7</td><td>Canvas creation, dispose on unmount, resize observer, null container</td></tr>
+      <tr><td><code>stores/colour-store.test.ts</code></td><td style="text-align:center;">6</td><td>Select colour, recent dedup, filters, clear, persist</td></tr>
+      <tr><td><code>features/visualizer/__tests__/canvas-area.test.tsx</code></td><td style="text-align:center;">6</td><td>Renders canvas, loads image, zoom sync, empty state, before/after</td></tr>
+      <tr><td><code>features/colours/colour-detail.test.tsx</code></td><td style="text-align:center;">5</td><td>Renders all fields, hex, RGB, finish, tags, empty state</td></tr>
+      <tr><td><code>features/visualizer/upload-zone.test.tsx</code></td><td style="text-align:center;">4</td><td>Drag/drop, click browse, validation error, processing spinner</td></tr>
+      <tr><td><code>features/colours/colour-swatch.test.tsx</code></td><td style="text-align:center;">4</td><td>Renders swatch, sizes, selection ring, hover scale</td></tr>
+      <tr><td><code>features/colours/colour-grid.test.tsx</code></td><td style="text-align:center;">3</td><td>Grid layout, empty state, click propagation</td></tr>
+      <tr><td><code>hooks/use-colours.test.tsx</code></td><td style="text-align:center;">3</td><td>Query key, stale time, error handling</td></tr>
+      <tr><td><code>features/visualizer/visualizer-page.test.tsx</code></td><td style="text-align:center;">3</td><td>Upload view, workspace view, sample gallery shown/hidden</td></tr>
+      <tr><td><code>components/layouts/root-layout.test.tsx</code></td><td style="text-align:center;">3</td><td>Renders nav links, active highlighting, footer</td></tr>
+      <tr><td><code>stores/app-store.test.ts</code></td><td style="text-align:center;">3</td><td>Toggle sidebar, set sidebar open</td></tr>
+      <tr><td><code>hooks/__tests__/use-canvas-interactions.test.ts</code></td><td style="text-align:center;">3</td><td>Init without error, null ref graceful, cleanup on unmount</td></tr>
+      <tr><td><code>lib/api-client.test.ts</code></td><td style="text-align:center;">2</td><td>Base URL config, error handling</td></tr>
+      <tr><td><code>hooks/use-palettes.test.tsx</code></td><td style="text-align:center;">2</td><td>Query key, data shape</td></tr>
+      <tr><td><code>features/home/home-page.test.tsx</code></td><td style="text-align:center;">2</td><td>Renders hero, CTA link</td></tr>
+    </tbody>
+  </table>
+
+  <h3>@hempel/api &mdash; 21 tests (5 files)</h3>
+  <table class="feature-table">
+    <thead><tr><th style="width: 50%;">Test File</th><th style="width: 15%; text-align: center;">Tests</th><th>Covers</th></tr></thead>
+    <tbody>
+      <tr><td><code>db/__tests__/schema.test.ts</code></td><td style="text-align:center;">7</td><td>Table definitions, column types, constraints, relations</td></tr>
+      <tr><td><code>routes/__tests__/health.test.ts</code></td><td style="text-align:center;">4</td><td>200 response, status field, version, timestamp</td></tr>
+      <tr><td><code>routes/__tests__/palettes.test.ts</code></td><td style="text-align:center;">4</td><td>List, detail, 404, response envelope</td></tr>
+      <tr><td><code>routes/__tests__/colours.test.ts</code></td><td style="text-align:center;">4</td><td>List, filters, detail, 404</td></tr>
+      <tr><td><code>plugins/__tests__/payload.test.ts</code></td><td style="text-align:center;">2</td><td>Plugin registration, env gating</td></tr>
+    </tbody>
+  </table>
+
+  <h3>@hempel/shared &mdash; 15 tests (1 file)</h3>
+  <table class="feature-table">
+    <thead><tr><th style="width: 50%;">Test File</th><th style="width: 15%; text-align: center;">Tests</th><th>Covers</th></tr></thead>
+    <tbody>
+      <tr><td><code>__tests__/schemas.test.ts</code></td><td style="text-align:center;">15</td><td>All Zod schemas: rgb, lab, hex, finish, colour, collection, pagination, query params, valid + invalid inputs</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- WHAT A TESTER SEES -->
+<!-- ============================================================ -->
+<section id="tester">
+  <h2><span class="num">11</span> What a Tester Sees Today</h2>
+
+  <p>If someone clones the repo, runs <code>pnpm install &amp;&amp; pnpm dev</code>, and opens <code>http://localhost:5173</code>:</p>
+
+  <div class="card success">
+    <div class="card-title">Working Flows (End-to-End)</div>
+    <ol style="margin-top: 0.5rem;">
+      <li><strong>Home page</strong> loads with hero section and &ldquo;Get Started&rdquo; CTA</li>
+      <li><strong>Visualizer page</strong> shows drag-and-drop upload zone + 5 sample room thumbnails</li>
+      <li><strong>Sample gallery</strong> click &rarr; loading spinner &rarr; image appears on Fabric.js canvas</li>
+      <li><strong>Drag-and-drop</strong> a JPEG/PNG &rarr; processing (EXIF fix, resize) &rarr; canvas render</li>
+      <li><strong>Scroll-wheel zoom</strong> centred on cursor, smooth 1.1&times; steps, 25%&ndash;400% range</li>
+      <li><strong>Alt+drag</strong> pans the canvas with viewport clamping</li>
+      <li><strong>Keyboard shortcuts</strong>: Ctrl+/- zoom, Ctrl+0 fit, Ctrl+Z/Y undo/redo</li>
+      <li><strong>Toolbar</strong> buttons all functional: zoom &plusmn;, fit, undo, redo, before/after, reset</li>
+      <li><strong>File validation</strong> rejects non-JPEG/PNG and files over 20 MB with error messages</li>
+      <li><strong>Reset</strong> clears everything and returns to upload view</li>
+      <li><strong>Navigation</strong> between Home, Visualizer, and 404 page works</li>
+    </ol>
+  </div>
+
+  <div class="card warn">
+    <div class="card-title">Requires API + Database (not standalone)</div>
+    <p>The colour panel sidebar fetches data from <code>GET /api/v1/palettes</code> and <code>GET /api/v1/colours</code>. Without the API running (Fastify on port 3001 + PostgreSQL with seeded data), the sidebar will show empty/loading states. The upload, canvas, zoom/pan, and sample gallery all work without the API.</p>
+  </div>
+
+  <div class="card danger">
+    <div class="card-title">Not Visible Yet</div>
+    <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+      <li>No AI segmentation &mdash; clicking on the image does not create surfaces/masks</li>
+      <li>No colour rendering on surfaces &mdash; the &ldquo;Apply to surface&rdquo; button updates the store but nothing changes visually on the canvas</li>
+      <li>No image download/export</li>
+      <li>No CMS admin panel accessible</li>
+      <li>No user accounts or project saving</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Hempel Colour Visualizer &mdash; Feature Status &mdash; 19 Feb 2026 &mdash; Zapcom
+</footer>
+
+</body>
+</html>

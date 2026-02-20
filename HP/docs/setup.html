@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hempel Colour Visualizer &mdash; Developer Setup Guide</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --surface-2: #eef0f4;
+      --border: #d8dce5;
+      --border-light: #e8ecf1;
+      --text: #1a1d26;
+      --text-muted: #5f6577;
+      --accent: #2563eb;
+      --accent-light: #dbeafe;
+      --accent-dim: #1e40af;
+      --green: #059669;
+      --green-light: #d1fae5;
+      --yellow: #d97706;
+      --yellow-light: #fef3c7;
+      --red: #dc2626;
+      --red-light: #fee2e2;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --orange: #ea580c;
+      --orange-light: #ffedd5;
+      --cyan: #0891b2;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ---- HERO ---- */
+    .hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #f7f8fa 50%, #f5f3ff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; color: var(--accent-dim); margin-bottom: 0.5rem; }
+    .hero .subtitle { color: var(--text-muted); font-size: 1rem; }
+    .hero .meta { margin-top: 1rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .hero .meta span { font-size: 0.8rem; color: var(--text-muted); background: var(--bg); border: 1px solid var(--border); padding: 0.3rem 0.8rem; border-radius: 999px; }
+
+    /* ---- LAYOUT ---- */
+    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    /* ---- TOC ---- */
+    .toc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem 2rem; margin-bottom: 2.5rem; }
+    .toc h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 1rem; }
+    .toc ol { list-style: none; counter-reset: toc; }
+    .toc ol li { counter-increment: toc; margin-bottom: 0.4rem; }
+    .toc ol li::before { content: counter(toc, decimal-leading-zero) "."; color: var(--accent); font-weight: 600; margin-right: 0.5rem; font-size: 0.85rem; }
+    .toc a { color: var(--text); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+    .toc a:hover { color: var(--accent); }
+
+    /* ---- SECTIONS ---- */
+    section { margin-bottom: 3rem; }
+    section > h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--border); display: flex; align-items: center; gap: 0.6rem; }
+    section > h2 .num { background: var(--accent); color: #fff; font-size: 0.75rem; width: 1.6rem; height: 1.6rem; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+    h3 { font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0 0.6rem; color: var(--accent-dim); }
+    h4 { font-size: 0.95rem; font-weight: 600; margin: 1.2rem 0 0.4rem; color: var(--purple); }
+
+    p, li { font-size: 0.95rem; }
+    p { margin-bottom: 0.8rem; }
+    ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+    li { margin-bottom: 0.35rem; }
+
+    /* ---- CARDS ---- */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .card.highlight { border-left: 3px solid var(--accent); }
+    .card.warn { border-left: 3px solid var(--yellow); }
+    .card.success { border-left: 3px solid var(--green); }
+    .card.danger { border-left: 3px solid var(--red); }
+    .card .card-title { font-weight: 600; margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .card .card-title .badge { font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 999px; margin-left: 0.5rem; vertical-align: middle; font-weight: 600; }
+    .badge-blue { background: var(--accent-light); color: var(--accent-dim); }
+    .badge-green { background: var(--green-light); color: var(--green); }
+    .badge-yellow { background: var(--yellow-light); color: var(--yellow); }
+    .badge-purple { background: var(--purple-light); color: var(--purple); }
+    .badge-red { background: var(--red-light); color: var(--red); }
+    .badge-orange { background: var(--orange-light); color: var(--orange); }
+
+    /* ---- CODE ---- */
+    code { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace; font-size: 0.85rem; }
+    p code, li code, td code { background: var(--surface-2); padding: 0.15rem 0.4rem; border-radius: 4px; color: var(--cyan); }
+
+    pre { background: #1e1e2e; color: #cdd6f4; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.6; }
+    pre code { background: none; padding: 0; color: inherit; font-size: 0.85rem; }
+    .cmd-comment { color: #6c7086; }
+    .cmd-prompt { color: #89b4fa; user-select: none; }
+    .cmd-output { color: #a6adc8; }
+    .cmd-highlight { color: #a6e3a1; }
+    .cmd-warn { color: #f9e2af; }
+    .cmd-flag { color: #cba6f7; }
+
+    /* ---- TABLES ---- */
+    table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border-light); }
+    th { color: var(--text-muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; background: var(--surface); }
+    tr:hover td { background: var(--surface); }
+
+    /* ---- STEP CARDS ---- */
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      display: grid;
+      grid-template-columns: 3.5rem 1fr;
+      gap: 1.25rem;
+    }
+    .step-card .step-num {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      background: var(--accent);
+    }
+    .step-card .step-body { min-width: 0; }
+    .step-card .step-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .step-card .step-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* ---- PLATFORM TABS ---- */
+    .platform-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .platform-tab {
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .platform-tab:hover { border-color: var(--accent); color: var(--accent); }
+    .platform-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .platform-content { display: none; }
+    .platform-content.active { display: block; }
+
+    /* ---- VTAG ---- */
+    .vtag { font-size: 0.7rem; font-weight: 600; background: var(--green-light); color: var(--green); padding: 0.1rem 0.4rem; border-radius: 4px; margin-left: 0.3rem; vertical-align: middle; font-family: 'JetBrains Mono', monospace; }
+
+    /* ---- TWO-COL ---- */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* ---- TREE ---- */
+    .tree { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.8; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; overflow-x: auto; }
+    .tree .dir { color: var(--accent-dim); font-weight: 600; }
+    .tree .file { color: var(--text); }
+    .tree .comment { color: var(--text-muted); font-size: 0.75rem; }
+
+    @media (max-width: 640px) {
+      .two-col { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.6rem; }
+      .step-card { grid-template-columns: 1fr; }
+      .step-card .step-num { width: 2.5rem; height: 2.5rem; font-size: 1rem; }
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.8rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- HERO -->
+<!-- ============================================================ -->
+<div class="hero">
+  <h1>Hempel Colour Visualizer</h1>
+  <p class="subtitle">Developer Setup Guide &mdash; Local, Docker &amp; CI Environments</p>
+  <div class="meta">
+    <span>Node 22</span>
+    <span>pnpm 10</span>
+    <span>PostgreSQL 16</span>
+    <span>Turborepo</span>
+    <span>Date: Feb 2026</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ============================================================ -->
+<!-- TOC -->
+<!-- ============================================================ -->
+<nav class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#s1">Prerequisites</a></li>
+    <li><a href="#s2">Quick Start (5 Minutes)</a></li>
+    <li><a href="#s3">Project Structure</a></li>
+    <li><a href="#s4">Local Development &mdash; macOS</a></li>
+    <li><a href="#s5">Local Development &mdash; Linux (Ubuntu/Debian)</a></li>
+    <li><a href="#s6">Docker Setup</a></li>
+    <li><a href="#s7">Environment Variables</a></li>
+    <li><a href="#s8">Running Tests</a></li>
+    <li><a href="#s9">Available Scripts</a></li>
+    <li><a href="#s10">Database Setup</a></li>
+    <li><a href="#s11">IDE Configuration</a></li>
+    <li><a href="#s12">Troubleshooting</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<!-- 1. PREREQUISITES -->
+<!-- ============================================================ -->
+<section id="s1">
+  <h2><span class="num">01</span> Prerequisites</h2>
+
+  <p>Before you begin, ensure you have the following tools installed on your system. The project enforces strict version constraints to avoid compatibility issues.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Tool</th>
+        <th>Version</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Node.js</strong> <span class="vtag">22+</span></td>
+        <td><code>&gt;=22.0.0</code></td>
+        <td>JavaScript runtime (LTS recommended)</td>
+      </tr>
+      <tr>
+        <td><strong>pnpm</strong> <span class="vtag">10+</span></td>
+        <td><code>10.12.1</code></td>
+        <td>Package manager (managed via Corepack)</td>
+      </tr>
+      <tr>
+        <td><strong>PostgreSQL</strong> <span class="vtag">16+</span></td>
+        <td><code>&gt;=16.0</code></td>
+        <td>Primary database (or use Docker)</td>
+      </tr>
+      <tr>
+        <td><strong>Docker</strong> <span class="vtag">optional</span></td>
+        <td><code>&gt;=24.0</code></td>
+        <td>Containerised development &amp; production</td>
+      </tr>
+      <tr>
+        <td><strong>Git</strong></td>
+        <td><code>&gt;=2.39</code></td>
+        <td>Version control</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card highlight">
+    <div class="card-title">Node Version Management</div>
+    <p>The repository includes an <code>.nvmrc</code> file pinned to Node <strong>22</strong>. If you use <a href="https://github.com/nvm-sh/nvm">nvm</a>, <a href="https://github.com/Schniz/fnm">fnm</a>, or <a href="https://volta.sh">Volta</a>, run <code>nvm use</code> / <code>fnm use</code> in the project root to switch automatically.</p>
+  </div>
+
+  <div class="card highlight">
+    <div class="card-title">pnpm via Corepack</div>
+    <p>Node 22 ships with Corepack. Enable it once and pnpm will be auto-installed at the correct version:</p>
+  </div>
+  <pre><code><span class="cmd-prompt">$</span> corepack enable
+<span class="cmd-prompt">$</span> corepack prepare pnpm@10.12.1 <span class="cmd-flag">--activate</span>
+<span class="cmd-prompt">$</span> pnpm <span class="cmd-flag">--version</span>
+<span class="cmd-output">10.12.1</span></code></pre>
+</section>
+
+<!-- ============================================================ -->
+<!-- 2. QUICK START -->
+<!-- ============================================================ -->
+<section id="s2">
+  <h2><span class="num">02</span> Quick Start (5 Minutes)</h2>
+
+  <p>Get everything running from zero to dev servers in five commands:</p>
+
+  <pre><code><span class="cmd-comment"># 1. Clone the repository</span>
+<span class="cmd-prompt">$</span> git clone &lt;repository-url&gt;
+<span class="cmd-prompt">$</span> cd output/transform
+
+<span class="cmd-comment"># 2. Install dependencies</span>
+<span class="cmd-prompt">$</span> pnpm install
+
+<span class="cmd-comment"># 3. Copy environment variables</span>
+<span class="cmd-prompt">$</span> cp .env.example .env
+
+<span class="cmd-comment"># 4. Start PostgreSQL (via Docker)</span>
+<span class="cmd-prompt">$</span> docker compose up db <span class="cmd-flag">-d</span>
+
+<span class="cmd-comment"># 5. Start all dev servers</span>
+<span class="cmd-prompt">$</span> pnpm dev</code></pre>
+
+  <div class="two-col">
+    <div class="card success">
+      <div class="card-title">Web App</div>
+      <p><code>http://localhost:5173</code><br>Vite dev server with HMR</p>
+    </div>
+    <div class="card success">
+      <div class="card-title">API Server</div>
+      <p><code>http://localhost:3001</code><br>Fastify with hot-reload (tsx watch)</p>
+    </div>
+  </div>
+
+  <div class="card highlight">
+    <div class="card-title">Verify Everything Works</div>
+    <p>After starting, run the full test suite and build to confirm your setup is correct:</p>
+  </div>
+  <pre><code><span class="cmd-prompt">$</span> pnpm build
+<span class="cmd-output">Tasks:    2 successful, 2 total</span>
+
+<span class="cmd-prompt">$</span> pnpm test
+<span class="cmd-output">Tests:    86 passed (86)</span>
+<span class="cmd-output">Tasks:    3 successful, 3 total</span></code></pre>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3. PROJECT STRUCTURE -->
+<!-- ============================================================ -->
+<section id="s3">
+  <h2><span class="num">03</span> Project Structure</h2>
+
+  <p>The project is a <strong>Turborepo monorepo</strong> using pnpm workspaces. Two apps and three shared packages:</p>
+
+  <div class="tree">
+    <span class="dir">output/transform/</span> <span class="comment">&mdash; monorepo root</span><br>
+    ├── <span class="file">package.json</span> <span class="comment">&mdash; root workspace (private)</span><br>
+    ├── <span class="file">pnpm-workspace.yaml</span> <span class="comment">&mdash; apps/* + packages/*</span><br>
+    ├── <span class="file">turbo.json</span> <span class="comment">&mdash; task graph (build, dev, test, lint)</span><br>
+    ├── <span class="file">biome.json</span> <span class="comment">&mdash; formatter (single quotes, semicolons)</span><br>
+    ├── <span class="file">docker-compose.yml</span> <span class="comment">&mdash; PostgreSQL, API, Web</span><br>
+    ├── <span class="file">.env.example</span> <span class="comment">&mdash; env var template</span><br>
+    ├── <span class="file">.github/workflows/ci.yml</span> <span class="comment">&mdash; CI pipeline</span><br>
+    │<br>
+    ├── <span class="dir">packages/</span><br>
+    │   ├── <span class="dir">tsconfig/</span> <span class="comment">&mdash; shared TS configs (base, react, node)</span><br>
+    │   ├── <span class="dir">eslint-config/</span> <span class="comment">&mdash; shared ESLint 10 flat configs</span><br>
+    │   └── <span class="dir">shared/</span> <span class="comment">&mdash; types, Zod schemas, constants</span><br>
+    │       └── <span class="dir">src/</span><br>
+    │           ├── <span class="file">types/index.ts</span> <span class="comment">&mdash; Colour, Palette, API interfaces</span><br>
+    │           ├── <span class="file">schemas/index.ts</span> <span class="comment">&mdash; Zod 4 validation schemas</span><br>
+    │           └── <span class="file">constants/index.ts</span> <span class="comment">&mdash; API paths, limits, families</span><br>
+    │<br>
+    ├── <span class="dir">apps/</span><br>
+    │   ├── <span class="dir">api/</span> <span class="comment">&mdash; Fastify 5 + Payload CMS</span><br>
+    │   │   ├── <span class="file">src/app.ts</span> <span class="comment">&mdash; Fastify factory (plugins + routes)</span><br>
+    │   │   ├── <span class="file">src/server.ts</span> <span class="comment">&mdash; entry point</span><br>
+    │   │   ├── <span class="dir">src/db/</span> <span class="comment">&mdash; Drizzle ORM schema + client</span><br>
+    │   │   ├── <span class="dir">src/routes/</span> <span class="comment">&mdash; health, colours, palettes</span><br>
+    │   │   ├── <span class="dir">src/services/</span> <span class="comment">&mdash; colour-service, palette-service</span><br>
+    │   │   ├── <span class="dir">src/plugins/</span> <span class="comment">&mdash; services DI, Payload CMS</span><br>
+    │   │   └── <span class="file">Dockerfile</span> <span class="comment">&mdash; multi-stage production build</span><br>
+    │   │<br>
+    │   └── <span class="dir">web/</span> <span class="comment">&mdash; Vite + React 19 SPA</span><br>
+    │       ├── <span class="file">src/app.tsx</span> <span class="comment">&mdash; providers (Query, Router)</span><br>
+    │       ├── <span class="file">src/routes.tsx</span> <span class="comment">&mdash; lazy-loaded routes</span><br>
+    │       ├── <span class="dir">src/features/</span> <span class="comment">&mdash; home, visualizer, colours, errors</span><br>
+    │       ├── <span class="dir">src/components/</span> <span class="comment">&mdash; layouts, ui (shadcn/ui)</span><br>
+    │       ├── <span class="dir">src/stores/</span> <span class="comment">&mdash; Zustand (app, colour, visualizer)</span><br>
+    │       ├── <span class="dir">src/hooks/</span> <span class="comment">&mdash; TanStack Query hooks</span><br>
+    │       ├── <span class="dir">src/test/</span> <span class="comment">&mdash; MSW mocks, fixtures, setup</span><br>
+    │       ├── <span class="file">Dockerfile</span> <span class="comment">&mdash; multi-stage (Vite build &rarr; nginx)</span><br>
+    │       └── <span class="file">nginx.conf</span> <span class="comment">&mdash; SPA fallback + API proxy</span><br>
+    │<br>
+    └── <span class="dir">docs/</span> <span class="comment">&mdash; developer documentation</span>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 4. macOS -->
+<!-- ============================================================ -->
+<section id="s4">
+  <h2><span class="num">04</span> Local Development &mdash; macOS</h2>
+
+  <h3>Install Dependencies</h3>
+
+  <pre><code><span class="cmd-comment"># Install Node.js 22 via Homebrew</span>
+<span class="cmd-prompt">$</span> brew install node@22
+<span class="cmd-prompt">$</span> brew link node@22
+
+<span class="cmd-comment"># Or use nvm</span>
+<span class="cmd-prompt">$</span> nvm install 22
+<span class="cmd-prompt">$</span> nvm use 22
+
+<span class="cmd-comment"># Enable Corepack for pnpm</span>
+<span class="cmd-prompt">$</span> corepack enable
+
+<span class="cmd-comment"># Install PostgreSQL 16 (or use Docker &mdash; see Section 6)</span>
+<span class="cmd-prompt">$</span> brew install postgresql@16
+<span class="cmd-prompt">$</span> brew services start postgresql@16</code></pre>
+
+  <h3>Create the Database</h3>
+
+  <pre><code><span class="cmd-comment"># Create the database and user</span>
+<span class="cmd-prompt">$</span> createuser <span class="cmd-flag">-s</span> hempel
+<span class="cmd-prompt">$</span> createdb <span class="cmd-flag">-O</span> hempel hempel_colour
+
+<span class="cmd-comment"># Verify connection</span>
+<span class="cmd-prompt">$</span> psql <span class="cmd-flag">-U</span> hempel <span class="cmd-flag">-d</span> hempel_colour <span class="cmd-flag">-c</span> "SELECT 1;"
+<span class="cmd-output"> ?column?
+----------
+        1</span></code></pre>
+
+  <h3>Clone and Run</h3>
+
+  <pre><code><span class="cmd-prompt">$</span> git clone &lt;repository-url&gt;
+<span class="cmd-prompt">$</span> cd output/transform
+
+<span class="cmd-comment"># Install all workspace dependencies</span>
+<span class="cmd-prompt">$</span> pnpm install
+
+<span class="cmd-comment"># Copy and edit env file</span>
+<span class="cmd-prompt">$</span> cp .env.example .env
+
+<span class="cmd-comment"># Run the full build to verify</span>
+<span class="cmd-prompt">$</span> pnpm build
+
+<span class="cmd-comment"># Run all tests</span>
+<span class="cmd-prompt">$</span> pnpm test
+
+<span class="cmd-comment"># Start dev servers (API + Web concurrently via Turborepo)</span>
+<span class="cmd-prompt">$</span> pnpm dev</code></pre>
+
+  <div class="card success">
+    <div class="card-title">Apple Silicon (M1/M2/M3/M4)</div>
+    <p>No special configuration needed. All dependencies are arm64-native. If you encounter issues with native modules, ensure Rosetta is not interfering: <code>arch -arm64 pnpm install</code>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 5. LINUX -->
+<!-- ============================================================ -->
+<section id="s5">
+  <h2><span class="num">05</span> Local Development &mdash; Linux (Ubuntu/Debian)</h2>
+
+  <h3>Install Node.js 22</h3>
+
+  <pre><code><span class="cmd-comment"># Option A: NodeSource APT repository</span>
+<span class="cmd-prompt">$</span> curl <span class="cmd-flag">-fsSL</span> https://deb.nodesource.com/setup_22.x | sudo <span class="cmd-flag">-E</span> bash -
+<span class="cmd-prompt">$</span> sudo apt-get install <span class="cmd-flag">-y</span> nodejs
+
+<span class="cmd-comment"># Option B: nvm (recommended for development)</span>
+<span class="cmd-prompt">$</span> curl <span class="cmd-flag">-o-</span> https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+<span class="cmd-prompt">$</span> source ~/.bashrc
+<span class="cmd-prompt">$</span> nvm install 22
+
+<span class="cmd-comment"># Enable Corepack</span>
+<span class="cmd-prompt">$</span> corepack enable</code></pre>
+
+  <h3>Install PostgreSQL 16</h3>
+
+  <pre><code><span class="cmd-comment"># Add PostgreSQL APT repository</span>
+<span class="cmd-prompt">$</span> sudo sh <span class="cmd-flag">-c</span> 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+<span class="cmd-prompt">$</span> wget <span class="cmd-flag">--quiet -O -</span> https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+<span class="cmd-prompt">$</span> sudo apt-get update
+<span class="cmd-prompt">$</span> sudo apt-get install <span class="cmd-flag">-y</span> postgresql-16
+
+<span class="cmd-comment"># Start the service</span>
+<span class="cmd-prompt">$</span> sudo systemctl start postgresql
+<span class="cmd-prompt">$</span> sudo systemctl enable postgresql</code></pre>
+
+  <h3>Create the Database</h3>
+
+  <pre><code><span class="cmd-comment"># Switch to postgres user and create role + database</span>
+<span class="cmd-prompt">$</span> sudo <span class="cmd-flag">-u</span> postgres psql <span class="cmd-flag">-c</span> "CREATE USER hempel WITH PASSWORD 'hempel' CREATEDB;"
+<span class="cmd-prompt">$</span> sudo <span class="cmd-flag">-u</span> postgres psql <span class="cmd-flag">-c</span> "CREATE DATABASE hempel_colour OWNER hempel;"
+
+<span class="cmd-comment"># Verify</span>
+<span class="cmd-prompt">$</span> psql <span class="cmd-flag">-U</span> hempel <span class="cmd-flag">-h</span> localhost <span class="cmd-flag">-d</span> hempel_colour <span class="cmd-flag">-c</span> "SELECT 1;"</code></pre>
+
+  <h3>Clone and Run</h3>
+
+  <pre><code><span class="cmd-prompt">$</span> git clone &lt;repository-url&gt;
+<span class="cmd-prompt">$</span> cd output/transform
+<span class="cmd-prompt">$</span> pnpm install
+<span class="cmd-prompt">$</span> cp .env.example .env
+<span class="cmd-prompt">$</span> pnpm build
+<span class="cmd-prompt">$</span> pnpm test
+<span class="cmd-prompt">$</span> pnpm dev</code></pre>
+
+  <div class="card warn">
+    <div class="card-title">Linux: pg_hba.conf</div>
+    <p>If you get <code>FATAL: Peer authentication failed</code>, update <code>/etc/postgresql/16/main/pg_hba.conf</code> to use <code>md5</code> or <code>scram-sha-256</code> for local connections, then restart PostgreSQL: <code>sudo systemctl restart postgresql</code>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. DOCKER -->
+<!-- ============================================================ -->
+<section id="s6">
+  <h2><span class="num">06</span> Docker Setup</h2>
+
+  <p>Docker Compose provides a fully self-contained environment. No local Node.js or PostgreSQL installation needed.</p>
+
+  <h3>Full Stack (All Services)</h3>
+
+  <pre><code><span class="cmd-comment"># Build and start all services</span>
+<span class="cmd-prompt">$</span> docker compose up <span class="cmd-flag">--build</span>
+
+<span class="cmd-comment"># Or run in background</span>
+<span class="cmd-prompt">$</span> docker compose up <span class="cmd-flag">--build -d</span>
+
+<span class="cmd-comment"># Check status</span>
+<span class="cmd-prompt">$</span> docker compose ps
+<span class="cmd-output">NAME    SERVICE   STATUS
+db      db        Up (healthy)
+api     api       Up
+web     web       Up</span></code></pre>
+
+  <div class="two-col">
+    <div class="card success">
+      <div class="card-title">Web (nginx)</div>
+      <p><code>http://localhost:80</code><br>Production build served via nginx</p>
+    </div>
+    <div class="card success">
+      <div class="card-title">API (Fastify)</div>
+      <p><code>http://localhost:3001</code><br>Node.js production server</p>
+    </div>
+  </div>
+
+  <h3>Database Only (Hybrid Development)</h3>
+
+  <p>Most developers prefer running only PostgreSQL in Docker and the app servers locally with hot-reload:</p>
+
+  <pre><code><span class="cmd-comment"># Start only the database</span>
+<span class="cmd-prompt">$</span> docker compose up db <span class="cmd-flag">-d</span>
+
+<span class="cmd-comment"># Confirm it's healthy</span>
+<span class="cmd-prompt">$</span> docker compose ps db
+<span class="cmd-output">NAME   SERVICE   STATUS
+db     db        Up (healthy)</span>
+
+<span class="cmd-comment"># Now run the dev servers locally</span>
+<span class="cmd-prompt">$</span> pnpm dev</code></pre>
+
+  <h3>Service Architecture</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Service</th>
+        <th>Image</th>
+        <th>Port</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>db</code></td>
+        <td><code>postgres:16-alpine</code></td>
+        <td><code>5432</code></td>
+        <td>PostgreSQL with health check</td>
+      </tr>
+      <tr>
+        <td><code>api</code></td>
+        <td><code>node:22-bookworm-slim</code></td>
+        <td><code>3001</code></td>
+        <td>Fastify API (multi-stage build)</td>
+      </tr>
+      <tr>
+        <td><code>web</code></td>
+        <td><code>nginx:1.27-alpine</code></td>
+        <td><code>80</code></td>
+        <td>Vite build served via nginx</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Useful Docker Commands</h3>
+
+  <pre><code><span class="cmd-comment"># View logs for a specific service</span>
+<span class="cmd-prompt">$</span> docker compose logs <span class="cmd-flag">-f</span> api
+
+<span class="cmd-comment"># Rebuild a single service</span>
+<span class="cmd-prompt">$</span> docker compose up <span class="cmd-flag">--build</span> api
+
+<span class="cmd-comment"># Tear down everything (preserves volumes)</span>
+<span class="cmd-prompt">$</span> docker compose down
+
+<span class="cmd-comment"># Tear down everything including database data</span>
+<span class="cmd-prompt">$</span> docker compose down <span class="cmd-flag">-v</span>
+
+<span class="cmd-comment"># Connect to the database from host</span>
+<span class="cmd-prompt">$</span> psql <span class="cmd-flag">-h</span> localhost <span class="cmd-flag">-U</span> hempel <span class="cmd-flag">-d</span> hempel_colour</code></pre>
+</section>
+
+<!-- ============================================================ -->
+<!-- 7. ENV VARIABLES -->
+<!-- ============================================================ -->
+<section id="s7">
+  <h2><span class="num">07</span> Environment Variables</h2>
+
+  <p>Copy <code>.env.example</code> to <code>.env</code> in the monorepo root. The API server reads these at startup via <code>dotenv</code>.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Variable</th>
+        <th>Default</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>DATABASE_URL</code></td>
+        <td><code>postgresql://hempel:hempel@localhost:5432/hempel_colour</code></td>
+        <td>PostgreSQL connection string</td>
+      </tr>
+      <tr>
+        <td><code>NODE_ENV</code></td>
+        <td><code>development</code></td>
+        <td>Runtime environment</td>
+      </tr>
+      <tr>
+        <td><code>API_PORT</code></td>
+        <td><code>3001</code></td>
+        <td>Fastify server port</td>
+      </tr>
+      <tr>
+        <td><code>API_HOST</code></td>
+        <td><code>0.0.0.0</code></td>
+        <td>Fastify bind address</td>
+      </tr>
+      <tr>
+        <td><code>JWT_SECRET</code></td>
+        <td><code>change-me-in-production</code></td>
+        <td>JWT signing secret</td>
+      </tr>
+      <tr>
+        <td><code>PAYLOAD_SECRET</code></td>
+        <td><code>change-me-in-production</code></td>
+        <td>Payload CMS encryption key</td>
+      </tr>
+      <tr>
+        <td><code>SEGMENTATION_SERVICE_URL</code></td>
+        <td><code>http://localhost:8001</code></td>
+        <td>Python segmentation fallback</td>
+      </tr>
+      <tr>
+        <td><code>VITE_API_BASE_URL</code></td>
+        <td><code>http://localhost:3001/api/v1</code></td>
+        <td>Frontend API base (compile-time)</td>
+      </tr>
+      <tr>
+        <td><code>ENABLE_COLOUR_MATCHING</code></td>
+        <td><code>false</code></td>
+        <td>Feature flag: AI colour matching</td>
+      </tr>
+      <tr>
+        <td><code>ENABLE_USER_PROJECTS</code></td>
+        <td><code>false</code></td>
+        <td>Feature flag: save/load projects</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card danger">
+    <div class="card-title">Production Secrets</div>
+    <p>Never commit <code>.env</code> to git. The <code>.gitignore</code> excludes it by default. For production, use your platform's secrets management (e.g., Docker secrets, AWS SSM, Vault).</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 8. RUNNING TESTS -->
+<!-- ============================================================ -->
+<section id="s8">
+  <h2><span class="num">08</span> Running Tests</h2>
+
+  <p>The test suite is split across three workspaces: <strong>shared</strong> (15 tests), <strong>api</strong> (21 tests), and <strong>web</strong> (50 tests). All use <strong>Vitest 4</strong>.</p>
+
+  <h3>Run All Tests</h3>
+
+  <pre><code><span class="cmd-comment"># Run all workspace tests via Turborepo</span>
+<span class="cmd-prompt">$</span> pnpm test
+<span class="cmd-output">@hempel/shared:test   &mdash; 15 passed</span>
+<span class="cmd-output">@hempel/api:test      &mdash; 21 passed</span>
+<span class="cmd-output">@hempel/web:test      &mdash; 50 passed</span>
+<span class="cmd-output">Tasks: 3 successful, 3 total</span></code></pre>
+
+  <h3>Run Tests for a Specific Workspace</h3>
+
+  <pre><code><span class="cmd-comment"># API tests only</span>
+<span class="cmd-prompt">$</span> pnpm <span class="cmd-flag">--filter</span> @hempel/api test
+
+<span class="cmd-comment"># Web tests only</span>
+<span class="cmd-prompt">$</span> pnpm <span class="cmd-flag">--filter</span> @hempel/web test
+
+<span class="cmd-comment"># Shared package tests only</span>
+<span class="cmd-prompt">$</span> pnpm <span class="cmd-flag">--filter</span> @hempel/shared test</code></pre>
+
+  <h3>Watch Mode (Development)</h3>
+
+  <pre><code><span class="cmd-comment"># Watch tests for the web app while developing</span>
+<span class="cmd-prompt">$</span> pnpm <span class="cmd-flag">--filter</span> @hempel/web test:watch
+
+<span class="cmd-comment"># Watch tests for the API</span>
+<span class="cmd-prompt">$</span> pnpm <span class="cmd-flag">--filter</span> @hempel/api test:watch</code></pre>
+
+  <h3>E2E Tests (Playwright)</h3>
+
+  <pre><code><span class="cmd-comment"># Install browsers first (one-time)</span>
+<span class="cmd-prompt">$</span> pnpm exec playwright install <span class="cmd-flag">--with-deps</span> chromium
+
+<span class="cmd-comment"># Run E2E tests</span>
+<span class="cmd-prompt">$</span> pnpm test:e2e</code></pre>
+
+  <h3>Test Architecture</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Workspace</th>
+        <th>Files</th>
+        <th>Tests</th>
+        <th>Framework</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>@hempel/shared</code></td>
+        <td>1</td>
+        <td>15</td>
+        <td>Vitest</td>
+        <td>Zod schema validation</td>
+      </tr>
+      <tr>
+        <td><code>@hempel/api</code></td>
+        <td>5</td>
+        <td>21</td>
+        <td>Vitest + Supertest</td>
+        <td>Route integration tests</td>
+      </tr>
+      <tr>
+        <td><code>@hempel/web</code></td>
+        <td>13</td>
+        <td>50</td>
+        <td>Vitest + Testing Library + MSW</td>
+        <td>Components, hooks, stores</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- 9. AVAILABLE SCRIPTS -->
+<!-- ============================================================ -->
+<section id="s9">
+  <h2><span class="num">09</span> Available Scripts</h2>
+
+  <h3>Root Scripts (Turborepo)</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Command</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>pnpm build</code></td>
+        <td>Build all workspaces (API: tsc, Web: tsc + Vite)</td>
+      </tr>
+      <tr>
+        <td><code>pnpm dev</code></td>
+        <td>Start all dev servers concurrently</td>
+      </tr>
+      <tr>
+        <td><code>pnpm test</code></td>
+        <td>Run all unit tests (Vitest)</td>
+      </tr>
+      <tr>
+        <td><code>pnpm test:e2e</code></td>
+        <td>Run Playwright E2E tests</td>
+      </tr>
+      <tr>
+        <td><code>pnpm lint</code></td>
+        <td>Run ESLint across all workspaces</td>
+      </tr>
+      <tr>
+        <td><code>pnpm typecheck</code></td>
+        <td>TypeScript type checking (no emit)</td>
+      </tr>
+      <tr>
+        <td><code>pnpm format</code></td>
+        <td>Format all files with Biome</td>
+      </tr>
+      <tr>
+        <td><code>pnpm format:check</code></td>
+        <td>Check formatting (CI mode)</td>
+      </tr>
+      <tr>
+        <td><code>pnpm clean</code></td>
+        <td>Remove all build artifacts and node_modules</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>API Scripts</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Command</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>pnpm --filter @hempel/api dev</code></td>
+        <td>Start API with hot-reload (tsx watch)</td>
+      </tr>
+      <tr>
+        <td><code>pnpm --filter @hempel/api build</code></td>
+        <td>Compile TypeScript to dist/</td>
+      </tr>
+      <tr>
+        <td><code>pnpm --filter @hempel/api db:generate</code></td>
+        <td>Generate Drizzle migrations</td>
+      </tr>
+      <tr>
+        <td><code>pnpm --filter @hempel/api db:migrate</code></td>
+        <td>Run pending migrations</td>
+      </tr>
+      <tr>
+        <td><code>pnpm --filter @hempel/api db:studio</code></td>
+        <td>Open Drizzle Studio (database GUI)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Web Scripts</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Command</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>pnpm --filter @hempel/web dev</code></td>
+        <td>Start Vite dev server with HMR</td>
+      </tr>
+      <tr>
+        <td><code>pnpm --filter @hempel/web build</code></td>
+        <td>Production build (tsc + Vite)</td>
+      </tr>
+      <tr>
+        <td><code>pnpm --filter @hempel/web preview</code></td>
+        <td>Preview production build locally</td>
+      </tr>
+      <tr>
+        <td><code>pnpm --filter @hempel/web storybook</code></td>
+        <td>Start Storybook on port 6006</td>
+      </tr>
+      <tr>
+        <td><code>pnpm --filter @hempel/web test:e2e</code></td>
+        <td>Run Playwright tests</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- 10. DATABASE -->
+<!-- ============================================================ -->
+<section id="s10">
+  <h2><span class="num">10</span> Database Setup</h2>
+
+  <p>The API uses <strong>Drizzle ORM</strong> with PostgreSQL. Schema is defined in TypeScript and migrations are generated automatically.</p>
+
+  <h3>Schema Tables</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Table</th>
+        <th>Description</th>
+        <th>Key Fields</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>palettes</code></td>
+        <td>Colour collections/families</td>
+        <td>id, name, slug, description</td>
+      </tr>
+      <tr>
+        <td><code>colours</code></td>
+        <td>Individual paint colours</td>
+        <td>id, name, sku, hex, rgb, lab, lrv, paletteId</td>
+      </tr>
+      <tr>
+        <td><code>media</code></td>
+        <td>Uploaded images/files</td>
+        <td>id, filename, mimeType, url, size</td>
+      </tr>
+      <tr>
+        <td><code>admin_users</code></td>
+        <td>CMS admin accounts</td>
+        <td>id, email, passwordHash, role</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Database Migrations</h3>
+
+  <pre><code><span class="cmd-comment"># Generate a migration from schema changes</span>
+<span class="cmd-prompt">$</span> pnpm <span class="cmd-flag">--filter</span> @hempel/api db:generate
+
+<span class="cmd-comment"># Apply pending migrations</span>
+<span class="cmd-prompt">$</span> pnpm <span class="cmd-flag">--filter</span> @hempel/api db:migrate
+
+<span class="cmd-comment"># Browse the database visually</span>
+<span class="cmd-prompt">$</span> pnpm <span class="cmd-flag">--filter</span> @hempel/api db:studio</code></pre>
+
+  <div class="card highlight">
+    <div class="card-title">Payload CMS Collections</div>
+    <p>Payload CMS is integrated as a Fastify plugin and manages its own database tables via <code>@payloadcms/db-postgres</code>. Its collections (Colours, Palettes, Media, AdminUsers) are defined in <code>apps/api/src/db/collections/</code>. Payload is env-gated and only activates when <code>PAYLOAD_CMS_ENABLED=true</code>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 11. IDE -->
+<!-- ============================================================ -->
+<section id="s11">
+  <h2><span class="num">11</span> IDE Configuration</h2>
+
+  <h3>VS Code (Recommended)</h3>
+
+  <div class="card highlight">
+    <div class="card-title">Recommended Extensions</div>
+    <ul style="margin-top: 0.5rem;">
+      <li><strong>ESLint</strong> &mdash; <code>dbaeumer.vscode-eslint</code></li>
+      <li><strong>Biome</strong> &mdash; <code>biomejs.biome</code> (formatter)</li>
+      <li><strong>Tailwind CSS IntelliSense</strong> &mdash; <code>bradlc.vscode-tailwindcss</code></li>
+      <li><strong>Vitest</strong> &mdash; <code>vitest.explorer</code></li>
+      <li><strong>Playwright</strong> &mdash; <code>ms-playwright.playwright</code></li>
+    </ul>
+  </div>
+
+  <h4>Settings (workspace)</h4>
+
+  <pre><code>{
+  <span class="cmd-highlight">"editor.defaultFormatter"</span>: <span class="cmd-warn">"biomejs.biome"</span>,
+  <span class="cmd-highlight">"editor.formatOnSave"</span>: <span class="cmd-warn">true</span>,
+  <span class="cmd-highlight">"editor.codeActionsOnSave"</span>: {
+    <span class="cmd-highlight">"source.fixAll.eslint"</span>: <span class="cmd-warn">"explicit"</span>
+  },
+  <span class="cmd-highlight">"typescript.preferences.importModuleSpecifier"</span>: <span class="cmd-warn">"non-relative"</span>,
+  <span class="cmd-highlight">"files.exclude"</span>: {
+    <span class="cmd-highlight">"**/node_modules"</span>: <span class="cmd-warn">true</span>,
+    <span class="cmd-highlight">"**/.turbo"</span>: <span class="cmd-warn">true</span>
+  }
+}</code></pre>
+
+  <h3>JetBrains (WebStorm / IntelliJ)</h3>
+
+  <ul>
+    <li>Enable <strong>ESLint</strong> in <em>Settings &rarr; Languages &rarr; JavaScript &rarr; Code Quality</em></li>
+    <li>Set Biome as the formatter under <em>Settings &rarr; Tools &rarr; Biome</em></li>
+    <li>Mark <code>apps/*/node_modules</code> and <code>packages/*/node_modules</code> as excluded</li>
+    <li>Vitest and Playwright plugins are available from the JetBrains Marketplace</li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- 12. TROUBLESHOOTING -->
+<!-- ============================================================ -->
+<section id="s12">
+  <h2><span class="num">12</span> Troubleshooting</h2>
+
+  <div class="card warn">
+    <div class="card-title"><code>ERR_PNPM_UNSUPPORTED_ENGINE</code></div>
+    <p>You're running a Node version below 22. Check with <code>node --version</code> and switch: <code>nvm use 22</code>.</p>
+  </div>
+
+  <div class="card warn">
+    <div class="card-title"><code>ECONNREFUSED 127.0.0.1:5432</code></div>
+    <p>PostgreSQL is not running. Either start it locally (<code>brew services start postgresql@16</code> / <code>sudo systemctl start postgresql</code>) or via Docker (<code>docker compose up db -d</code>).</p>
+  </div>
+
+  <div class="card warn">
+    <div class="card-title"><code>FATAL: Peer authentication failed for user "hempel"</code></div>
+    <p>Linux-specific. Edit <code>/etc/postgresql/16/main/pg_hba.conf</code>, change <code>peer</code> to <code>md5</code> for local connections, then <code>sudo systemctl restart postgresql</code>.</p>
+  </div>
+
+  <div class="card warn">
+    <div class="card-title"><code>ERR_MODULE_NOT_FOUND</code> for workspace packages</div>
+    <p>Run <code>pnpm install</code> from the monorepo root. Workspace symlinks may be broken after a git pull or branch switch.</p>
+  </div>
+
+  <div class="card warn">
+    <div class="card-title">Vite proxy not reaching API</div>
+    <p>Ensure the API is running on port <code>3001</code>. The Vite config proxies <code>/api</code> requests to <code>http://localhost:3001</code>. Check <code>apps/web/vite.config.ts</code> if the port differs.</p>
+  </div>
+
+  <div class="card warn">
+    <div class="card-title">Docker build fails on Apple Silicon</div>
+    <p>Some native modules may not have arm64 builds. Use <code>docker compose build --no-cache</code> and ensure your Docker Desktop is running in native arm64 mode (not Rosetta).</p>
+  </div>
+
+  <div class="card warn">
+    <div class="card-title">Port already in use</div>
+    <p>If port 3001 or 5173 is occupied, check with <code>lsof -i :3001</code> and stop the conflicting process. For Docker, check <code>docker compose ps</code>.</p>
+  </div>
+
+  <div class="card warn">
+    <div class="card-title">Turborepo cache issues</div>
+    <p>If builds or tests produce stale results, clear the Turbo cache: <code>pnpm turbo run build --force</code> or remove <code>.turbo/</code> directories.</p>
+  </div>
+
+  <div class="card highlight">
+    <div class="card-title">Still Stuck?</div>
+    <p>Try the nuclear option: <code>pnpm clean && pnpm install && pnpm build</code>. This removes all build artifacts, reinstalls dependencies, and rebuilds from scratch.</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  Hempel Colour Visualizer &mdash; Developer Setup Guide &mdash; Feb 2026 &mdash; Zapcom
+</footer>
+
+<script>
+  // Platform tab switching
+  document.querySelectorAll('.platform-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const group = tab.closest('.platform-group');
+      group.querySelectorAll('.platform-tab').forEach(t => t.classList.remove('active'));
+      group.querySelectorAll('.platform-content').forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      group.querySelector(`#${tab.dataset.target}`).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
