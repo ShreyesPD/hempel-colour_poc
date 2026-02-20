@@ -296,32 +296,108 @@ class JiraBoardUpdater {
   }
 
   /**
-   * Generate comment with test results
+   * Generate comment with test results in Atlassian Document Format (ADF)
    */
   generateTestResultComment(testResult) {
     const passRate = testResult.totalTests > 0 
       ? Math.round((testResult.passedTests / testResult.totalTests) * 100)
       : 0;
 
-    let comment = `*Automated Test Results Update*\n\n`;
-    comment += `Total Tests: ${testResult.totalTests}\n`;
-    comment += `✅ Passed: ${testResult.passedTests}\n`;
-    comment += `❌ Failed: ${testResult.failedTests}\n`;
-    comment += `⏭️ Skipped: ${testResult.skippedTests}\n`;
-    comment += `📊 Pass Rate: ${passRate}%\n\n`;
+    // Build ADF content
+    const content = [
+      {
+        type: 'paragraph',
+        content: [
+          {
+            type: 'text',
+            text: 'Automated Test Results Update',
+            marks: [{ type: 'strong' }]
+          }
+        ]
+      },
+      {
+        type: 'paragraph',
+        content: [
+          { type: 'text', text: `Total Tests: ${testResult.totalTests}` }
+        ]
+      },
+      {
+        type: 'paragraph',
+        content: [
+          { type: 'text', text: `✅ Passed: ${testResult.passedTests}` }
+        ]
+      },
+      {
+        type: 'paragraph',
+        content: [
+          { type: 'text', text: `❌ Failed: ${testResult.failedTests}` }
+        ]
+      },
+      {
+        type: 'paragraph',
+        content: [
+          { type: 'text', text: `⏭️ Skipped: ${testResult.skippedTests}` }
+        ]
+      },
+      {
+        type: 'paragraph',
+        content: [
+          { type: 'text', text: `📊 Pass Rate: ${passRate}%` }
+        ]
+      }
+    ];
 
+    // Add failed tests list if any
     if (testResult.failedTests > 0) {
-      comment += `*Failed Tests:*\n`;
-      testResult.tests
+      content.push({
+        type: 'paragraph',
+        content: [
+          {
+            type: 'text',
+            text: 'Failed Tests:',
+            marks: [{ type: 'strong' }]
+          }
+        ]
+      });
+
+      const failedTestItems = testResult.tests
         .filter(t => t.status === 'failed')
-        .forEach(t => {
-          comment += `- ${t.title}\n`;
-        });
+        .map(t => ({
+          type: 'listItem',
+          content: [
+            {
+              type: 'paragraph',
+              content: [
+                { type: 'text', text: t.title }
+              ]
+            }
+          ]
+        }));
+
+      content.push({
+        type: 'bulletList',
+        content: failedTestItems
+      });
     }
 
-    comment += `\n_Updated automatically by test automation system_`;
+    // Add footer
+    content.push({
+      type: 'paragraph',
+      content: [
+        {
+          type: 'text',
+          text: 'Updated automatically by test automation system',
+          marks: [{ type: 'em' }]
+        }
+      ]
+    });
 
-    return comment;
+    // Return ADF format
+    return {
+      type: 'doc',
+      version: 1,
+      content: content
+    };
   }
 
   /**
