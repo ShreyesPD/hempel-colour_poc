@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-02-20T08:54:14.845Z",
+  "timestamp": "2026-02-20T09:15:04.313Z",
   "jiraProject": "HC",
   "jiraBaseUrl": "https://shreyespd12.atlassian.net",
   "mapping": {
@@ -274,49 +274,49 @@
             "id": "hc_1.spec.js-›-hc-1:-regression-test:-image-upload-and-validation-valid-jpeg-images-(<-10mb)-upload-successfully",
             "title": "Valid JPEG images (< 10MB) upload successfully",
             "status": "passed",
-            "duration": 1250
+            "duration": 1311
           },
           {
             "id": "hc_1.spec.js-›-hc-1:-regression-test:-image-upload-and-validation-valid-png-images-(<-10mb)-upload-successfully",
             "title": "Valid PNG images (< 10MB) upload successfully",
             "status": "passed",
-            "duration": 980
+            "duration": 964
           },
           {
             "id": "hc_1.spec.js-›-hc-1:-regression-test:-image-upload-and-validation-files->-10mb-are-rejected-with-appropriate-error-message",
             "title": "Files > 10MB are rejected with appropriate error message",
             "status": "passed",
-            "duration": 1340
+            "duration": 1206
           },
           {
             "id": "hc_1.spec.js-›-hc-1:-regression-test:-image-upload-and-validation-unsupported-file-types-(gif,-bmp,-etc.)-are-rejected-with-error",
             "title": "Unsupported file types (GIF, BMP, etc.) are rejected with error",
             "status": "passed",
-            "duration": 1371
+            "duration": 1059
           },
           {
             "id": "hc_1.spec.js-›-hc-1:-regression-test:-image-upload-and-validation-drag-and-drop-upload-works-correctly",
             "title": "Drag-and-drop upload works correctly",
             "status": "passed",
-            "duration": 965
+            "duration": 1095
           },
           {
             "id": "hc_1.spec.js-›-hc-1:-regression-test:-image-upload-and-validation-click-to-browse-upload-works-correctly",
             "title": "Click-to-browse upload works correctly",
             "status": "passed",
-            "duration": 716
+            "duration": 1224
           },
           {
             "id": "hc_1.spec.js-›-hc-1:-regression-test:-image-upload-and-validation-processing-spinner-displays-during-image-processing",
             "title": "Processing spinner displays during image processing",
             "status": "passed",
-            "duration": 727
+            "duration": 799
           },
           {
             "id": "hc_1.spec.js-›-hc-1:-regression-test:-image-upload-and-validation-error-messages-display-clearly-for-validation-failures",
             "title": "Error messages display clearly for validation failures",
             "status": "passed",
-            "duration": 838
+            "duration": 726
           }
         ]
       },
@@ -342,43 +342,43 @@
             "id": "hc_10.spec.js-›-hc-10:-regression-test:-api---palettes-endpoint-get-/palettes-returns-all-palettes",
             "title": "GET /palettes returns all palettes",
             "status": "passed",
-            "duration": 644
+            "duration": 839
           },
           {
             "id": "hc_10.spec.js-›-hc-10:-regression-test:-api---palettes-endpoint-response-includes-timestamp-metadata",
             "title": "Response includes timestamp metadata",
             "status": "passed",
-            "duration": 902
+            "duration": 802
           },
           {
             "id": "hc_10.spec.js-›-hc-10:-regression-test:-api---palettes-endpoint-get-/palettes/:id-returns-specific-palette",
             "title": "GET /palettes/:id returns specific palette",
             "status": "passed",
-            "duration": 726
+            "duration": 942
           },
           {
             "id": "hc_10.spec.js-›-hc-10:-regression-test:-api---palettes-endpoint-invalid-id-(non-numeric)-returns-400-error",
             "title": "Invalid ID (non-numeric) returns 400 error",
             "status": "passed",
-            "duration": 861
+            "duration": 742
           },
           {
             "id": "hc_10.spec.js-›-hc-10:-regression-test:-api---palettes-endpoint-non-existent-id-returns-404-error",
             "title": "Non-existent ID returns 404 error",
             "status": "passed",
-            "duration": 718
+            "duration": 806
           },
           {
             "id": "hc_10.spec.js-›-hc-10:-regression-test:-api---palettes-endpoint-response-format-matches-schema",
             "title": "Response format matches schema",
             "status": "passed",
-            "duration": 674
+            "duration": 820
           },
           {
             "id": "hc_10.spec.js-›-hc-10:-regression-test:-api---palettes-endpoint-palette-includes-associated-colours",
             "title": "Palette includes associated colours",
             "status": "passed",
-            "duration": 711
+            "duration": 640
           }
         ]
       },
@@ -404,43 +404,43 @@
             "id": "hc_11.spec.js-›-hc-11:-regression-test:-navigation-and-routing-home-page-(/)-loads-correctly",
             "title": "Home page (/) loads correctly",
             "status": "failed",
-            "duration": 4458
+            "duration": 4022
           },
           {
             "id": "hc_11.spec.js-›-hc-11:-regression-test:-navigation-and-routing-visualizer-page-(/visualizer)-loads-correctly",
             "title": "Visualizer page (/visualizer) loads correctly",
             "status": "passed",
-            "duration": 807
+            "duration": 652
           },
           {
             "id": "hc_11.spec.js-›-hc-11:-regression-test:-navigation-and-routing-invalid-routes-show-404-page",
             "title": "Invalid routes show 404 page",
             "status": "passed",
-            "duration": 774
+            "duration": 652
           },
           {
             "id": "hc_11.spec.js-›-hc-11:-regression-test:-navigation-and-routing-404-page-displays-\"not-found\"-message",
             "title": "404 page displays \"not found\" message",
             "status": "passed",
-            "duration": 661
+            "duration": 639
           },
           {
             "id": "hc_11.spec.js-›-hc-11:-regression-test:-navigation-and-routing-navigation-between-pages-works",
             "title": "Navigation between pages works",
             "status": "passed",
-            "duration": 617
+            "duration": 668
           },
           {
             "id": "hc_11.spec.js-›-hc-11:-regression-test:-navigation-and-routing-page-state-is-preserved-appropriately",
             "title": "Page state is preserved appropriately",
             "status": "passed",
-            "duration": 606
+            "duration": 678
           },
           {
             "id": "hc_11.spec.js-›-hc-11:-regression-test:-navigation-and-routing-lazy-loading-works-for-all-routes",
             "title": "Lazy loading works for all routes",
             "status": "passed",
-            "duration": 561
+            "duration": 693
           }
         ]
       },
@@ -466,31 +466,31 @@
             "id": "hc_12.spec.js-›-hc-12:-regression-test:-sample-gallery-sample-gallery-displays-when-no-image-uploaded",
             "title": "Sample gallery displays when no image uploaded",
             "status": "passed",
-            "duration": 566
+            "duration": 588
           },
           {
             "id": "hc_12.spec.js-›-hc-12:-regression-test:-sample-gallery-sample-images-are-clickable",
             "title": "Sample images are clickable",
             "status": "passed",
-            "duration": 537
+            "duration": 684
           },
           {
             "id": "hc_12.spec.js-›-hc-12:-regression-test:-sample-gallery-selecting-sample-image-loads-it-into-visualizer",
             "title": "Selecting sample image loads it into visualizer",
             "status": "passed",
-            "duration": 514
+            "duration": 680
           },
           {
             "id": "hc_12.spec.js-›-hc-12:-regression-test:-sample-gallery-sample-gallery-hides-during-processing",
             "title": "Sample gallery hides during processing",
             "status": "passed",
-            "duration": 584
+            "duration": 694
           },
           {
             "id": "hc_12.spec.js-›-hc-12:-regression-test:-sample-gallery-sample-images-load-correctly",
             "title": "Sample images load correctly",
             "status": "passed",
-            "duration": 702
+            "duration": 671
           }
         ]
       },
@@ -516,43 +516,43 @@
             "id": "hc_13.spec.js-›-hc-13:-regression-test:-error-handling-api-errors-display-user-friendly-messages",
             "title": "API errors display user-friendly messages",
             "status": "passed",
-            "duration": 777
+            "duration": 704
           },
           {
             "id": "hc_13.spec.js-›-hc-13:-regression-test:-error-handling-network-failures-are-handled-gracefully",
             "title": "Network failures are handled gracefully",
             "status": "passed",
-            "duration": 674
+            "duration": 668
           },
           {
             "id": "hc_13.spec.js-›-hc-13:-regression-test:-error-handling-image-processing-errors-show-clear-messages",
             "title": "Image processing errors show clear messages",
             "status": "passed",
-            "duration": 821
+            "duration": 630
           },
           {
             "id": "hc_13.spec.js-›-hc-13:-regression-test:-error-handling-invalid-file-uploads-show-validation-errors",
             "title": "Invalid file uploads show validation errors",
             "status": "passed",
-            "duration": 669
+            "duration": 632
           },
           {
             "id": "hc_13.spec.js-›-hc-13:-regression-test:-error-handling-404-errors-route-to-error-page",
             "title": "404 errors route to error page",
             "status": "passed",
-            "duration": 678
+            "duration": 644
           },
           {
             "id": "hc_13.spec.js-›-hc-13:-regression-test:-error-handling-console-errors-are-minimized-in-production",
             "title": "Console errors are minimized in production",
             "status": "passed",
-            "duration": 745
+            "duration": 676
           },
           {
             "id": "hc_13.spec.js-›-hc-13:-regression-test:-error-handling-error-boundaries-catch-react-errors",
             "title": "Error boundaries catch React errors",
             "status": "passed",
-            "duration": 681
+            "duration": 970
           }
         ]
       },
@@ -578,43 +578,43 @@
             "id": "hc_14.spec.js-›-hc-14:-regression-test:-performance-and-loading-states-loading-spinners-display-during-async-operations",
             "title": "Loading spinners display during async operations",
             "status": "passed",
-            "duration": 686
+            "duration": 617
           },
           {
             "id": "hc_14.spec.js-›-hc-14:-regression-test:-performance-and-loading-states-image-processing-shows-progress-indicator",
             "title": "Image processing shows progress indicator",
             "status": "passed",
-            "duration": 659
+            "duration": 718
           },
           {
             "id": "hc_14.spec.js-›-hc-14:-regression-test:-performance-and-loading-states-api-calls-show-loading-state",
             "title": "API calls show loading state",
             "status": "passed",
-            "duration": 639
+            "duration": 816
           },
           {
             "id": "hc_14.spec.js-›-hc-14:-regression-test:-performance-and-loading-states-suspense-fallbacks-work-for-lazy-loaded-routes",
             "title": "Suspense fallbacks work for lazy-loaded routes",
             "status": "passed",
-            "duration": 903
+            "duration": 712
           },
           {
             "id": "hc_14.spec.js-›-hc-14:-regression-test:-performance-and-loading-states-application-remains-responsive-during-operations",
             "title": "Application remains responsive during operations",
             "status": "passed",
-            "duration": 630
+            "duration": 621
           },
           {
             "id": "hc_14.spec.js-›-hc-14:-regression-test:-performance-and-loading-states-no-memory-leaks-from-image-urls",
             "title": "No memory leaks from image URLs",
             "status": "passed",
-            "duration": 742
+            "duration": 581
           },
           {
             "id": "hc_14.spec.js-›-hc-14:-regression-test:-performance-and-loading-states-object-urls-are-properly-revoked",
             "title": "Object URLs are properly revoked",
             "status": "passed",
-            "duration": 776
+            "duration": 602
           }
         ]
       },
@@ -640,31 +640,31 @@
             "id": "hc_15.spec.js-›-hc-15:-regression-test:-keyboard-shortcuts-ctrl+z-triggers-undo",
             "title": "Ctrl+Z triggers undo",
             "status": "passed",
-            "duration": 729
+            "duration": 669
           },
           {
             "id": "hc_15.spec.js-›-hc-15:-regression-test:-keyboard-shortcuts-ctrl+y-triggers-redo",
             "title": "Ctrl+Y triggers redo",
             "status": "passed",
-            "duration": 979
+            "duration": 667
           },
           {
             "id": "hc_15.spec.js-›-hc-15:-regression-test:-keyboard-shortcuts-enter/space-on-upload-zone-triggers-file-picker",
             "title": "Enter/Space on upload zone triggers file picker",
             "status": "passed",
-            "duration": 867
+            "duration": 669
           },
           {
             "id": "hc_15.spec.js-›-hc-15:-regression-test:-keyboard-shortcuts-keyboard-navigation-works-on-interactive-elements",
             "title": "Keyboard navigation works on interactive elements",
             "status": "passed",
-            "duration": 890
+            "duration": 600
           },
           {
             "id": "hc_15.spec.js-›-hc-15:-regression-test:-keyboard-shortcuts-shortcuts-don't-conflict-with-browser-defaults",
             "title": "Shortcuts don't conflict with browser defaults",
             "status": "passed",
-            "duration": 833
+            "duration": 659
           }
         ]
       },
@@ -690,37 +690,37 @@
             "id": "hc_2.spec.js-›-hc-2:-regression-test:-ai-image-processing-uploaded-images-are-processed-successfully",
             "title": "Uploaded images are processed successfully",
             "status": "passed",
-            "duration": 677
+            "duration": 671
           },
           {
             "id": "hc_2.spec.js-›-hc-2:-regression-test:-ai-image-processing-processing-completes-within-acceptable-time-(<-30-seconds)",
             "title": "Processing completes within acceptable time (< 30 seconds)",
             "status": "passed",
-            "duration": 666
+            "duration": 629
           },
           {
             "id": "hc_2.spec.js-›-hc-2:-regression-test:-ai-image-processing-processed-image-displays-correctly-in-canvas",
             "title": "Processed image displays correctly in canvas",
             "status": "passed",
-            "duration": 719
+            "duration": 602
           },
           {
             "id": "hc_2.spec.js-›-hc-2:-regression-test:-ai-image-processing-original-image-url-is-preserved-for-before/after-comparison",
             "title": "Original image URL is preserved for before/after comparison",
             "status": "passed",
-            "duration": 691
+            "duration": 624
           },
           {
             "id": "hc_2.spec.js-›-hc-2:-regression-test:-ai-image-processing-processing-errors-are-caught-and-displayed-to-user",
             "title": "Processing errors are caught and displayed to user",
             "status": "passed",
-            "duration": 703
+            "duration": 743
           },
           {
             "id": "hc_2.spec.js-›-hc-2:-regression-test:-ai-image-processing-image-state-is-cleared-properly-on-processing-failure",
             "title": "Image state is cleared properly on processing failure",
             "status": "passed",
-            "duration": 668
+            "duration": 746
           }
         ]
       },
@@ -746,55 +746,55 @@
             "id": "hc_3.spec.js-›-hc-3:-regression-test:-colour-search-and-filtering-search-by-colour-name-returns-correct-results",
             "title": "Search by colour name returns correct results",
             "status": "passed",
-            "duration": 583
+            "duration": 835
           },
           {
             "id": "hc_3.spec.js-›-hc-3:-regression-test:-colour-search-and-filtering-search-by-sku-returns-correct-results",
             "title": "Search by SKU returns correct results",
             "status": "passed",
-            "duration": 624
+            "duration": 737
           },
           {
             "id": "hc_3.spec.js-›-hc-3:-regression-test:-colour-search-and-filtering-search-is-case-insensitive",
             "title": "Search is case-insensitive",
             "status": "passed",
-            "duration": 844
+            "duration": 693
           },
           {
             "id": "hc_3.spec.js-›-hc-3:-regression-test:-colour-search-and-filtering-family-filter-works-correctly",
             "title": "Family filter works correctly",
             "status": "passed",
-            "duration": 852
+            "duration": 663
           },
           {
             "id": "hc_3.spec.js-›-hc-3:-regression-test:-colour-search-and-filtering-finish-filter-(matte,-satin,-gloss,-semi-gloss)-works-correctly",
             "title": "Finish filter (matte, satin, gloss, semi-gloss) works correctly",
             "status": "passed",
-            "duration": 828
+            "duration": 683
           },
           {
             "id": "hc_3.spec.js-›-hc-3:-regression-test:-colour-search-and-filtering-multiple-filters-can-be-applied-simultaneously",
             "title": "Multiple filters can be applied simultaneously",
             "status": "passed",
-            "duration": 1171
+            "duration": 744
           },
           {
             "id": "hc_3.spec.js-›-hc-3:-regression-test:-colour-search-and-filtering-clear-filters-button-resets-all-filters",
             "title": "Clear filters button resets all filters",
             "status": "passed",
-            "duration": 750
+            "duration": 738
           },
           {
             "id": "hc_3.spec.js-›-hc-3:-regression-test:-colour-search-and-filtering-result-count-displays-correctly",
             "title": "Result count displays correctly",
             "status": "passed",
-            "duration": 655
+            "duration": 795
           },
           {
             "id": "hc_3.spec.js-›-hc-3:-regression-test:-colour-search-and-filtering-empty-search-results-show-appropriate-message",
             "title": "Empty search results show appropriate message",
             "status": "passed",
-            "duration": 777
+            "duration": 716
           }
         ]
       },
@@ -820,49 +820,49 @@
             "id": "hc_4.spec.js-›-hc-4:-regression-test:-colour-selection-and-application-clicking-a-colour-swatch-selects-the-colour",
             "title": "Clicking a colour swatch selects the colour",
             "status": "passed",
-            "duration": 818
+            "duration": 865
           },
           {
             "id": "hc_4.spec.js-›-hc-4:-regression-test:-colour-selection-and-application-selected-colour-displays-in-colour-detail-panel",
             "title": "Selected colour displays in colour detail panel",
             "status": "passed",
-            "duration": 839
+            "duration": 837
           },
           {
             "id": "hc_4.spec.js-›-hc-4:-regression-test:-colour-selection-and-application-hovering-over-colour-shows-preview-without-selecting",
             "title": "Hovering over colour shows preview without selecting",
             "status": "passed",
-            "duration": 783
+            "duration": 739
           },
           {
             "id": "hc_4.spec.js-›-hc-4:-regression-test:-colour-selection-and-application-apply-button-applies-colour-to-active-surface",
             "title": "Apply button applies colour to active surface",
             "status": "passed",
-            "duration": 759
+            "duration": 788
           },
           {
             "id": "hc_4.spec.js-›-hc-4:-regression-test:-colour-selection-and-application-applied-colour-persists-on-surface",
             "title": "Applied colour persists on surface",
             "status": "passed",
-            "duration": 1159
+            "duration": 728
           },
           {
             "id": "hc_4.spec.js-›-hc-4:-regression-test:-colour-selection-and-application-multiple-surfaces-can-have-different-colours",
             "title": "Multiple surfaces can have different colours",
             "status": "passed",
-            "duration": 1209
+            "duration": 652
           },
           {
             "id": "hc_4.spec.js-›-hc-4:-regression-test:-colour-selection-and-application-recently-used-colours-section-updates-correctly",
             "title": "Recently used colours section updates correctly",
             "status": "passed",
-            "duration": 952
+            "duration": 664
           },
           {
             "id": "hc_4.spec.js-›-hc-4:-regression-test:-colour-selection-and-application-recently-used-colours-are-limited-to-appropriate-count",
             "title": "Recently used colours are limited to appropriate count",
             "status": "passed",
-            "duration": 864
+            "duration": 753
           }
         ]
       },
@@ -888,43 +888,43 @@
             "id": "hc_5.spec.js-›-hc-5:-regression-test:-surface-management-surfaces-can-be-added-via-segmentation",
             "title": "Surfaces can be added via segmentation",
             "status": "passed",
-            "duration": 897
+            "duration": 651
           },
           {
             "id": "hc_5.spec.js-›-hc-5:-regression-test:-surface-management-clicking-a-surface-makes-it-active",
             "title": "Clicking a surface makes it active",
             "status": "passed",
-            "duration": 861
+            "duration": 692
           },
           {
             "id": "hc_5.spec.js-›-hc-5:-regression-test:-surface-management-active-surface-is-visually-highlighted",
             "title": "Active surface is visually highlighted",
             "status": "passed",
-            "duration": 797
+            "duration": 738
           },
           {
             "id": "hc_5.spec.js-›-hc-5:-regression-test:-surface-management-surface-panel-displays-all-surfaces-with-labels",
             "title": "Surface panel displays all surfaces with labels",
             "status": "passed",
-            "duration": 930
+            "duration": 656
           },
           {
             "id": "hc_5.spec.js-›-hc-5:-regression-test:-surface-management-surfaces-can-be-removed-individually",
             "title": "Surfaces can be removed individually",
             "status": "passed",
-            "duration": 723
+            "duration": 641
           },
           {
             "id": "hc_5.spec.js-›-hc-5:-regression-test:-surface-management-removing-active-surface-clears-active-state",
             "title": "Removing active surface clears active state",
             "status": "passed",
-            "duration": 816
+            "duration": 847
           },
           {
             "id": "hc_5.spec.js-›-hc-5:-regression-test:-surface-management-surface-colours-persist-after-deselection",
             "title": "Surface colours persist after deselection",
             "status": "passed",
-            "duration": 734
+            "duration": 847
           }
         ]
       },
@@ -950,43 +950,43 @@
             "id": "hc_6.spec.js-›-hc-6:-regression-test:-canvas-interactions-(zoom,-pan,-view-controls)-zoom-in-increases-canvas-size-(max-4x)",
             "title": "Zoom in increases canvas size (max 4x)",
             "status": "passed",
-            "duration": 1033
+            "duration": 671
           },
           {
             "id": "hc_6.spec.js-›-hc-6:-regression-test:-canvas-interactions-(zoom,-pan,-view-controls)-zoom-out-decreases-canvas-size-(min-0.25x)",
             "title": "Zoom out decreases canvas size (min 0.25x)",
             "status": "passed",
-            "duration": 645
+            "duration": 1036
           },
           {
             "id": "hc_6.spec.js-›-hc-6:-regression-test:-canvas-interactions-(zoom,-pan,-view-controls)-zoom-controls-are-bounded-correctly",
             "title": "Zoom controls are bounded correctly",
             "status": "passed",
-            "duration": 715
+            "duration": 1022
           },
           {
             "id": "hc_6.spec.js-›-hc-6:-regression-test:-canvas-interactions-(zoom,-pan,-view-controls)-pan-functionality-works-in-all-directions",
             "title": "Pan functionality works in all directions",
             "status": "passed",
-            "duration": 650
+            "duration": 807
           },
           {
             "id": "hc_6.spec.js-›-hc-6:-regression-test:-canvas-interactions-(zoom,-pan,-view-controls)-fit-to-screen-resets-zoom-to-1-and-centers-image",
             "title": "Fit to screen resets zoom to 1 and centers image",
             "status": "passed",
-            "duration": 751
+            "duration": 745
           },
           {
             "id": "hc_6.spec.js-›-hc-6:-regression-test:-canvas-interactions-(zoom,-pan,-view-controls)-before/after-toggle-shows-original-vs-modified-image",
             "title": "Before/after toggle shows original vs modified image",
             "status": "passed",
-            "duration": 703
+            "duration": 757
           },
           {
             "id": "hc_6.spec.js-›-hc-6:-regression-test:-canvas-interactions-(zoom,-pan,-view-controls)-canvas-state-persists-during-colour-changes",
             "title": "Canvas state persists during colour changes",
             "status": "passed",
-            "duration": 685
+            "duration": 786
           }
         ]
       },
@@ -1012,43 +1012,43 @@
             "id": "hc_7.spec.js-›-hc-7:-regression-test:-undo/redo-functionality-undo-reverts-last-colour-application",
             "title": "Undo reverts last colour application",
             "status": "passed",
-            "duration": 641
+            "duration": 715
           },
           {
             "id": "hc_7.spec.js-›-hc-7:-regression-test:-undo/redo-functionality-redo-reapplies-undone-colour-application",
             "title": "Redo reapplies undone colour application",
             "status": "passed",
-            "duration": 733
+            "duration": 709
           },
           {
             "id": "hc_7.spec.js-›-hc-7:-regression-test:-undo/redo-functionality-undo-stack-is-limited-to-configured-size-(default:-50)",
             "title": "Undo stack is limited to configured size (default: 50)",
             "status": "passed",
-            "duration": 674
+            "duration": 760
           },
           {
             "id": "hc_7.spec.js-›-hc-7:-regression-test:-undo/redo-functionality-undo-is-disabled-when-stack-is-empty",
             "title": "Undo is disabled when stack is empty",
             "status": "passed",
-            "duration": 759
+            "duration": 736
           },
           {
             "id": "hc_7.spec.js-›-hc-7:-regression-test:-undo/redo-functionality-redo-is-disabled-when-redo-stack-is-empty",
             "title": "Redo is disabled when redo stack is empty",
             "status": "passed",
-            "duration": 686
+            "duration": 692
           },
           {
             "id": "hc_7.spec.js-›-hc-7:-regression-test:-undo/redo-functionality-applying-new-colour-clears-redo-stack",
             "title": "Applying new colour clears redo stack",
             "status": "passed",
-            "duration": 693
+            "duration": 703
           },
           {
             "id": "hc_7.spec.js-›-hc-7:-regression-test:-undo/redo-functionality-keyboard-shortcuts-(ctrl+z,-ctrl+y)-work-correctly",
             "title": "Keyboard shortcuts (Ctrl+Z, Ctrl+Y) work correctly",
             "status": "passed",
-            "duration": 728
+            "duration": 866
           }
         ]
       },
@@ -1074,43 +1074,43 @@
             "id": "hc_8.spec.js-›-hc-8:-regression-test:-palette/collection-browsing-all-palettes-load-and-display-correctly",
             "title": "All palettes load and display correctly",
             "status": "passed",
-            "duration": 756
+            "duration": 758
           },
           {
             "id": "hc_8.spec.js-›-hc-8:-regression-test:-palette/collection-browsing-palette-colours-render-with-correct-hex-values",
             "title": "Palette colours render with correct hex values",
             "status": "passed",
-            "duration": 863
+            "duration": 811
           },
           {
             "id": "hc_8.spec.js-›-hc-8:-regression-test:-palette/collection-browsing-clicking-palette-colour-selects-it",
             "title": "Clicking palette colour selects it",
             "status": "passed",
-            "duration": 790
+            "duration": 726
           },
           {
             "id": "hc_8.spec.js-›-hc-8:-regression-test:-palette/collection-browsing-hovering-palette-colour-shows-preview",
             "title": "Hovering palette colour shows preview",
             "status": "passed",
-            "duration": 1138
+            "duration": 980
           },
           {
             "id": "hc_8.spec.js-›-hc-8:-regression-test:-palette/collection-browsing-collections-section-displays-when-no-filters-active",
             "title": "Collections section displays when no filters active",
             "status": "passed",
-            "duration": 1893
+            "duration": 1039
           },
           {
             "id": "hc_8.spec.js-›-hc-8:-regression-test:-palette/collection-browsing-palette-list-is-scrollable",
             "title": "Palette list is scrollable",
             "status": "passed",
-            "duration": 863
+            "duration": 723
           },
           {
             "id": "hc_8.spec.js-›-hc-8:-regression-test:-palette/collection-browsing-loading-state-displays-during-api-fetch",
             "title": "Loading state displays during API fetch",
             "status": "passed",
-            "duration": 650
+            "duration": 757
           }
         ]
       },
@@ -1136,61 +1136,61 @@
             "id": "hc_9.spec.js-›-hc-9:-regression-test:-api---colours-endpoint-get-/colours-returns-paginated-colour-list",
             "title": "GET /colours returns paginated colour list",
             "status": "passed",
-            "duration": 890
+            "duration": 812
           },
           {
             "id": "hc_9.spec.js-›-hc-9:-regression-test:-api---colours-endpoint-pagination-parameters-(page,-limit)-work-correctly",
             "title": "Pagination parameters (page, limit) work correctly",
             "status": "passed",
-            "duration": 899
+            "duration": 773
           },
           {
             "id": "hc_9.spec.js-›-hc-9:-regression-test:-api---colours-endpoint-family-filter-query-parameter-works",
             "title": "Family filter query parameter works",
             "status": "passed",
-            "duration": 956
+            "duration": 787
           },
           {
             "id": "hc_9.spec.js-›-hc-9:-regression-test:-api---colours-endpoint-collection-filter-query-parameter-works",
             "title": "Collection filter query parameter works",
             "status": "passed",
-            "duration": 832
+            "duration": 724
           },
           {
             "id": "hc_9.spec.js-›-hc-9:-regression-test:-api---colours-endpoint-finish-filter-query-parameter-works",
             "title": "Finish filter query parameter works",
             "status": "passed",
-            "duration": 791
+            "duration": 811
           },
           {
             "id": "hc_9.spec.js-›-hc-9:-regression-test:-api---colours-endpoint-active-filter-query-parameter-works",
             "title": "Active filter query parameter works",
             "status": "passed",
-            "duration": 793
+            "duration": 840
           },
           {
             "id": "hc_9.spec.js-›-hc-9:-regression-test:-api---colours-endpoint-response-includes-correct-metadata-(pagination,-timestamp)",
             "title": "Response includes correct metadata (pagination, timestamp)",
             "status": "passed",
-            "duration": 696
+            "duration": 822
           },
           {
             "id": "hc_9.spec.js-›-hc-9:-regression-test:-api---colours-endpoint-get-/colours/:id-returns-specific-colour-by-sku",
             "title": "GET /colours/:id returns specific colour by SKU",
             "status": "passed",
-            "duration": 619
+            "duration": 732
           },
           {
             "id": "hc_9.spec.js-›-hc-9:-regression-test:-api---colours-endpoint-invalid-sku-returns-404-with-error-message",
             "title": "Invalid SKU returns 404 with error message",
             "status": "passed",
-            "duration": 618
+            "duration": 738
           },
           {
             "id": "hc_9.spec.js-›-hc-9:-regression-test:-api---colours-endpoint-response-format-matches-schema",
             "title": "Response format matches schema",
             "status": "passed",
-            "duration": 620
+            "duration": 728
           }
         ]
       },
@@ -1205,7 +1205,7 @@
       "suite": "hc_1.spec.js › HC-1: Regression Test: Image Upload and Validation",
       "file": "hc_1.spec.js",
       "status": "passed",
-      "duration": 1250,
+      "duration": 1311,
       "error": null,
       "jiraStory": {
         "key": "HC-1",
@@ -1221,7 +1221,7 @@
       "suite": "hc_1.spec.js › HC-1: Regression Test: Image Upload and Validation",
       "file": "hc_1.spec.js",
       "status": "passed",
-      "duration": 980,
+      "duration": 964,
       "error": null,
       "jiraStory": {
         "key": "HC-1",
@@ -1237,7 +1237,7 @@
       "suite": "hc_1.spec.js › HC-1: Regression Test: Image Upload and Validation",
       "file": "hc_1.spec.js",
       "status": "passed",
-      "duration": 1340,
+      "duration": 1206,
       "error": null,
       "jiraStory": {
         "key": "HC-1",
@@ -1253,7 +1253,7 @@
       "suite": "hc_1.spec.js › HC-1: Regression Test: Image Upload and Validation",
       "file": "hc_1.spec.js",
       "status": "passed",
-      "duration": 1371,
+      "duration": 1059,
       "error": null,
       "jiraStory": {
         "key": "HC-1",
@@ -1269,7 +1269,7 @@
       "suite": "hc_1.spec.js › HC-1: Regression Test: Image Upload and Validation",
       "file": "hc_1.spec.js",
       "status": "passed",
-      "duration": 965,
+      "duration": 1095,
       "error": null,
       "jiraStory": {
         "key": "HC-1",
@@ -1285,7 +1285,7 @@
       "suite": "hc_1.spec.js › HC-1: Regression Test: Image Upload and Validation",
       "file": "hc_1.spec.js",
       "status": "passed",
-      "duration": 716,
+      "duration": 1224,
       "error": null,
       "jiraStory": {
         "key": "HC-1",
@@ -1301,7 +1301,7 @@
       "suite": "hc_1.spec.js › HC-1: Regression Test: Image Upload and Validation",
       "file": "hc_1.spec.js",
       "status": "passed",
-      "duration": 727,
+      "duration": 799,
       "error": null,
       "jiraStory": {
         "key": "HC-1",
@@ -1317,7 +1317,7 @@
       "suite": "hc_1.spec.js › HC-1: Regression Test: Image Upload and Validation",
       "file": "hc_1.spec.js",
       "status": "passed",
-      "duration": 838,
+      "duration": 726,
       "error": null,
       "jiraStory": {
         "key": "HC-1",
@@ -1333,7 +1333,7 @@
       "suite": "hc_10.spec.js › HC-10: Regression Test: API - Palettes Endpoint",
       "file": "hc_10.spec.js",
       "status": "passed",
-      "duration": 644,
+      "duration": 839,
       "error": null,
       "jiraStory": {
         "key": "HC-10",
@@ -1349,7 +1349,7 @@
       "suite": "hc_10.spec.js › HC-10: Regression Test: API - Palettes Endpoint",
       "file": "hc_10.spec.js",
       "status": "passed",
-      "duration": 902,
+      "duration": 802,
       "error": null,
       "jiraStory": {
         "key": "HC-10",
@@ -1365,7 +1365,7 @@
       "suite": "hc_10.spec.js › HC-10: Regression Test: API - Palettes Endpoint",
       "file": "hc_10.spec.js",
       "status": "passed",
-      "duration": 726,
+      "duration": 942,
       "error": null,
       "jiraStory": {
         "key": "HC-10",
@@ -1381,7 +1381,7 @@
       "suite": "hc_10.spec.js › HC-10: Regression Test: API - Palettes Endpoint",
       "file": "hc_10.spec.js",
       "status": "passed",
-      "duration": 861,
+      "duration": 742,
       "error": null,
       "jiraStory": {
         "key": "HC-10",
@@ -1397,7 +1397,7 @@
       "suite": "hc_10.spec.js › HC-10: Regression Test: API - Palettes Endpoint",
       "file": "hc_10.spec.js",
       "status": "passed",
-      "duration": 718,
+      "duration": 806,
       "error": null,
       "jiraStory": {
         "key": "HC-10",
@@ -1413,7 +1413,7 @@
       "suite": "hc_10.spec.js › HC-10: Regression Test: API - Palettes Endpoint",
       "file": "hc_10.spec.js",
       "status": "passed",
-      "duration": 674,
+      "duration": 820,
       "error": null,
       "jiraStory": {
         "key": "HC-10",
@@ -1429,7 +1429,7 @@
       "suite": "hc_10.spec.js › HC-10: Regression Test: API - Palettes Endpoint",
       "file": "hc_10.spec.js",
       "status": "passed",
-      "duration": 711,
+      "duration": 640,
       "error": null,
       "jiraStory": {
         "key": "HC-10",
@@ -1445,10 +1445,10 @@
       "suite": "hc_11.spec.js › HC-11: Regression Test: Navigation and Routing",
       "file": "hc_11.spec.js",
       "status": "failed",
-      "duration": 4458,
+      "duration": 4022,
       "error": {
         "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/\", waiting until \"load\"\u001b[22m\n",
-        "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/\", waiting until \"load\"\u001b[22m\n\n    at C:\\Users\\ShreyesPrabhuDesai\\PersProjects\\hempel-colour_poc\\tests\\jira-generated\\hc_11.spec.js:11:12"
+        "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8000/\nCall log:\n\u001b[2m  - navigating to \"http://localhost:8000/\", waiting until \"load\"\u001b[22m\n\n    at C:\\Users\\ShreyesPrabhuDesai\\PersProjects\\hempel-colour_poc\\tests\\jira-generated\\hc_11.spec.js:11:6"
       },
       "jiraStory": {
         "key": "HC-11",
@@ -1464,7 +1464,7 @@
       "suite": "hc_11.spec.js › HC-11: Regression Test: Navigation and Routing",
       "file": "hc_11.spec.js",
       "status": "passed",
-      "duration": 807,
+      "duration": 652,
       "error": null,
       "jiraStory": {
         "key": "HC-11",
@@ -1480,7 +1480,7 @@
       "suite": "hc_11.spec.js › HC-11: Regression Test: Navigation and Routing",
       "file": "hc_11.spec.js",
       "status": "passed",
-      "duration": 774,
+      "duration": 652,
       "error": null,
       "jiraStory": {
         "key": "HC-11",
@@ -1496,7 +1496,7 @@
       "suite": "hc_11.spec.js › HC-11: Regression Test: Navigation and Routing",
       "file": "hc_11.spec.js",
       "status": "passed",
-      "duration": 661,
+      "duration": 639,
       "error": null,
       "jiraStory": {
         "key": "HC-11",
@@ -1512,7 +1512,7 @@
       "suite": "hc_11.spec.js › HC-11: Regression Test: Navigation and Routing",
       "file": "hc_11.spec.js",
       "status": "passed",
-      "duration": 617,
+      "duration": 668,
       "error": null,
       "jiraStory": {
         "key": "HC-11",
@@ -1528,7 +1528,7 @@
       "suite": "hc_11.spec.js › HC-11: Regression Test: Navigation and Routing",
       "file": "hc_11.spec.js",
       "status": "passed",
-      "duration": 606,
+      "duration": 678,
       "error": null,
       "jiraStory": {
         "key": "HC-11",
@@ -1544,7 +1544,7 @@
       "suite": "hc_11.spec.js › HC-11: Regression Test: Navigation and Routing",
       "file": "hc_11.spec.js",
       "status": "passed",
-      "duration": 561,
+      "duration": 693,
       "error": null,
       "jiraStory": {
         "key": "HC-11",
@@ -1560,7 +1560,7 @@
       "suite": "hc_12.spec.js › HC-12: Regression Test: Sample Gallery",
       "file": "hc_12.spec.js",
       "status": "passed",
-      "duration": 566,
+      "duration": 588,
       "error": null,
       "jiraStory": {
         "key": "HC-12",
@@ -1576,7 +1576,7 @@
       "suite": "hc_12.spec.js › HC-12: Regression Test: Sample Gallery",
       "file": "hc_12.spec.js",
       "status": "passed",
-      "duration": 537,
+      "duration": 684,
       "error": null,
       "jiraStory": {
         "key": "HC-12",
@@ -1592,7 +1592,7 @@
       "suite": "hc_12.spec.js › HC-12: Regression Test: Sample Gallery",
       "file": "hc_12.spec.js",
       "status": "passed",
-      "duration": 514,
+      "duration": 680,
       "error": null,
       "jiraStory": {
         "key": "HC-12",
@@ -1608,7 +1608,7 @@
       "suite": "hc_12.spec.js › HC-12: Regression Test: Sample Gallery",
       "file": "hc_12.spec.js",
       "status": "passed",
-      "duration": 584,
+      "duration": 694,
       "error": null,
       "jiraStory": {
         "key": "HC-12",
@@ -1624,7 +1624,7 @@
       "suite": "hc_12.spec.js › HC-12: Regression Test: Sample Gallery",
       "file": "hc_12.spec.js",
       "status": "passed",
-      "duration": 702,
+      "duration": 671,
       "error": null,
       "jiraStory": {
         "key": "HC-12",
@@ -1640,7 +1640,7 @@
       "suite": "hc_13.spec.js › HC-13: Regression Test: Error Handling",
       "file": "hc_13.spec.js",
       "status": "passed",
-      "duration": 777,
+      "duration": 704,
       "error": null,
       "jiraStory": {
         "key": "HC-13",
@@ -1656,7 +1656,7 @@
       "suite": "hc_13.spec.js › HC-13: Regression Test: Error Handling",
       "file": "hc_13.spec.js",
       "status": "passed",
-      "duration": 674,
+      "duration": 668,
       "error": null,
       "jiraStory": {
         "key": "HC-13",
@@ -1672,7 +1672,7 @@
       "suite": "hc_13.spec.js › HC-13: Regression Test: Error Handling",
       "file": "hc_13.spec.js",
       "status": "passed",
-      "duration": 821,
+      "duration": 630,
       "error": null,
       "jiraStory": {
         "key": "HC-13",
@@ -1688,7 +1688,7 @@
       "suite": "hc_13.spec.js › HC-13: Regression Test: Error Handling",
       "file": "hc_13.spec.js",
       "status": "passed",
-      "duration": 669,
+      "duration": 632,
       "error": null,
       "jiraStory": {
         "key": "HC-13",
@@ -1704,7 +1704,7 @@
       "suite": "hc_13.spec.js › HC-13: Regression Test: Error Handling",
       "file": "hc_13.spec.js",
       "status": "passed",
-      "duration": 678,
+      "duration": 644,
       "error": null,
       "jiraStory": {
         "key": "HC-13",
@@ -1720,7 +1720,7 @@
       "suite": "hc_13.spec.js › HC-13: Regression Test: Error Handling",
       "file": "hc_13.spec.js",
       "status": "passed",
-      "duration": 745,
+      "duration": 676,
       "error": null,
       "jiraStory": {
         "key": "HC-13",
@@ -1736,7 +1736,7 @@
       "suite": "hc_13.spec.js › HC-13: Regression Test: Error Handling",
       "file": "hc_13.spec.js",
       "status": "passed",
-      "duration": 681,
+      "duration": 970,
       "error": null,
       "jiraStory": {
         "key": "HC-13",
@@ -1752,7 +1752,7 @@
       "suite": "hc_14.spec.js › HC-14: Regression Test: Performance and Loading States",
       "file": "hc_14.spec.js",
       "status": "passed",
-      "duration": 686,
+      "duration": 617,
       "error": null,
       "jiraStory": {
         "key": "HC-14",
@@ -1768,7 +1768,7 @@
       "suite": "hc_14.spec.js › HC-14: Regression Test: Performance and Loading States",
       "file": "hc_14.spec.js",
       "status": "passed",
-      "duration": 659,
+      "duration": 718,
       "error": null,
       "jiraStory": {
         "key": "HC-14",
@@ -1784,7 +1784,7 @@
       "suite": "hc_14.spec.js › HC-14: Regression Test: Performance and Loading States",
       "file": "hc_14.spec.js",
       "status": "passed",
-      "duration": 639,
+      "duration": 816,
       "error": null,
       "jiraStory": {
         "key": "HC-14",
@@ -1800,7 +1800,7 @@
       "suite": "hc_14.spec.js › HC-14: Regression Test: Performance and Loading States",
       "file": "hc_14.spec.js",
       "status": "passed",
-      "duration": 903,
+      "duration": 712,
       "error": null,
       "jiraStory": {
         "key": "HC-14",
@@ -1816,7 +1816,7 @@
       "suite": "hc_14.spec.js › HC-14: Regression Test: Performance and Loading States",
       "file": "hc_14.spec.js",
       "status": "passed",
-      "duration": 630,
+      "duration": 621,
       "error": null,
       "jiraStory": {
         "key": "HC-14",
@@ -1832,7 +1832,7 @@
       "suite": "hc_14.spec.js › HC-14: Regression Test: Performance and Loading States",
       "file": "hc_14.spec.js",
       "status": "passed",
-      "duration": 742,
+      "duration": 581,
       "error": null,
       "jiraStory": {
         "key": "HC-14",
@@ -1848,7 +1848,7 @@
       "suite": "hc_14.spec.js › HC-14: Regression Test: Performance and Loading States",
       "file": "hc_14.spec.js",
       "status": "passed",
-      "duration": 776,
+      "duration": 602,
       "error": null,
       "jiraStory": {
         "key": "HC-14",
@@ -1864,7 +1864,7 @@
       "suite": "hc_15.spec.js › HC-15: Regression Test: Keyboard Shortcuts",
       "file": "hc_15.spec.js",
       "status": "passed",
-      "duration": 729,
+      "duration": 669,
       "error": null,
       "jiraStory": {
         "key": "HC-15",
@@ -1880,7 +1880,7 @@
       "suite": "hc_15.spec.js › HC-15: Regression Test: Keyboard Shortcuts",
       "file": "hc_15.spec.js",
       "status": "passed",
-      "duration": 979,
+      "duration": 667,
       "error": null,
       "jiraStory": {
         "key": "HC-15",
@@ -1896,7 +1896,7 @@
       "suite": "hc_15.spec.js › HC-15: Regression Test: Keyboard Shortcuts",
       "file": "hc_15.spec.js",
       "status": "passed",
-      "duration": 867,
+      "duration": 669,
       "error": null,
       "jiraStory": {
         "key": "HC-15",
@@ -1912,7 +1912,7 @@
       "suite": "hc_15.spec.js › HC-15: Regression Test: Keyboard Shortcuts",
       "file": "hc_15.spec.js",
       "status": "passed",
-      "duration": 890,
+      "duration": 600,
       "error": null,
       "jiraStory": {
         "key": "HC-15",
@@ -1928,7 +1928,7 @@
       "suite": "hc_15.spec.js › HC-15: Regression Test: Keyboard Shortcuts",
       "file": "hc_15.spec.js",
       "status": "passed",
-      "duration": 833,
+      "duration": 659,
       "error": null,
       "jiraStory": {
         "key": "HC-15",
@@ -1944,7 +1944,7 @@
       "suite": "hc_2.spec.js › HC-2: Regression Test: AI Image Processing",
       "file": "hc_2.spec.js",
       "status": "passed",
-      "duration": 677,
+      "duration": 671,
       "error": null,
       "jiraStory": {
         "key": "HC-2",
@@ -1960,7 +1960,7 @@
       "suite": "hc_2.spec.js › HC-2: Regression Test: AI Image Processing",
       "file": "hc_2.spec.js",
       "status": "passed",
-      "duration": 666,
+      "duration": 629,
       "error": null,
       "jiraStory": {
         "key": "HC-2",
@@ -1976,7 +1976,7 @@
       "suite": "hc_2.spec.js › HC-2: Regression Test: AI Image Processing",
       "file": "hc_2.spec.js",
       "status": "passed",
-      "duration": 719,
+      "duration": 602,
       "error": null,
       "jiraStory": {
         "key": "HC-2",
@@ -1992,7 +1992,7 @@
       "suite": "hc_2.spec.js › HC-2: Regression Test: AI Image Processing",
       "file": "hc_2.spec.js",
       "status": "passed",
-      "duration": 691,
+      "duration": 624,
       "error": null,
       "jiraStory": {
         "key": "HC-2",
@@ -2008,7 +2008,7 @@
       "suite": "hc_2.spec.js › HC-2: Regression Test: AI Image Processing",
       "file": "hc_2.spec.js",
       "status": "passed",
-      "duration": 703,
+      "duration": 743,
       "error": null,
       "jiraStory": {
         "key": "HC-2",
@@ -2024,7 +2024,7 @@
       "suite": "hc_2.spec.js › HC-2: Regression Test: AI Image Processing",
       "file": "hc_2.spec.js",
       "status": "passed",
-      "duration": 668,
+      "duration": 746,
       "error": null,
       "jiraStory": {
         "key": "HC-2",
@@ -2040,7 +2040,7 @@
       "suite": "hc_3.spec.js › HC-3: Regression Test: Colour Search and Filtering",
       "file": "hc_3.spec.js",
       "status": "passed",
-      "duration": 583,
+      "duration": 835,
       "error": null,
       "jiraStory": {
         "key": "HC-3",
@@ -2056,7 +2056,7 @@
       "suite": "hc_3.spec.js › HC-3: Regression Test: Colour Search and Filtering",
       "file": "hc_3.spec.js",
       "status": "passed",
-      "duration": 624,
+      "duration": 737,
       "error": null,
       "jiraStory": {
         "key": "HC-3",
@@ -2072,7 +2072,7 @@
       "suite": "hc_3.spec.js › HC-3: Regression Test: Colour Search and Filtering",
       "file": "hc_3.spec.js",
       "status": "passed",
-      "duration": 844,
+      "duration": 693,
       "error": null,
       "jiraStory": {
         "key": "HC-3",
@@ -2088,7 +2088,7 @@
       "suite": "hc_3.spec.js › HC-3: Regression Test: Colour Search and Filtering",
       "file": "hc_3.spec.js",
       "status": "passed",
-      "duration": 852,
+      "duration": 663,
       "error": null,
       "jiraStory": {
         "key": "HC-3",
@@ -2104,7 +2104,7 @@
       "suite": "hc_3.spec.js › HC-3: Regression Test: Colour Search and Filtering",
       "file": "hc_3.spec.js",
       "status": "passed",
-      "duration": 828,
+      "duration": 683,
       "error": null,
       "jiraStory": {
         "key": "HC-3",
@@ -2120,7 +2120,7 @@
       "suite": "hc_3.spec.js › HC-3: Regression Test: Colour Search and Filtering",
       "file": "hc_3.spec.js",
       "status": "passed",
-      "duration": 1171,
+      "duration": 744,
       "error": null,
       "jiraStory": {
         "key": "HC-3",
@@ -2136,7 +2136,7 @@
       "suite": "hc_3.spec.js › HC-3: Regression Test: Colour Search and Filtering",
       "file": "hc_3.spec.js",
       "status": "passed",
-      "duration": 750,
+      "duration": 738,
       "error": null,
       "jiraStory": {
         "key": "HC-3",
@@ -2152,7 +2152,7 @@
       "suite": "hc_3.spec.js › HC-3: Regression Test: Colour Search and Filtering",
       "file": "hc_3.spec.js",
       "status": "passed",
-      "duration": 655,
+      "duration": 795,
       "error": null,
       "jiraStory": {
         "key": "HC-3",
@@ -2168,7 +2168,7 @@
       "suite": "hc_3.spec.js › HC-3: Regression Test: Colour Search and Filtering",
       "file": "hc_3.spec.js",
       "status": "passed",
-      "duration": 777,
+      "duration": 716,
       "error": null,
       "jiraStory": {
         "key": "HC-3",
@@ -2184,7 +2184,7 @@
       "suite": "hc_4.spec.js › HC-4: Regression Test: Colour Selection and Application",
       "file": "hc_4.spec.js",
       "status": "passed",
-      "duration": 818,
+      "duration": 865,
       "error": null,
       "jiraStory": {
         "key": "HC-4",
@@ -2200,7 +2200,7 @@
       "suite": "hc_4.spec.js › HC-4: Regression Test: Colour Selection and Application",
       "file": "hc_4.spec.js",
       "status": "passed",
-      "duration": 839,
+      "duration": 837,
       "error": null,
       "jiraStory": {
         "key": "HC-4",
@@ -2216,7 +2216,7 @@
       "suite": "hc_4.spec.js › HC-4: Regression Test: Colour Selection and Application",
       "file": "hc_4.spec.js",
       "status": "passed",
-      "duration": 783,
+      "duration": 739,
       "error": null,
       "jiraStory": {
         "key": "HC-4",
@@ -2232,7 +2232,7 @@
       "suite": "hc_4.spec.js › HC-4: Regression Test: Colour Selection and Application",
       "file": "hc_4.spec.js",
       "status": "passed",
-      "duration": 759,
+      "duration": 788,
       "error": null,
       "jiraStory": {
         "key": "HC-4",
@@ -2248,7 +2248,7 @@
       "suite": "hc_4.spec.js › HC-4: Regression Test: Colour Selection and Application",
       "file": "hc_4.spec.js",
       "status": "passed",
-      "duration": 1159,
+      "duration": 728,
       "error": null,
       "jiraStory": {
         "key": "HC-4",
@@ -2264,7 +2264,7 @@
       "suite": "hc_4.spec.js › HC-4: Regression Test: Colour Selection and Application",
       "file": "hc_4.spec.js",
       "status": "passed",
-      "duration": 1209,
+      "duration": 652,
       "error": null,
       "jiraStory": {
         "key": "HC-4",
@@ -2280,7 +2280,7 @@
       "suite": "hc_4.spec.js › HC-4: Regression Test: Colour Selection and Application",
       "file": "hc_4.spec.js",
       "status": "passed",
-      "duration": 952,
+      "duration": 664,
       "error": null,
       "jiraStory": {
         "key": "HC-4",
@@ -2296,7 +2296,7 @@
       "suite": "hc_4.spec.js › HC-4: Regression Test: Colour Selection and Application",
       "file": "hc_4.spec.js",
       "status": "passed",
-      "duration": 864,
+      "duration": 753,
       "error": null,
       "jiraStory": {
         "key": "HC-4",
@@ -2312,7 +2312,7 @@
       "suite": "hc_5.spec.js › HC-5: Regression Test: Surface Management",
       "file": "hc_5.spec.js",
       "status": "passed",
-      "duration": 897,
+      "duration": 651,
       "error": null,
       "jiraStory": {
         "key": "HC-5",
@@ -2328,7 +2328,7 @@
       "suite": "hc_5.spec.js › HC-5: Regression Test: Surface Management",
       "file": "hc_5.spec.js",
       "status": "passed",
-      "duration": 861,
+      "duration": 692,
       "error": null,
       "jiraStory": {
         "key": "HC-5",
@@ -2344,7 +2344,7 @@
       "suite": "hc_5.spec.js › HC-5: Regression Test: Surface Management",
       "file": "hc_5.spec.js",
       "status": "passed",
-      "duration": 797,
+      "duration": 738,
       "error": null,
       "jiraStory": {
         "key": "HC-5",
@@ -2360,7 +2360,7 @@
       "suite": "hc_5.spec.js › HC-5: Regression Test: Surface Management",
       "file": "hc_5.spec.js",
       "status": "passed",
-      "duration": 930,
+      "duration": 656,
       "error": null,
       "jiraStory": {
         "key": "HC-5",
@@ -2376,7 +2376,7 @@
       "suite": "hc_5.spec.js › HC-5: Regression Test: Surface Management",
       "file": "hc_5.spec.js",
       "status": "passed",
-      "duration": 723,
+      "duration": 641,
       "error": null,
       "jiraStory": {
         "key": "HC-5",
@@ -2392,7 +2392,7 @@
       "suite": "hc_5.spec.js › HC-5: Regression Test: Surface Management",
       "file": "hc_5.spec.js",
       "status": "passed",
-      "duration": 816,
+      "duration": 847,
       "error": null,
       "jiraStory": {
         "key": "HC-5",
@@ -2408,7 +2408,7 @@
       "suite": "hc_5.spec.js › HC-5: Regression Test: Surface Management",
       "file": "hc_5.spec.js",
       "status": "passed",
-      "duration": 734,
+      "duration": 847,
       "error": null,
       "jiraStory": {
         "key": "HC-5",
@@ -2424,7 +2424,7 @@
       "suite": "hc_6.spec.js › HC-6: Regression Test: Canvas Interactions (Zoom, Pan, View Controls)",
       "file": "hc_6.spec.js",
       "status": "passed",
-      "duration": 1033,
+      "duration": 671,
       "error": null,
       "jiraStory": {
         "key": "HC-6",
@@ -2440,7 +2440,7 @@
       "suite": "hc_6.spec.js › HC-6: Regression Test: Canvas Interactions (Zoom, Pan, View Controls)",
       "file": "hc_6.spec.js",
       "status": "passed",
-      "duration": 645,
+      "duration": 1036,
       "error": null,
       "jiraStory": {
         "key": "HC-6",
@@ -2456,7 +2456,7 @@
       "suite": "hc_6.spec.js › HC-6: Regression Test: Canvas Interactions (Zoom, Pan, View Controls)",
       "file": "hc_6.spec.js",
       "status": "passed",
-      "duration": 715,
+      "duration": 1022,
       "error": null,
       "jiraStory": {
         "key": "HC-6",
@@ -2472,7 +2472,7 @@
       "suite": "hc_6.spec.js › HC-6: Regression Test: Canvas Interactions (Zoom, Pan, View Controls)",
       "file": "hc_6.spec.js",
       "status": "passed",
-      "duration": 650,
+      "duration": 807,
       "error": null,
       "jiraStory": {
         "key": "HC-6",
@@ -2488,7 +2488,7 @@
       "suite": "hc_6.spec.js › HC-6: Regression Test: Canvas Interactions (Zoom, Pan, View Controls)",
       "file": "hc_6.spec.js",
       "status": "passed",
-      "duration": 751,
+      "duration": 745,
       "error": null,
       "jiraStory": {
         "key": "HC-6",
@@ -2504,7 +2504,7 @@
       "suite": "hc_6.spec.js › HC-6: Regression Test: Canvas Interactions (Zoom, Pan, View Controls)",
       "file": "hc_6.spec.js",
       "status": "passed",
-      "duration": 703,
+      "duration": 757,
       "error": null,
       "jiraStory": {
         "key": "HC-6",
@@ -2520,7 +2520,7 @@
       "suite": "hc_6.spec.js › HC-6: Regression Test: Canvas Interactions (Zoom, Pan, View Controls)",
       "file": "hc_6.spec.js",
       "status": "passed",
-      "duration": 685,
+      "duration": 786,
       "error": null,
       "jiraStory": {
         "key": "HC-6",
@@ -2536,7 +2536,7 @@
       "suite": "hc_7.spec.js › HC-7: Regression Test: Undo/Redo Functionality",
       "file": "hc_7.spec.js",
       "status": "passed",
-      "duration": 641,
+      "duration": 715,
       "error": null,
       "jiraStory": {
         "key": "HC-7",
@@ -2552,7 +2552,7 @@
       "suite": "hc_7.spec.js › HC-7: Regression Test: Undo/Redo Functionality",
       "file": "hc_7.spec.js",
       "status": "passed",
-      "duration": 733,
+      "duration": 709,
       "error": null,
       "jiraStory": {
         "key": "HC-7",
@@ -2568,7 +2568,7 @@
       "suite": "hc_7.spec.js › HC-7: Regression Test: Undo/Redo Functionality",
       "file": "hc_7.spec.js",
       "status": "passed",
-      "duration": 674,
+      "duration": 760,
       "error": null,
       "jiraStory": {
         "key": "HC-7",
@@ -2584,7 +2584,7 @@
       "suite": "hc_7.spec.js › HC-7: Regression Test: Undo/Redo Functionality",
       "file": "hc_7.spec.js",
       "status": "passed",
-      "duration": 759,
+      "duration": 736,
       "error": null,
       "jiraStory": {
         "key": "HC-7",
@@ -2600,7 +2600,7 @@
       "suite": "hc_7.spec.js › HC-7: Regression Test: Undo/Redo Functionality",
       "file": "hc_7.spec.js",
       "status": "passed",
-      "duration": 686,
+      "duration": 692,
       "error": null,
       "jiraStory": {
         "key": "HC-7",
@@ -2616,7 +2616,7 @@
       "suite": "hc_7.spec.js › HC-7: Regression Test: Undo/Redo Functionality",
       "file": "hc_7.spec.js",
       "status": "passed",
-      "duration": 693,
+      "duration": 703,
       "error": null,
       "jiraStory": {
         "key": "HC-7",
@@ -2632,7 +2632,7 @@
       "suite": "hc_7.spec.js › HC-7: Regression Test: Undo/Redo Functionality",
       "file": "hc_7.spec.js",
       "status": "passed",
-      "duration": 728,
+      "duration": 866,
       "error": null,
       "jiraStory": {
         "key": "HC-7",
@@ -2648,7 +2648,7 @@
       "suite": "hc_8.spec.js › HC-8: Regression Test: Palette/Collection Browsing",
       "file": "hc_8.spec.js",
       "status": "passed",
-      "duration": 756,
+      "duration": 758,
       "error": null,
       "jiraStory": {
         "key": "HC-8",
@@ -2664,7 +2664,7 @@
       "suite": "hc_8.spec.js › HC-8: Regression Test: Palette/Collection Browsing",
       "file": "hc_8.spec.js",
       "status": "passed",
-      "duration": 863,
+      "duration": 811,
       "error": null,
       "jiraStory": {
         "key": "HC-8",
@@ -2680,7 +2680,7 @@
       "suite": "hc_8.spec.js › HC-8: Regression Test: Palette/Collection Browsing",
       "file": "hc_8.spec.js",
       "status": "passed",
-      "duration": 790,
+      "duration": 726,
       "error": null,
       "jiraStory": {
         "key": "HC-8",
@@ -2696,7 +2696,7 @@
       "suite": "hc_8.spec.js › HC-8: Regression Test: Palette/Collection Browsing",
       "file": "hc_8.spec.js",
       "status": "passed",
-      "duration": 1138,
+      "duration": 980,
       "error": null,
       "jiraStory": {
         "key": "HC-8",
@@ -2712,7 +2712,7 @@
       "suite": "hc_8.spec.js › HC-8: Regression Test: Palette/Collection Browsing",
       "file": "hc_8.spec.js",
       "status": "passed",
-      "duration": 1893,
+      "duration": 1039,
       "error": null,
       "jiraStory": {
         "key": "HC-8",
@@ -2728,7 +2728,7 @@
       "suite": "hc_8.spec.js › HC-8: Regression Test: Palette/Collection Browsing",
       "file": "hc_8.spec.js",
       "status": "passed",
-      "duration": 863,
+      "duration": 723,
       "error": null,
       "jiraStory": {
         "key": "HC-8",
@@ -2744,7 +2744,7 @@
       "suite": "hc_8.spec.js › HC-8: Regression Test: Palette/Collection Browsing",
       "file": "hc_8.spec.js",
       "status": "passed",
-      "duration": 650,
+      "duration": 757,
       "error": null,
       "jiraStory": {
         "key": "HC-8",
@@ -2760,7 +2760,7 @@
       "suite": "hc_9.spec.js › HC-9: Regression Test: API - Colours Endpoint",
       "file": "hc_9.spec.js",
       "status": "passed",
-      "duration": 890,
+      "duration": 812,
       "error": null,
       "jiraStory": {
         "key": "HC-9",
@@ -2776,7 +2776,7 @@
       "suite": "hc_9.spec.js › HC-9: Regression Test: API - Colours Endpoint",
       "file": "hc_9.spec.js",
       "status": "passed",
-      "duration": 899,
+      "duration": 773,
       "error": null,
       "jiraStory": {
         "key": "HC-9",
@@ -2792,7 +2792,7 @@
       "suite": "hc_9.spec.js › HC-9: Regression Test: API - Colours Endpoint",
       "file": "hc_9.spec.js",
       "status": "passed",
-      "duration": 956,
+      "duration": 787,
       "error": null,
       "jiraStory": {
         "key": "HC-9",
@@ -2808,7 +2808,7 @@
       "suite": "hc_9.spec.js › HC-9: Regression Test: API - Colours Endpoint",
       "file": "hc_9.spec.js",
       "status": "passed",
-      "duration": 832,
+      "duration": 724,
       "error": null,
       "jiraStory": {
         "key": "HC-9",
@@ -2824,7 +2824,7 @@
       "suite": "hc_9.spec.js › HC-9: Regression Test: API - Colours Endpoint",
       "file": "hc_9.spec.js",
       "status": "passed",
-      "duration": 791,
+      "duration": 811,
       "error": null,
       "jiraStory": {
         "key": "HC-9",
@@ -2840,7 +2840,7 @@
       "suite": "hc_9.spec.js › HC-9: Regression Test: API - Colours Endpoint",
       "file": "hc_9.spec.js",
       "status": "passed",
-      "duration": 793,
+      "duration": 840,
       "error": null,
       "jiraStory": {
         "key": "HC-9",
@@ -2856,7 +2856,7 @@
       "suite": "hc_9.spec.js › HC-9: Regression Test: API - Colours Endpoint",
       "file": "hc_9.spec.js",
       "status": "passed",
-      "duration": 696,
+      "duration": 822,
       "error": null,
       "jiraStory": {
         "key": "HC-9",
@@ -2872,7 +2872,7 @@
       "suite": "hc_9.spec.js › HC-9: Regression Test: API - Colours Endpoint",
       "file": "hc_9.spec.js",
       "status": "passed",
-      "duration": 619,
+      "duration": 732,
       "error": null,
       "jiraStory": {
         "key": "HC-9",
@@ -2888,7 +2888,7 @@
       "suite": "hc_9.spec.js › HC-9: Regression Test: API - Colours Endpoint",
       "file": "hc_9.spec.js",
       "status": "passed",
-      "duration": 618,
+      "duration": 738,
       "error": null,
       "jiraStory": {
         "key": "HC-9",
@@ -2904,7 +2904,7 @@
       "suite": "hc_9.spec.js › HC-9: Regression Test: API - Colours Endpoint",
       "file": "hc_9.spec.js",
       "status": "passed",
-      "duration": 620,
+      "duration": 728,
       "error": null,
       "jiraStory": {
         "key": "HC-9",
